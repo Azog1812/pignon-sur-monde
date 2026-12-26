@@ -319,7 +319,7 @@ button.acte:hover{background:var(--creux)}
 .ascenseur{animation:monte 9s ease-in-out infinite alternate}
 @keyframes monte{0%,15%{transform:none}85%,100%{transform:translateY(var(--h))}}
 
-.crans{position:relative;display:grid;grid-template-columns:repeat(15,1fr);gap:3px;padding-bottom:9px}
+.crans{position:relative;display:grid;grid-template-columns:repeat(var(--n,15),1fr);gap:3px;padding-bottom:9px}
 .crans i{height:20px;border-radius:3px;background:#dbe5ed}.crans i.on{background:var(--marque)}
 .crans b{position:absolute;bottom:-2px;margin-left:-7px;border:7px solid transparent;border-bottom:10px solid var(--encre);border-top:0}
 .legende{display:flex;align-items:center;gap:7px;margin-top:-10px}
@@ -358,6 +358,45 @@ button.acte:hover{background:var(--creux)}
 .passeport button{border-radius:8px}
 .tampon{width:100%;height:auto;transform:rotate(var(--r));opacity:.9}
 
+/* Groupe : entreprises et grands projets */
+.acte .ic.vig{background:none;overflow:visible;height:42px}
+.vig .timbre{width:40px;transform:none;filter:drop-shadow(0 1px 1px #14233b40)}
+.acte .px small{display:block;font:500 14px/1.2 Barlow,sans-serif;color:var(--doux)}
+.acte .px.cher{color:var(--doux)}
+.acte .tx>.jauge{margin-top:5px}
+.onglets-graphe .pastille{display:inline-block;width:10px;height:10px;margin-left:7px;box-shadow:none;background:var(--soleil-f);vertical-align:2px}
+.grand-projet{display:grid;grid-template-columns:92px 1fr;gap:12px 16px;align-items:center;background:#e9f0fa;border-radius:var(--r);padding:14px}
+.grand-projet .timbre{width:92px}
+.grand-projet>div{display:grid;gap:6px;min-width:0}
+.grand-projet p{display:flex;align-items:center;gap:7px}
+.grand-projet .drap{width:24px;height:16px}
+.grand-projet .bt{grid-column:1/-1}
+.temps3{display:grid;grid-template-columns:2fr 3fr 2fr;gap:3px}
+.temps3 i{height:9px;border-radius:5px;background:#c9d7e8;overflow:hidden}
+.temps3 b{display:block;height:100%;background:var(--soleil-f)}
+.batis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px}
+.batis button{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;padding:8px 4px;border-radius:8px}
+.batis button:hover{background:var(--creux)}
+.batis .timbre{width:76px;margin-bottom:4px}
+.batis b{font:700 16px/1.1 var(--titre)}
+.batis small{color:var(--doux);line-height:1.2}
+.fenetre .raisons{margin:14px 0}
+.raisons .doute .ico{background:#e3eaf2;color:var(--email)}
+.raisons b{font-weight:700}
+.fenetre .diag{margin-bottom:12px}
+.fenetre .note{margin-top:12px}
+.fenetre .actes{margin-block:4px 10px}
+.espace{margin-block:14px}
+.choix button[aria-disabled=true]{background:#f3f6f9;border-color:var(--trait);cursor:not-allowed}
+.choix button[aria-disabled=true] b{color:#56657c}
+.centre-b{display:block;margin:8px auto 0;text-align:center}
+.trio-l{margin-bottom:14px}
+.trio-l button{min-height:64px;align-content:center;gap:6px}
+.repere .bati{position:absolute;left:calc(var(--t) * .34);bottom:-9px;display:flex;pointer-events:none}
+.repere .bati .timbre{width:23px;transform:rotate(4deg);filter:drop-shadow(0 1px 1px #14233b59)}
+.repere .bati .timbre+.timbre{margin-left:-9px}
+.repere.petit .bati{display:none}
+
 /* Carnet de Colette : une page à lignes */
 #colette{position:absolute;left:12px;bottom:58px;width:352px;z-index:12;display:grid;gap:8px}
 .carnet{background:#fff linear-gradient(to right,transparent 71px,#f0a9a0 71px,#f0a9a0 72.5px,transparent 72.5px);border-radius:12px;padding:14px 16px 14px 14px;display:grid;grid-template-columns:48px 1fr;gap:3px 21px;box-shadow:0 4px 0 #0c2c5c47}
@@ -378,7 +417,8 @@ button.acte:hover{background:var(--creux)}
 #fil .drap{width:21px;height:14px}
 @keyframes arrive{from{opacity:0;transform:translateX(-8px)}}
 
-#avis{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:70;display:grid;gap:8px;justify-items:center;pointer-events:none;width:min(440px,calc(100% - 24px))}
+#avis{transition:top .25s;position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:70;display:grid;gap:8px;justify-items:center;pointer-events:none;width:min(440px,calc(100% - 24px))}
+body:has(#plaque.va) #avis{top:calc(26% + 98px)}
 .avis{display:flex;align-items:center;gap:11px;padding:9px 15px 10px;border-radius:var(--r);background:#fff;font-weight:600;line-height:1.3;box-shadow:0 3px 0 #0c2c5c47,0 0 0 1px #0c2c5c1f;pointer-events:auto;animation:tombe .2s ease-out}
 .avis.bon .ico{color:var(--vert)}.avis.mauvais{background:var(--rouge-c);color:#7d180f}
 .avis button{font:700 17px/1 var(--titre);color:var(--email);padding:10px 8px;margin:-8px -8px -8px 0;text-decoration:underline;text-underline-offset:3px}
@@ -450,6 +490,14 @@ button.acte:hover{background:var(--creux)}
 .journal .mauvais span{color:#8d1e13}
 .sources{display:grid;gap:7px}
 .fenetre .champ{margin:14px 0}
+.hors{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.fenetre .champ:has(#colle){margin:0 0 10px}
+.copies-bt{display:flex;flex-wrap:wrap;gap:10px}
+.copies-bt .bt{flex:1 1 190px}
+.copies-bt+h3{margin-top:22px}
+.etat-copie{font-weight:600;min-height:1.45em;margin-top:8px}
+.copie .ic{background:var(--creux);color:var(--email)}
+.copie{grid-template-columns:40px 1fr auto}
 textarea{resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:16px}
 
 /* La une */
@@ -1015,13 +1063,14 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   const a = (S, id) => !!S.innov[id];
   const regle = S => NIVEAUX[S.niveau];
   function eff(S, k, c) {
-    let x = 1;
+    let x = S.groupe.bon[k] || 1;
     for (const e of S.effets) if (e.k === k && (!e.c || e.c === c)) x *= e.x;
     return x;
   }
   const forme = S => (S.perso.energie >= 40 ? 1 : S.perso.energie >= 20 ? .7 : .4);
   const actif = (S, act) => S.perso.activite === act && !S.perso.voyage && S.perso.burnout <= 0;
-  const standard = S => (S.jour / AN) * regle(S).concurrence;
+  // Les concurrents progressent d'année en année, puis finissent par plafonner eux aussi.
+  const standard = S => Math.min(12, (S.jour / AN) * regle(S).concurrence);
   const qualiteRel = (S, q) => (q ?? S.boite.qualite) - standard(S);
   const effetQualite = q => borne(.73 + .065 * q, .5, 1.75);
   // Sensibilité des clients au prix : calée pour que le prix du marché (100 %) soit le bon au départ,
@@ -1033,7 +1082,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   }
   const plateau = (S, c) => {
     const p = S.pays[c];
-    return borne(30 + 3 * qualiteRel(S) + (S.boite.rep - 50) * .35 + (p && p.directeur ? 10 + 2 * p.directeur.talent : 0) + (poste(S, 'marketing') ? 3 + 2 * poste(S, 'marketing') : 0) + (c === S.boite.pays ? 6 : 0) + (a(S, 'label') ? 7 : 0), 12, 94);
+    return borne(30 + 3 * qualiteRel(S) + (S.boite.rep - 50) * .35 + (p && p.directeur ? 10 + 2 * p.directeur.talent : 0) + (poste(S, 'marketing') ? 3 + 2 * poste(S, 'marketing') : 0) + (c === S.boite.pays ? 6 : 0) + (a(S, 'label') ? 7 : 0) + (S.groupe.bon.plateau || 0), 12, 94);
   };
 
   /* Compte mensuel d'un pays. `o` permet d'estimer une décision avant de la prendre. */
@@ -1102,14 +1151,15 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
 
   /* Bilan mensuel de toute l'entreprise, au rythme du jour. */
   function bilan(S, o = {}) {
-    const t = { ca: 0, mp: 0, sal: 0, loyer: 0, transport: 0, impot: 0, siege: 0, direction: 0, dette: 0, net: 0 };
+    const t = { ca: 0, mp: 0, sal: 0, loyer: 0, transport: 0, impot: 0, siege: 0, direction: 0, dette: 0, groupe: 0, net: 0 };
     for (const c of ouverts(S)) {
       const r = compte(S, c, { lisse: o.lisse, prix: o.prix, qualite: o.qualite });
       for (const k of ['ca', 'mp', 'sal', 'loyer', 'transport', 'impot', 'net']) t[k] += r[k];
     }
     const f = fraisSiege(S);
     t.siege = f.siege; t.direction = f.direction; t.dette = mensualites(S);
-    t.net -= f.siege + f.direction + t.dette;
+    t.groupe = PSM.profitGroupe(S);
+    t.net += t.groupe - f.siege - f.direction - t.dette;
     return t;
   }
 
@@ -1120,23 +1170,25 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     const h = S.hist.slice(-n);
     return h.length ? h.reduce((t, x) => t + x[k], 0) / h.length : (k === 'ca' ? 9000 : 1500);
   }
+  // Ce que gagne ton métier, sans les entreprises rachetées : elles sont estimées à part.
+  const metierSeul = l => l.reduce((t, x) => t + x.net - (x.g || 0), 0) / Math.max(1, l.length);
   function valeur(S) {
     const m = METIERS[S.boite.metier];
     let actifs = 15000;
     for (const c of ouverts(S)) actifs += (S.pays[c].mode === 'filiale' ? S.pays[c].unites * coutUnite(S, c) * .45 : 9000 * niveauVie(c));
-    const net = moyenne(S, 'net', 6), avant = S.hist.length > 12 ? S.hist.slice(-18, -12).reduce((t, x) => t + x.net, 0) / Math.max(1, S.hist.slice(-18, -12).length) : net * .6;
+    const net = S.hist.length ? metierSeul(S.hist.slice(-6)) : moyenne(S, 'net', 6), avant = S.hist.length > 12 ? metierSeul(S.hist.slice(-18, -12)) : net * .6;
     const elan = borne((net / Math.max(1000, avant) - 1) * 6, 0, 6);
     const mult = 10 + S.boite.rep * .05 + elan + (S.boite.metier === 'appli' ? 3 : 0);
     // Par euro gagné, une petite affaire se vend bien moins cher qu'un grand groupe
     // et on n'y croit vraiment qu'après six mois de résultats
     const an = net * 12 * Math.min(1, S.hist.length / 6), taille = borne(.42 + .18 * Math.log10(Math.max(1, an / 25000)), .42, 1);
-    return Math.max(5000, Math.max(an * mult * taille, actifs) + S.tresorerie - dette(S));
+    return Math.max(5000, Math.max(an * mult * taille, actifs) + PSM.valeurGroupe(S) + S.tresorerie - dette(S));
   }
 
   /* ---------- prix des décisions ---------- */
   const k = S => regle(S).k;
   const echelle = S => .34 + .2 * Math.log2(1 + unitesTotal(S));
-  const coutUnite = (S, c) => METIERS[S.boite.metier].cout * 1.6 * (.3 + .7 * niveauVie(c)) * echelle(S) * k(S);
+  const coutUnite = (S, c) => METIERS[S.boite.metier].cout * 1.6 * (.3 + .7 * niveauVie(c)) * echelle(S) * k(S) * (S.groupe.bon.travaux || 1);
   const depart = (S, c, mode) => mode === 'export' ? 0 : mode === 'franchise' ? 2 : tailleMax(S, c) > 800 ? 3 : tailleMax(S, c) > 220 ? 2 : 1;
   function coutOuvrir(S, c, mode) {
     const max = tailleMax(S, c) / METIERS[S.boite.metier].dens, d = distance(S.boite.pays, c);
@@ -1170,7 +1222,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   const coutSiege = S => arrondi((SIEGES[S.boite.siege + 1] || { cout: Infinity }).cout * k(S));
   const coutProduit = S => arrondi(2600 * Math.pow(2.3, S.boite.qualite - 1) * (a(S, 'design') ? .75 : 1) * (1 - (poste(S, 'produit') ? .04 + .03 * poste(S, 'produit') : 0)) * k(S));
   const dureeProduit = S => Math.round((40 + 5 * S.boite.qualite) * (a(S, 'design') ? .75 : 1));
-  const vitesseRD = S => (1 + (actif(S, 'creer') ? (.55 + .07 * niv(S, 'creation')) * forme(S) : 0) + .03 * (niv(S, 'creation') - 1)) * (1 + (poste(S, 'produit') ? .08 + .05 * poste(S, 'produit') : 0));
+  const vitesseRD = S => (1 + (actif(S, 'creer') ? (.55 + .07 * niv(S, 'creation')) * forme(S) : 0) + .03 * (niv(S, 'creation') - 1)) * (1 + (poste(S, 'produit') ? .08 + .05 * poste(S, 'produit') : 0)) * (S.groupe.bon.rd || 1);
   const coutInnov = (S, i) => arrondi(i.cout * k(S));
   const coutVoyage = (S, c) => arrondi((180 + distance(S.perso.lieu, c) * .3) * (S.boite.siege > 3 ? 3 : 1));
   const dureeVoyage = (S, c) => Math.round(5 + distance(S.perso.lieu, c) / 1500);
@@ -1188,7 +1240,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   }
   function signal(S, x) { (S.signaux = S.signaux || []).push(x); }
   function effet(S, kk, x, m, c, nom) { S.effets.push({ k: kk, x, c: c || null, fin: S.jour + Math.round(m * MOIS), nom: nom || '' }); }
-  function reputation(S, v) { S.boite.rep = borne(S.boite.rep + v, 0, 100); }
+  function reputation(S, v) { S.boite.rep = borne(S.boite.rep + v, S.groupe.bon.socle || 0, 100); }
   function energie(S, v) { S.perso.energie = borne(S.perso.energie + v, 0, 100); }
   function xp(S, comp, v) {
     const x = S.perso.comp[comp];
@@ -1212,8 +1264,8 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
       tresorerie: N.cash, dettes: [], parts: 100, bourse: null, leve: -999,
       pays: {}, equipe: {}, innov: {}, rd: null, invention: null, effets: [], culture: {}, visites: {}, tampons: {}, ateliers: 0,
       rival: { nom: 'Mastok', actif: false, pays: [], prochain: 560 },
-      obj: 0, faits: {}, fil: [], hist: [], moisEnCours: { ca: 0, net: 0 }, evt: null, vus: {}, prochainEvt: 75, candidats: null, choix: { pub: true },
-      stats: { questions: 0, bonnes: 0, evts: 0, meilleurMois: 0, voyages: 0, secours: 0 }, fini: false, maj: 0
+      obj: 0, atteints: [], groupe: PSM.groupeNeuf(), faits: {}, fil: [], hist: [], moisEnCours: { ca: 0, net: 0 }, evt: null, vus: {}, prochainEvt: 75, candidats: null, choix: { pub: true },
+      stats: { questions: 0, bonnes: 0, evts: 0, meilleurMois: 0, voyages: 0, secours: 0, rachats: 0, projets: 0 }, fini: false, maj: PSM.CONTENU
     };
     S.pays[c] = etatPays('filiale', 18, 2);
     S.pays[c].unites = 1; S.pays[c].ouvert = true; S.pays[c].chantier = null;
@@ -1344,7 +1396,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   }
   function ameliorer(S) {
     if (S.rd) return non('Une amélioration est déjà en cours.');
-    if (S.boite.qualite >= QMAX) return non('Ton produit est au sommet.');
+    if (S.boite.qualite >= PSM.qmax(S)) return non('Ton produit est au sommet.');
     const x = coutProduit(S);
     if (!payer(S, x)) return non(sou);
     S.rd = { fait: 0, total: dureeProduit(S) };
@@ -1491,6 +1543,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     }
     const f = fraisSiege(S), charges = (f.siege + f.direction) / MOIS;
     S.tresorerie -= charges; S.moisEnCours.net -= charges;
+    PSM.jourGroupe(S);
 
     if (S.rd) { S.rd.fait += vitesseRD(S); if (S.rd.fait >= S.rd.total) { S.rd = null; S.boite.qualite++; dire(S, `${cap1(METIERS[S.boite.metier].produit)} passent au niveau ${S.boite.qualite}.`.replace('Ton appli passent', 'Ton appli passe'), 'bon'); signal(S, { t: 'produit', n: S.boite.qualite }); } }
     if (S.invention) { S.invention.fait += vitesseRD(S); if (S.invention.fait >= S.invention.total) finInvention(S); }
@@ -1507,6 +1560,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
 
     S.effets = S.effets.filter(e => e.fin > S.jour);
     S.boite.rep += (50 + (S.boite.rep > 50 ? (S.boite.rep - 50) * .985 : (S.boite.rep - 50) * .97) - S.boite.rep) / MOIS;
+    S.boite.rep = Math.max(S.boite.rep, S.groupe.bon.socle || 0);
     if (S.jour % MOIS === 0) finMois(S);
     concurrence(S);
     if (S.jour >= S.prochainEvt && !S.evt) PSM.tirerEvenement && PSM.tirerEvenement(S);
@@ -1566,6 +1620,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     S.dettes = S.dettes.filter(d => d.mois > 0 && d.reste > 1);
     if (S.tresorerie < 0) S.tresorerie += S.tresorerie * .008;
     S.hist.push({ m: mois(S) - 1, ca: S.moisEnCours.ca, net: S.moisEnCours.net, tr: S.tresorerie, v: 0 });
+    if (S.moisEnCours.g) S.hist[S.hist.length - 1].g = S.moisEnCours.g;
     S.hist[S.hist.length - 1].v = valeur(S);
     if (S.hist.length > 400) S.hist.shift();
     S.stats.meilleurMois = Math.max(S.stats.meilleurMois, S.moisEnCours.net);
@@ -1594,6 +1649,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
       S.bourse.cours = Math.max(5, S.bourse.cours + (cible - S.bourse.cours) * .25 + S.bourse.cours * normale(S) * .03);
       S.bourse.hist.push(Math.round(S.bourse.cours)); if (S.bourse.hist.length > 60) S.bourse.hist.shift();
     }
+    PSM.moisGroupe(S);
     signal(S, { t: 'mois', net: S.hist[S.hist.length - 1].net });
   }
   function concurrence(S) {
@@ -1613,11 +1669,13 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   function secours(S) {
     if (S.tresorerie < -decouvert(S) && !S.evt) { S.stats.secours++; PSM.ouvrirEvenement ? PSM.ouvrirEvenement(S, 'secours') : (S.tresorerie = 5000); }
   }
+  /* S.atteints garde les objectifs réussis par leur nom : on peut en ajouter au milieu sans rien casser. S.obj est le rang du prochain. */
+  const prochainObjectif = S => { const i = PSM.OBJECTIFS.findIndex(o => !S.atteints.includes(o.id)); return i < 0 ? PSM.OBJECTIFS.length : i; };
   function objectifs(S) {
     const o = PSM.OBJECTIFS && PSM.OBJECTIFS[S.obj];
     if (!o || !o.ok(S, PSM)) return;
     const prime = o.prime || 0;
-    S.tresorerie += prime; S.obj++;
+    S.tresorerie += prime; S.atteints.push(o.id); S.obj = prochainObjectif(S);
     dire(S, `Objectif atteint : ${o.titre}`, 'bon');
     signal(S, { t: 'objectif', o: o.id, prime });
   }
@@ -1659,15 +1717,474 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     MOIS, AN, DEBUT, QMAX, alea, entier, tire, distance, niveauVie, affinite, tauxDouane, tailleMax, atelierPour, mois, moisAn, annee, codes, ouverts, niv, poste, compte, bilan, fraisSiege, mensualites, dette, moyenne, valeur, plateau, qualiteRel, standard,
     unitesTotal, reseauTotal, coutUnite, coutOuvrir, coutAgrandir, coutPub, gainPub, coutAdapter, coutAtelier, coutSiege, coutProduit, coutInnov, coutVoyage, dureeVoyage, dureeAgrandir, dureeProduit, suivant, depart, vitesseRD, decouvert, seuilXP, forme, actif, salairePoste, salaireDir,
     nouvelle, peutOuvrir, ouvrir, agrandir, pub, adapter, atelier, fermer, candidatsPays, nommer, renvoyer, voyager, ameliorer, inventer, agrandirSiege, candidatsPostes, recruter, remercier, activite, offreEmprunt, emprunter, rembourser, offreLevee, lever, peutBourse, entrerBourse, fixerPrix, mensualite,
-    jour, dire, signal, effet, reputation, energie, xp, borne, arrondi, regle, objectifs,
+    jour, dire, signal, effet, reputation, energie, xp, borne, arrondi, regle, objectifs, prochainObjectif, etatPays,
     estimeOuvrir, estimeAgrandir, estimeAdapter, estimePub, estimeProduit, conseils
   });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* donnees/groupe.js */
+/* Après le milliard : les entreprises à racheter et les grands projets.
+   Secteurs : k et x disent ce qu'une petite entreprise apporte une fois intégrée (deux fois plus pour une moyenne, trois pour une grande),
+   mult combien d'années de bénéfices elle vaut, cr sa croissance par an, sauf les métiers pour qui elle ne sert à rien.
+   {N} est remplacé par le nom de famille de la personne qui la dirige. */
+(function (G) {
+  const PSM = G.PSM = G.PSM || {};
+
+  PSM.SECTEURS = {
+    transport: { nom: 'Transport', k: 'transport', x: .06, mult: 9, cr: .015, sauf: ['appli'], noms: ['Transports {N}', '{N} Logistique'], txt: 'Des camions, des entrepôts et des gens qui connaissent chaque route.' },
+    fournisseur: { nom: 'Fournisseur', k: 'matiere', x: .022, mult: 8, cr: .01, metier: {
+      boulangerie: [['Moulins {N}', 'Farine', 'De la farine moulue depuis quatre générations.'], ['Laiterie {N}', 'Beurre et crème', 'Le beurre qui fait les bons croissants.']],
+      burger: [['Fromagerie {N}', 'Fromages', 'Des fromages qui fondent exactement comme il faut.'], ['Conserverie {N}', 'Cornichons et sauces', 'Des cornichons qui croquent, même en février.']],
+      mode: [['Filature {N}', 'Fil de coton', 'Un fil si doux qu\'on dort dedans.'], ['Tissages {N}', 'Tissus', 'Des métiers à tisser qui tournent jour et nuit.']],
+      cosmetiques: [['Distillerie {N}', 'Huiles de plantes', 'Des champs de lavande et des alambics en cuivre.'], ['Savonnerie {N}', 'Savons', 'Du savon coulé à la main, dans des moules centenaires.']],
+      velo: [['Batteries {N}', 'Batteries', 'Des batteries qui tiennent toute la côte, et la suivante.'], ['Roulements {N}', 'Pièces de vélo', 'Des pièces si précises qu\'elles ne font aucun bruit.']],
+      appli: [['Serveurs {N}', 'Hébergement', 'Des salles pleines de machines qui ne dorment jamais.'], ['Réseaux {N}', 'Réseaux', 'Des kilomètres de fibre, et zéro coupure depuis six ans.']]
+    } },
+    emballage: { nom: 'Emballage', k: 'matiere', x: .014, mult: 8, cr: .005, sauf: ['appli'], noms: ['Cartonnerie {N}', 'Emballages {N}'], txt: 'Des boîtes si jolies que les gens les gardent.' },
+    pub: { nom: 'Publicité', k: 'plateau', x: 1.6, mult: 9, cr: .02, noms: ['Studio {N}', 'Agence {N}'], txt: 'Des affiches dont tout le monde se souvient.' },
+    media: { nom: 'Édition et radio', k: 'ventes', x: .016, mult: 8, cr: 0, noms: ['Éditions {N}', 'Radio {N}'], txt: 'Une voix que tout le pays connaît.' },
+    logiciel: { nom: 'Logiciels', k: 'frais', x: .03, mult: 14, cr: .04, noms: ['{N} Logiciels', 'Ateliers numériques {N}'], txt: 'Des outils qui font gagner une heure par jour à tout le monde.' },
+    energie: { nom: 'Énergie', k: 'frais', x: .022, mult: 10, cr: .025, noms: ['Énergies {N}', 'Solaire {N}'], txt: 'Des panneaux sur tous les toits, et des factures qui baissent.' },
+    ecole: { nom: 'Formation', k: 'salaires', x: .014, mult: 11, cr: .02, noms: ['École {N}', 'Institut {N}'], txt: 'Une école d\'où l\'on sort avec un métier, et souvent un emploi.' },
+    paiement: { nom: 'Paiement', k: 'ventes', x: .014, mult: 13, cr: .035, noms: ['{N} Paiements', 'Banque {N}'], txt: 'Payer en un geste, partout, sans y penser.' },
+    hotel: { nom: 'Hôtels', k: 'ventes', x: .012, mult: 11, cr: .02, noms: ['Hôtels {N}', 'Auberges {N}'], txt: 'Des chambres avec vue, et ton enseigne au rez-de-chaussée.' },
+    gourmand: { nom: 'Confiserie', k: 'ventes', x: .014, mult: 12, cr: .02, noms: ['Chocolats {N}', 'Confitures {N}'], txt: 'La recette est dans un coffre. Le coffre est dans un autre coffre.' },
+    luxe: { nom: 'Luxe', k: 'plateau', x: 1.3, mult: 15, cr: .035, noms: ['Maison {N}', 'Joaillerie {N}'], txt: 'Six mois d\'attente pour un bracelet. Et personne ne se plaint.' },
+    batiment: { nom: 'Construction', k: 'travaux', x: .05, mult: 9, cr: .01, noms: ['Constructions {N}', 'Charpentes {N}'], txt: 'Des chantiers finis à l\'heure. Oui, à l\'heure.' },
+    jouets: { nom: 'Jouets', k: 'ventes', x: .012, mult: 10, cr: .01, noms: ['Jouets {N}', 'Jeux {N}'], txt: 'Des jouets en bois qui passent aux petits-enfants.' }
+  };
+  /* Au-delà, une entreprise de plus dans le même domaine n'apporte presque rien. */
+  PSM.PLAFONDS = { transport: .45, matiere: .16, frais: .25, salaires: .12, ventes: .22, travaux: .35, plateau: 12 };
+  PSM.NOMS_BONUS = { ventes: 'Ventes', matiere: 'Coût des marchandises', salaires: 'Salaires', frais: 'Frais', transport: 'Transport', travaux: 'Prix des ouvertures', plateau: 'Notoriété', rd: 'Vitesse des améliorations', qmax: 'Qualité maximale', socle: 'Réputation minimale' };
+  PSM.TAILLES = ['Petite entreprise', 'Entreprise moyenne', 'Grande entreprise'];
+
+  PSM.FORCES = {
+    equipe: { nom: 'Équipe soudée', txt: 'l\'intégration ira plus vite' },
+    marque: { nom: 'Marque adorée', txt: 'ta réputation y gagne 3 points' },
+    clients: { nom: 'Clientèle fidèle', txt: 'ses bénéfices montent une fois chez toi' },
+    elan: { nom: 'En plein élan', txt: 'ses bénéfices grandissent plus vite' },
+    murs: { nom: 'Propriétaire de ses murs', txt: 'elle se revend plus cher' }
+  };
+  PSM.FAIBLESSES = {
+    chef: { nom: 'Direction têtue', txt: 'l\'intégration sera plus longue' },
+    machines: { nom: 'Machines fatiguées', txt: 'elle gagne moins tant que tu n\'y investis pas' },
+    recul: { nom: 'Marché en recul', txt: 'ses bénéfices s\'effritent chaque année' }
+  };
+  PSM.LOUPS = [
+    'son plus gros client s\'en va dans six mois',
+    'un tiroir entier de factures oubliées',
+    'un procès dont personne n\'avait parlé',
+    'des stocks à moitié vides',
+    'un toit d\'usine à refaire entièrement'
+  ];
+
+  /* ---------- les grands projets ----------
+     parts : la dépense à chaque étape. mois : la durée. bon : l'effet une fois terminé. revenu : part du coût gagnée chaque année.
+     choix : la décision de la deuxième étape. lieux : les pays où c'est possible (sinon, tous ceux où tu es). */
+  const m = S => S.boite.metier, internet = S => m(S) === 'appli';
+  PSM.PARTS_PROJET = [.2, .5, .3];
+  PSM.PROJETS = [
+    { id: 'fondation', nom: () => 'Une fondation à ton nom', court: () => 'La fondation', cout: 80e6, mois: [5, 8, 5], rep: 10, bon: { socle: 70 },
+      txt: () => 'Ton nom servira à autre chose qu\'à vendre. Et on s\'en souviendra plus longtemps.',
+      etapes: ['Réunir les bonnes personnes', 'Choisir la mission', 'Ouvrir les portes'],
+      choix: { q: 'À quoi servira la fondation ?', a: { t: 'Des bourses pour apprendre un métier', bon: { salaires: .98 } }, b: { t: 'Des repas pour celles et ceux qui n\'en ont pas', rep: 6 } },
+      fin: () => 'Le premier matin, la file d\'attente fait le tour du pâté de maisons. Quelqu\'un a apporté des fleurs.',
+      savoir: () => 'En France, une fondation d\'entreprise s\'engage pour cinq ans au moins, avec un budget minimum de 150 000 €.' },
+    { id: 'rail', nom: S => internet(S) ? 'Un câble au fond de la mer' : 'Ta propre ligne de train', court: S => internet(S) ? 'Le câble sous-marin' : 'La ligne de train', cout: 200e6, mois: [6, 9, 6], bon: S => internet(S) ? { matiere: .92, ventes: 1.02 } : { transport: .75 },
+      txt: S => internet(S) ? 'Ton appli traversera l\'océan par ton propre tuyau. Fini de faire la queue avec tout le monde.' : 'Des wagons à tes couleurs, la nuit, d\'un bout à l\'autre du continent.',
+      etapes: ['Dessiner le tracé', 'Décider qui l\'utilisera', 'Mettre en service'],
+      choix: { q: 'Qui pourra en profiter ?', a: { t: 'Seulement ton entreprise', bon: S => internet(S) ? { matiere: .97 } : { transport: .92 } }, b: { t: 'Louer la place libre aux autres', revenu: .07 } },
+      fin: S => internet(S) ? 'Le premier message envoyé dans le câble : « Allô ? » Tout le monde applaudit quand même.' : 'Le premier train part à 23 h 12. À l\'heure. Le chef de gare a les yeux qui brillent.',
+      savoir: S => internet(S) ? 'Environ 99 % du trafic internet entre les continents passe par des câbles posés au fond de la mer.' : 'Selon l\'Ademe, transporter des marchandises en train émet neuf fois moins de CO₂ que par la route.' },
+    { id: 'eolien', nom: () => 'Un parc éolien en mer', court: () => 'Le parc éolien', cout: 480e6, mois: [6, 10, 8], bon: { frais: .9 }, revenu: .05,
+      lieux: ['GB', 'DE', 'NL', 'DK', 'BE', 'FR', 'CN', 'PL', 'KR', 'VN', 'US', 'NO', 'SE', 'JP', 'IE', 'PT', 'IT', 'ES', 'FI', 'EE', 'GR', 'BR', 'AU'],
+      txt: () => 'De grandes ailes au large, et du courant pour toutes tes adresses.',
+      etapes: ['Mesurer le vent', 'Choisir l\'emplacement', 'Dresser les mâts'],
+      choix: { q: 'Où planter les éoliennes ?', a: { t: 'Loin au large, hors de vue', cout: 1.12, rep: 5 }, b: { t: 'Plus près, pour finir plus vite', temps: .7, rep: -3 } },
+      fin: () => 'Les pales se mettent à tourner. Au port, les anciens hochent la tête : « Ça a de l\'allure. »',
+      savoir: () => 'Le premier parc en mer de France, au large de Saint-Nazaire, compte 80 éoliennes. Selon EDF, il couvre la consommation de 700 000 personnes.' },
+    { id: 'recherche', nom: () => 'Un centre de recherche', court: () => 'Le centre de recherche', cout: 1.1e9, mois: [8, 10, 8], bon: { qmax: 5, rd: 1.25 },
+      txt: () => 'Des gens brillants, des tableaux couverts de formules et une machine à café qui marche vraiment.',
+      etapes: ['Attirer des têtes chercheuses', 'Fixer la règle du jeu', 'Ouvrir les laboratoires'],
+      choix: { q: 'Que faire des découvertes ?', a: { t: 'Les partager avec tout le monde', rep: 7 }, b: { t: 'Les garder pour toi', bon: { rd: 1.3 } } },
+      fin: S => `La première découverte tombe un mardi, à 3 h du matin. ${internet(S) ? 'Ton appli n\'avait' : 'Tes produits n\'avaient'} jamais eu autant d'avance.`,
+      savoir: () => 'En 2024, l\'Union européenne a consacré 2,2 % de sa richesse à la recherche. Son objectif est de 3 %.' },
+    { id: 'course', nom: () => 'Une grande course à ton nom', court: S => `Le Tour ${S.boite.nom}`, cout: 2.4e9, mois: [8, 10, 8], bon: { plateau: 7, ventes: 1.03 },
+      txt: () => 'Trois semaines de vélo, des millions de gens au bord des routes, et ton nom sur le maillot de tête.',
+      etapes: ['Dessiner le parcours', 'Trouver l\'esprit de la course', 'Donner le départ'],
+      choix: { q: 'Quelle course veux-tu ?', a: { t: 'Une fête gratuite dans chaque village', rep: 6, bon: { ventes: 1.02 } }, b: { t: 'Des droits télé vendus au plus offrant', revenu: .06 } },
+      fin: () => 'Colette tient le drapeau du départ. Elle le tient bien. Elle le garde, d\'ailleurs.',
+      savoir: () => 'Le Tour de France est né en 1903 pour relancer un journal, L\'Auto. Ses ventes ont plus que doublé pendant la course.' },
+    { id: 'quartier', nom: () => 'Un quartier pour tes équipes', court: () => 'Le quartier', cout: 4e9, mois: [7, 10, 8], bon: { salaires: .94 }, revenu: .02, rep: 4,
+      txt: () => 'Des logements à dix minutes du travail, avec des arbres et une vraie place au milieu.',
+      etapes: ['Choisir le terrain', 'Dessiner les maisons', 'Remettre les clés'],
+      choix: { q: 'À quoi ressemblera le quartier ?', a: { t: 'Des maisons avec jardin', cout: 1.1, bon: { salaires: .97 } }, b: { t: 'Des immeubles et une grande école', rep: 7 } },
+      fin: () => 'Le premier soir, quelqu\'un sort une table sur la place. Puis dix. Puis toutes.',
+      savoir: () => 'À partir de 1874, le chocolatier Menier a construit plus de 300 maisons à Noisiel pour les familles de l\'usine, avec une école gratuite.' },
+    { id: 'carbone', nom: S => internet(S) ? 'Des serveurs zéro carbone' : 'Une usine zéro carbone', court: S => internet(S) ? 'Les serveurs verts' : 'L\'usine verte', cout: 6.5e9, mois: [8, 12, 9], bon: { matiere: .9 }, rep: 5,
+      txt: S => internet(S) ? 'Une salle des machines qui ne rejette rien, et qui chauffe la piscine d\'à côté.' : 'Une usine sans cheminée. Les enfants du coin demandent où est la fumée.',
+      etapes: ['Tout repenser', 'Choisir l\'énergie', 'Allumer la première ligne'],
+      choix: { q: 'Avec quelle énergie ?', a: { t: 'La chaleur du sous-sol', temps: 1.25, bon: { matiere: .97 } }, b: { t: 'Le vent et le soleil', temps: .8 } },
+      fin: () => 'L\'inspectrice cherche la cheminée pendant vingt minutes. Il n\'y en a pas. Elle signe.',
+      savoir: () => 'L\'industrie rejette directement environ un quart du CO₂ lié à l\'énergie dans le monde, selon l\'Agence internationale de l\'énergie.' },
+    { id: 'parc', nom: () => 'Un parc d\'attractions à ton nom', court: S => `Le Monde de ${S.boite.nom}`, cout: 17e9, mois: [9, 12, 9], bon: { ventes: 1.05 }, revenu: .05,
+      txt: () => 'Des manèges, une fanfare et une file d\'attente où l\'on s\'amuse déjà.',
+      etapes: ['Imaginer les manèges', 'Choisir la grande attraction', 'Couper le ruban'],
+      choix: { q: 'Et pour faire venir la foule ?', a: { t: 'Un grand huit qui traverse tout le parc', cout: 1.08, revenu: .02 }, b: { t: 'L\'entrée gratuite pour les écoles', rep: 8 } },
+      fin: () => 'Tu fais le premier tour de manège. Puis le deuxième. On vient te chercher au huitième.',
+      savoir: () => 'Le premier Legoland a ouvert en 1968 au Danemark, à côté de l\'usine de briques. On y attendait 300 000 personnes la première année : 625 000 sont venues.' },
+    { id: 'orbite', nom: S => ({ boulangerie: 'Une boulangerie en orbite', burger: 'Un restaurant en orbite', mode: 'Une boutique en orbite', cosmetiques: 'Un institut de beauté en orbite', velo: 'Une piste cyclable en orbite', appli: 'Un bureau en orbite' })[m(S)], court: () => 'L\'adresse en orbite', cout: 42e9, mois: [12, 14, 10], bon: { ventes: 1.08 }, rep: 10,
+      lieux: ['FR', 'US', 'JP', 'IN', 'KR', 'NZ', 'BR', 'CN', 'KZ', 'NO', 'SE', 'AU'],
+      txt: () => 'La seule adresse du groupe où l\'on peut voir toutes les autres par la fenêtre.',
+      etapes: ['Construire le module', 'Choisir l\'équipage', 'Lancer le compte à rebours'],
+      choix: { q: 'Qui montera en premier ?', a: { t: 'Des gens tirés au sort parmi ta clientèle', bon: { ventes: 1.03 } }, b: { t: 'Une équipe de scientifiques', rep: 8, bon: { rd: 1.2 } } },
+      fin: S => `${{ boulangerie: 'Le premier croissant flotte dans la cabine. Il est tiède. Il est parfait.', burger: 'Le premier burger se sert en apesanteur. Il faut rattraper les cornichons.', mode: 'Le premier manteau est essayé la tête en bas. Il tombe très bien.', cosmetiques: 'La première crème flotte en petites bulles. Tout l\'équipage a la peau douce.', velo: 'Le premier tour de piste dure une heure et demie : c\'est aussi un tour de la Terre.', appli: 'Première notification reçue depuis l\'espace : « N\'oublie pas de boire de l\'eau. »' }[m(S)]}`,
+      savoir: () => 'À 400 km d\'altitude, une station fait le tour de la Terre en une heure et demie. On y voit seize levers de soleil par jour.' }
+  ];
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* groupe.js */
+/* Le groupe, après le milliard : rachats d'entreprises et grands projets. Tout tient dans S.groupe.
+   bon : les effets en cours, recalculés à chaque changement et lus par le moteur (ventes, matiere, salaires, frais, transport, travaux, rd,
+   plateau, qmax, socle). */
+(function (G) {
+  const PSM = G.PSM, { PAYS, SECTEURS, PLAFONDS, PROJETS, SIEGES } = PSM;
+  const { MOIS, alea, entier, tire, borne, arrondi } = PSM;
+  const non = msg => ({ ok: false, msg }), oui = (x = {}) => ({ ok: true, ...x }), sou = 'Il te manque de la trésorerie pour ça.';
+  const val = (x, S) => typeof x === 'function' ? x(S) : x;
+  const PAR = {}; PROJETS.forEach(p => PAR[p.id] = p);
+  const PARTS = { petite: [.02, .05, 0], moyenne: [.06, .11, 1], grande: [.13, .22, 2] }; // prix, en part de la valeur de ton entreprise
+  const DEVELOPPER = [.3, .25, .2], MISE = .2; // ce que rapporte chaque investissement dans une même entreprise, et sa part de ce qu'elle vaut
+  /* Même les plus grosses affaires du monde ont une taille : au-delà de quelques centaines de milliards, il n'y a plus grand-chose à acheter. */
+  const taille = x => x / (1 + x / 4e11);
+  const PLACES = 4, ENSEMBLE = 2, OFFRES = 3;
+
+  const neuf = () => ({ ouvert: 0, offres: [], societes: [], projet: null, faits: {}, bon: {}, n: 0, lu: 0, prochaine: 0 });
+  const qmax = S => PSM.QMAX + (S.groupe.bon.qmax || 0);
+
+  /* ---------- ce que le groupe rapporte et ce qu'il vaut ---------- */
+  // Ton réseau et ta réputation profitent à toutes les entreprises du groupe.
+  const reseau = S => (1 + .006 * Math.max(0, PSM.ouverts(S).length - 10)) * (.9 + S.boite.rep / 500);
+  const anSociete = (S, e) => e.prof * reseau(S) * (e.faible === 'machines' && !e.dev ? .9 : 1);
+  const gainSociete = (S, e) => anSociete(S, e) / 12 * (e.integ || !e.mode ? .7 : 1);
+  function revenuProjets(S) {
+    let t = 0; const f = S.groupe.faits;
+    for (const id in f) { const p = PAR[id], o = p.choix[f[id].o]; t += p.cout * ((p.revenu || 0) + (o.revenu || 0)) / 12; }
+    return t;
+  }
+  const profitGroupe = S => S.groupe.societes.reduce((t, e) => t + gainSociete(S, e), 0) + revenuProjets(S);
+  // Tant qu'elle s'installe, elle compte pour ce que tu l'as payée : la bonne affaire se voit une fois qu'elle a trouvé sa place.
+  const valeurSociete = (S, e) => e.mode && !e.integ ? anSociete(S, e) * e.mult : e.paye;
+  function valeurGroupe(S) {
+    const g = S.groupe; let t = g.societes.reduce((x, e) => x + valeurSociete(S, e), 0) + (g.projet ? g.projet.mis : 0);
+    for (const id in g.faits) t += g.faits[id].mis;
+    return t;
+  }
+
+  /* ---------- effets sur le reste de l'entreprise ---------- */
+  const douce = (x, max) => max * (1 - Math.exp(-x / max));
+  const poids = e => (1 + e.t) * (e.mode === 'nom' ? .5 : 1) * (1 + .15 * e.dev);
+  const MULTIPLIE = { ventes: 1, matiere: -1, salaires: -1, frais: -1, transport: -1, travaux: -1 };
+  function calculer(S, societes = S.groupe.societes) {
+    const pts = {}, b = {};
+    for (const e of societes) if (e.mode && !e.integ) { const s = SECTEURS[e.s]; pts[s.k] = (pts[s.k] || 0) + s.x * poids(e); }
+    for (const k in pts) b[k] = k === 'plateau' ? douce(pts[k], PLAFONDS[k]) : 1 + MULTIPLIE[k] * douce(pts[k], PLAFONDS[k]);
+    const ajouter = l => { for (const k in l) if (k === 'plateau' || k === 'qmax') b[k] = (b[k] || 0) + l[k]; else if (k === 'socle') b[k] = Math.max(b[k] || 0, l[k]); else b[k] = (b[k] || 1) * l[k]; };
+    for (const id in S.groupe.faits) { const p = PAR[id]; ajouter(val(p.bon, S)); ajouter(val(p.choix[S.groupe.faits[id].o].bon, S)); }
+    return b;
+  }
+  const recalculer = S => { S.groupe.bon = calculer(S); };
+  /* Ce qu'une entreprise apportera à ton métier, compte tenu de celles que tu as déjà. */
+  function apport(S, e, mode = e.mode || 'groupe') {
+    const s = SECTEURS[e.s]; if (!s) return null;
+    const autres = S.groupe.societes.filter(x => x.id !== e.id && x.mode).map(x => ({ ...x, integ: null })), un = k => (k === 'plateau' ? 0 : 1);
+    const avant = calculer(S, autres)[s.k] ?? un(s.k), apres = calculer(S, [...autres, { ...e, mode, integ: null, dev: e.dev || 0 }])[s.k];
+    return { k: s.k, x: s.k === 'plateau' ? apres - avant : apres / avant - 1 };
+  }
+
+  /* ---------- les entreprises à vendre ---------- */
+  const AVANT = ['HU', 'CN', 'KR', 'VN']; // le nom de famille y vient en premier
+  function famille(nom, c) {
+    const l = nom.split(' ');
+    if (AVANT.includes(c) || /^(Tan|Lim) \S+ /.test(nom)) return l[0];
+    if (c === 'IS') return l[0]; // pas de nom de famille en Islande : on s'appelle par le prénom
+    return l.length > 2 && !/^(El|Al|de|van|Da)$/.test(l[1]) ? l[l.length - 1] : l.slice(1).join(' ');
+  }
+  const pris = S => new Set([...S.groupe.offres, ...S.groupe.societes].map(x => x.nom));
+  function identite(S, c, modele) {
+    const deja = pris(S), l = PAYS[c].noms.slice().sort(() => alea(S) - .5);
+    for (const chef of l) for (const m of modele) { const nom = m.replace('{N}', famille(chef, c)); if (!deja.has(nom)) return { nom, chef }; }
+    return null;
+  }
+  function paysEnseigne(S) {
+    const place = PSM.codes(S).length < SIEGES[S.boite.siege].pays, l = [];
+    for (const c in PAYS) {
+      const p = S.pays[c]; if (S.groupe.offres.some(o => o.g === 'enseigne' && o.c === c)) continue;
+      if (!p) { if (place) l.push([c, 3 * Math.pow(PSM.tailleMax(S, c), .4)]); } else if (p.ouvert && !p.chantier && (p.mode !== 'filiale' || p.unites < PSM.tailleMax(S, c) * .4)) l.push([c, Math.pow(PSM.tailleMax(S, c), .4)]);
+    }
+    return auPoids(S, l);
+  }
+  function auPoids(S, l) {
+    if (!l.length) return null;
+    let t = alea(S) * l.reduce((x, y) => x + y[1], 0), i = 0;
+    while ((t -= l[i][1]) > 0 && i < l.length - 1) i++;
+    return l[i][0];
+  }
+  function tirerOffre(S) {
+    const g = S.groupe, v = PSM.valeur(S), la = new Set(g.offres.map(o => o.g)), j = S.jour;
+    const genres = [['petite', 3], ['moyenne', 3], ['grande', 2.4], ['enseigne', 2.4]].filter(x => !la.has(x[0]));
+    const genre = auPoids(S, genres);
+    if (genre === 'enseigne') {
+      const c = paysEnseigne(S); if (!c) return null;
+      const m = PSM.METIERS[S.boite.metier], who = identite(S, c, ['{N}']); if (!who) return null;
+      const u = PSM.coutUnite(S, c), n = Math.max(2, Math.round(Math.min(PSM.tailleMax(S, c) * (.16 + .16 * alea(S)), v * .2 / u)));
+      const chef = who.chef, nom = { boulangerie: 'Aux Fours {N}', burger: 'Chez {N}', mode: '{N} Habille', cosmetiques: 'Bains {N}', velo: 'Cycles {N}', appli: '{N} Connect' }[S.boite.metier].replace('{N}', famille(chef, c));
+      return { id: ++g.n, g: genre, s: 'enseigne', c, n, nom, chef, v: entier(S, 1, 1e9), prix: arrondi(Math.max(1e6, n * u * (1.05 + .25 * alea(S)))), rival: alea(S) < .3, de: j, fin: j + entier(S, 110, 170), un: m.un };
+    }
+    const deja = new Set(g.offres.map(o => o.s)), a = {}; g.societes.forEach(e => a[e.s] = (a[e.s] || 0) + 1);
+    const s = auPoids(S, Object.keys(SECTEURS).filter(k => !deja.has(k) && !(SECTEURS[k].sauf || []).includes(S.boite.metier)).map(k => [k, 1 / (1 + 1.5 * (a[k] || 0))])), def = SECTEURS[s];
+    const c = auPoids(S, Object.keys(PAYS).map(k => [k, Math.pow(PAYS[k].pop, .35) * PSM.niveauVie(k) * (S.pays[k] ? 2.5 : 1)]));
+    const variantes = def.metier ? def.metier[S.boite.metier] : def.noms.map(n => [n, def.nom, def.txt]), o0 = Math.floor(alea(S) * variantes.length), who = identite(S, c, [variantes[o0][0], variantes[1 - o0][0]]); if (!who) return null;
+    const va = variantes.find(x => x[0].replace('{N}', famille(who.chef, c)) === who.nom), [bas, haut, t] = PARTS[genre];
+    let prix = taille(v * (bas + (haut - bas) * alea(S)));
+    if (genre === 'petite') prix = Math.min(prix, Math.max(v * .008, S.tresorerie * .7)); // toujours une affaire à ta portée
+    const mult = def.mult * (.88 + .24 * alea(S)), forme = .92 + .2 * alea(S), force = tire(S, Object.keys(PSM.FORCES)), faible = alea(S) < .45 ? tire(S, Object.keys(PSM.FAIBLESSES).filter(x => !(x === 'recul' && force === 'elan') && !(x === 'chef' && force === 'equipe'))) : null;
+    return { id: ++g.n, g: genre, s, t, c, nom: who.nom, chef: who.chef, metier: va[1], txt: va[2], v: entier(S, 1, 1e9), mult: Math.round(mult * 10) / 10, prof: prix / mult, prix: arrondi(prix * forme), force, faible, loup: alea(S) < .3 ? entier(S, 0, PSM.LOUPS.length - 1) : -1, vu: false, rival: alea(S) < .33, de: j, fin: j + entier(S, 100, 165) };
+  }
+  function proposerOffre(S, muet) {
+    const o = tirerOffre(S); if (!o) return null;
+    S.groupe.offres.push(o);
+    if (!muet) PSM.dire(S, `À vendre : ${o.nom}, ${PAYS[o.c].en}.`, 'info', o.c);
+    return o;
+  }
+  function ouvrirGroupe(S) {
+    const g = S.groupe; if (g.ouvert) return;
+    g.ouvert = Math.max(1, S.jour);
+    for (let i = 0; i < OFFRES + 2 && g.offres.length < OFFRES; i++) proposerOffre(S, true);
+    g.prochaine = S.jour + entier(S, 40, 70);
+    PSM.signal(S, { t: 'groupe' });
+  }
+
+  /* ---------- racheter ---------- */
+  const places = S => PLACES + Object.keys(S.groupe.faits).length;
+  const enCours = S => S.groupe.societes.filter(e => e.integ || !e.mode).length;
+  const TONS = { bas: .85, juste: 1, haut: 1.1 };
+  const prixPour = (o, ton) => arrondi(o.prix * TONS[ton]);
+  const chanceBas = (S, o) => borne(.3 + .045 * (PSM.niv(S, 'vente') - 1) + (S.boite.rep - 50) / 250 - (o.rival ? .2 : 0), .1, .85);
+  const coutAudit = o => arrondi(o.prix * .015);
+  const dureeIntegration = (S, e, mode) => Math.round([130, 190, 270][e.t] * (mode === 'nom' ? .6 : 1) * (1 - .035 * (PSM.niv(S, 'equipe') - 1)) * (e.force === 'equipe' ? .7 : 1) * (e.faible === 'chef' ? 1.35 : 1) * (e.haut ? .75 : 1));
+  function peutRacheter(S, o) {
+    if (o.g === 'enseigne') {
+      const p = S.pays[o.c];
+      if (!p && PSM.codes(S).length >= SIEGES[S.boite.siege].pays) return `Ton siège peut suivre ${SIEGES[S.boite.siege].pays} pays au maximum. Agrandis-le d'abord.`;
+      if (p && p.chantier) return `Un chantier est déjà en cours ${PAYS[o.c].en}. Attends qu'il se termine.`;
+      return null;
+    }
+    if (S.groupe.societes.length >= places(S)) return 'Ton groupe est au complet. Termine un grand projet pour gagner une place, ou revends une entreprise.';
+    if (enCours(S) >= ENSEMBLE) return 'Deux entreprises prennent déjà leurs marques chez toi. Laisse-leur un peu de temps.';
+    return null;
+  }
+  function auditer(S, id) {
+    const o = S.groupe.offres.find(x => x.id === id); if (!o || o.vu || o.g === 'enseigne') return non('Rien à vérifier ici.');
+    const x = coutAudit(o); if (S.tresorerie < x) return non(sou);
+    S.tresorerie -= x; o.vu = true; PSM.xp(S, 'gestion', 20);
+    if (o.loup >= 0) { o.prof *= .72; o.prix = arrondi(o.prix * .72); }
+    let hausse = false; if (o.rival) { o.rival = false; if (o.loup < 0) { o.prix = arrondi(o.prix * 1.07); hausse = true; } }
+    return oui({ cout: x, loup: o.loup, hausse });
+  }
+  function acheter(S, id, ton = 'juste') {
+    const g = S.groupe, o = g.offres.find(x => x.id === id); if (!o) return non('Cette entreprise n\'est plus à vendre.');
+    const pb = peutRacheter(S, o); if (pb) return non(pb);
+    const prix = prixPour(o, ton); if (S.tresorerie < prix) return non(sou);
+    const enlever = () => { g.offres = g.offres.filter(x => x.id !== id); g.prochaine = Math.min(g.prochaine, S.jour + entier(S, 25, 45)); };
+    if (ton === 'bas' && alea(S) >= chanceBas(S, o)) {
+      enlever(); PSM.xp(S, 'vente', 12); PSM.dire(S, `${o.nom} trouve ton offre trop basse et part avec quelqu'un d'autre.`, 'mauvais', o.c);
+      return oui({ refus: true, offre: o });
+    }
+    S.tresorerie -= prix; enlever(); S.stats.rachats = (S.stats.rachats || 0) + 1; PSM.xp(S, 'vente', ton === 'bas' ? 40 : 20);
+    if (o.g === 'enseigne') { reprendreEnseigne(S, o); return oui({ cout: prix, enseigne: o }); }
+    const e = { id: o.id, s: o.s, t: o.t, c: o.c, nom: o.nom, chef: o.chef, metier: o.metier, v: o.v, mult: o.mult, prof: o.prof, force: o.force, faible: o.faible, loup: o.vu ? -1 : o.loup, paye: prix, j: S.jour, mode: null, integ: null, dev: 0, chant: null, haut: ton === 'haut' };
+    g.societes.push(e);
+    if (e.force === 'marque') PSM.reputation(S, 3);
+    PSM.dire(S, `${S.boite.nom} rachète ${o.nom} pour ${PSM.euros(prix)}.`, 'bon', o.c);
+    return oui({ cout: prix, societe: e });
+  }
+  function reprendreEnseigne(S, o) {
+    const c = o.c, p = S.pays[c], j = S.jour;
+    if (!p) { const q = S.pays[c] = PSM.etatPays('filiale', 46, 1); q.chantier = { t: 'ouverture', de: j, a: j + 45, vers: o.n }; }
+    else if (p.mode !== 'filiale') { p.chantier = { t: 'conversion', de: j, a: j + 45, vers: Math.max(o.n, Math.ceil(p.unites * .35)) }; p.notoriete = Math.max(p.notoriete, 46); }
+    else { p.chantier = { t: 'agrandir', de: j, a: j + 45, vers: Math.min(PSM.tailleMax(S, c), p.unites + o.n) }; p.notoriete = Math.min(97, p.notoriete + 12); }
+    PSM.dire(S, `${o.nom} change d'enseigne : ${PSM.nombre(o.n)} ${PSM.METIERS[S.boite.metier].des} à ton nom ${PAYS[c].en}.`, 'bon', c);
+  }
+  /* mode : « nom » (elle garde son enseigne) ou « groupe » (elle prend la tienne). */
+  function integrer(S, id, mode) {
+    const e = S.groupe.societes.find(x => x.id === id); if (!e || e.mode) return non('');
+    e.mode = mode; e.integ = { de: S.jour, a: S.jour + dureeIntegration(S, e, mode) };
+    if (mode === 'nom') PSM.reputation(S, 2);
+    PSM.xp(S, 'equipe', 20); recalculer(S);
+    return oui({ jours: e.integ.a - e.integ.de });
+  }
+  function finIntegration(S, e) {
+    e.integ = null; if (e.mode === 'groupe') e.prof *= 1.12; if (e.force === 'clients') e.prof *= 1.1;
+    if (e.loup >= 0) { e.prof *= .72; PSM.dire(S, `Mauvaise surprise chez ${e.nom} : ${PSM.LOUPS[e.loup]}. Ses bénéfices baissent.`, 'mauvais', e.c); PSM.signal(S, { t: 'loup', id: e.id, loup: e.loup }); e.loup = -1; }
+    else PSM.dire(S, `${e.nom} a trouvé sa place dans le groupe.`, 'bon', e.c);
+    PSM.signal(S, { t: 'integre', id: e.id });
+  }
+  const coutDevelopper = e => arrondi(e.prof * e.mult * MISE);
+  function developper(S, id) {
+    const e = S.groupe.societes.find(x => x.id === id); if (!e) return non('');
+    if (e.integ || !e.mode) return non('Laisse-lui d\'abord le temps de s\'installer.');
+    if (e.chant) return non('Des travaux sont déjà en cours là-bas.');
+    if (e.dev >= DEVELOPPER.length) return non('Cette entreprise est au mieux de sa forme.');
+    const x = coutDevelopper(e); if (S.tresorerie < x) return non(sou);
+    S.tresorerie -= x; e.chant = { de: S.jour, a: S.jour + entier(S, 220, 320), mis: x }; PSM.xp(S, 'gestion', 12);
+    return oui({ cout: x });
+  }
+  // Ce que ton groupe lui apporte ne se vend pas avec elle : racheter pour revendre aussitôt ne rapporte presque rien.
+  const prixRevente = e => arrondi(e.prof / (e.mode === 'groupe' && !e.integ ? 1.12 : 1) * e.mult * .9 * (e.force === 'murs' ? 1.12 : 1));
+  function revendre(S, id, prix) {
+    const g = S.groupe, e = g.societes.find(x => x.id === id); if (!e) return non('');
+    if (prix === undefined && (e.integ || !e.mode)) return non('Attends la fin de son installation.');
+    const x = prix ?? prixRevente(e); g.societes = g.societes.filter(y => y.id !== id); S.tresorerie += x; recalculer(S);
+    PSM.dire(S, `Tu revends ${e.nom} pour ${PSM.euros(x)}.`, 'info', e.c);
+    return oui({ gain: x });
+  }
+
+  /* ---------- Mastok, le concurrent de toujours ---------- */
+  const prixMastok = S => arrondi(taille(PSM.valeur(S) * .06));
+  const mastokAVendre = S => S.rival.actif && !S.rival.rachete && S.rival.pays.length > 6;
+  function reprendreMastok(S) {
+    S.rival.rachete = true; S.rival.actif = false;
+    for (const c of PSM.ouverts(S)) if (S.rival.pays.includes(c)) { const p = S.pays[c]; p.notoriete = Math.min(97, p.notoriete + 14); if (p.mode === 'filiale') p.unites = Math.min(PSM.tailleMax(S, c), Math.ceil(p.unites * 1.2)); }
+    S.rival.pays = []; S.faits.mastok = S.jour;
+  }
+  function racheterMastok(S) {
+    if (!mastokAVendre(S)) return non('Mastok n\'est pas à vendre.');
+    const x = prixMastok(S); if (S.tresorerie < x) return non(sou);
+    S.tresorerie -= x; reprendreMastok(S); S.stats.rachats = (S.stats.rachats || 0) + 1;
+    PSM.dire(S, `${S.boite.nom} rachète Mastok. Edgar rend les clés.`, 'bon'); PSM.signal(S, { t: 'fete' });
+    return oui({ cout: x });
+  }
+
+  /* ---------- grands projets ---------- */
+  const coutEtape = (S, p, n, o) => arrondi(p.cout * PSM.PARTS_PROJET[n] * PSM.regle(S).k * (n === 1 && o ? p.choix[o].cout || 1 : 1));
+  const coutProjet = (S, p) => [0, 1, 2].reduce((t, n) => t + coutEtape(S, p, n), 0);
+  /* Trois endroits possibles, sur des continents différents quand c'est possible. */
+  function lieuxProjet(S, id) {
+    const p = PAR[id], l = PSM.ouverts(S).filter(c => !p.lieux || p.lieux.includes(c)); if (!l.length) return [S.boite.pays];
+    const note = c => PSM.tailleMax(S, c) * PSM.niveauVie(c) * (120 - S.pays[c].notoriete) * (c === S.boite.pays ? 1.6 : 1), r = [];
+    l.sort((a, b) => note(b) - note(a));
+    for (const c of l) if (r.length < 3 && !r.some(x => PAYS[x].cont === PAYS[c].cont)) r.push(c);
+    for (const c of l) if (r.length < 3 && !r.includes(c)) r.push(c);
+    return r;
+  }
+  function lancerProjet(S, id, c) {
+    const g = S.groupe, p = PAR[id]; if (!p || g.faits[id]) return non('C\'est déjà fait.');
+    if (g.projet) return non('Un grand projet à la fois : toute l\'équipe est dessus.');
+    const x = coutEtape(S, p, 0); if (S.tresorerie < x) return non(sou);
+    S.tresorerie -= x; g.projet = { id, c: c && PAYS[c] ? c : lieuxProjet(S, id)[0], e: 0, de: S.jour, a: S.jour + p.mois[0] * MOIS, mis: x, o: null, attente: false };
+    PSM.dire(S, `Grand projet lancé ${PAYS[g.projet.c].en} : ${p.nom(S).toLowerCase()}.`, 'bon', g.projet.c); PSM.xp(S, 'creation', 25);
+    return oui({ cout: x });
+  }
+  function suiteProjet(S, o) {
+    const g = S.groupe, q = g.projet; if (!q || !q.attente) return non('');
+    const p = PAR[q.id], n = q.e + 1; if (n === 1 && !p.choix[o]) return non('');
+    const x = coutEtape(S, p, n, o); if (S.tresorerie < x) return non(sou);
+    S.tresorerie -= x; q.mis += x; q.e = n; q.attente = false; if (n === 1) q.o = o;
+    q.de = S.jour; q.a = S.jour + Math.round(p.mois[n] * MOIS * (p.choix[q.o].temps || 1));
+    return oui({ cout: x });
+  }
+  function finEtape(S) {
+    const g = S.groupe, q = g.projet, p = PAR[q.id];
+    if (q.e < 2) { q.attente = true; PSM.dire(S, `${p.court(S)} : « ${p.etapes[q.e]} », c'est fait. La suite attend ton feu vert.`, 'bon', q.c); PSM.signal(S, { t: 'etape', id: q.id }); return; }
+    const o = p.choix[q.o]; g.projet = null; g.faits[q.id] = { j: S.jour, c: q.c, o: q.o, mis: q.mis }; S.stats.projets = (S.stats.projets || 0) + 1;
+    recalculer(S); PSM.reputation(S, (p.rep || 0) + (o.rep || 0));
+    for (const c of PSM.ouverts(S)) S.pays[c].notoriete = Math.min(99, S.pays[c].notoriete + (c === q.c ? 15 : 3));
+    PSM.dire(S, `Grand projet terminé ${PAYS[q.c].en} : ${p.nom(S).toLowerCase()}.`, 'bon', q.c); PSM.signal(S, { t: 'oeuvre', id: q.id });
+  }
+  const progresProjet = S => { const q = S.groupe.projet; return !q ? 0 : (q.e + (q.attente ? 1 : borne((S.jour - q.de) / (q.a - q.de), 0, 1))) / 3; };
+
+  /* ---------- le temps ---------- */
+  function jourGroupe(S) {
+    const g = S.groupe; if (!g.ouvert) return;
+    const x = profitGroupe(S) / MOIS; S.tresorerie += x; S.moisEnCours.net += x; S.moisEnCours.g = (S.moisEnCours.g || 0) + x;
+    let change = false;
+    for (const e of g.societes) {
+      if (!e.mode && S.jour - e.j > 20) integrer(S, e.id, 'nom'); // personne n'a choisi : elle garde son nom
+      if (e.integ && S.jour >= e.integ.a) { finIntegration(S, e); change = true; }
+      if (e.chant && S.jour >= e.chant.a) { e.chant = null; e.prof *= 1 + DEVELOPPER[e.dev]; e.dev++; change = true; PSM.dire(S, `${e.nom} s'agrandit : ses bénéfices montent.`, 'bon', e.c); PSM.signal(S, { t: 'developpe', id: e.id }); }
+    }
+    if (g.projet && !g.projet.attente && S.jour >= g.projet.a) finEtape(S);
+    if (change) recalculer(S);
+    if (g.offres.some(o => S.jour >= o.fin)) g.offres = g.offres.filter(o => S.jour < o.fin);
+    if (g.offres.length < OFFRES && S.jour >= g.prochaine) { proposerOffre(S); g.prochaine = S.jour + entier(S, 35, 60); }
+  }
+  function moisGroupe(S) {
+    const g = S.groupe; if (!g.ouvert) { if (PSM.valeur(S) >= 1e9) ouvrirGroupe(S); return; }
+    for (const e of g.societes) { const s = SECTEURS[e.s]; e.prof *= 1 + (s.cr + (e.force === 'elan' ? .025 : 0) - (e.faible === 'recul' ? .03 : 0)) / 12 + (alea(S) - .5) * .012; }
+  }
+
+  Object.assign(PSM, {
+    groupeNeuf: neuf, qmax, profitGroupe, valeurGroupe, gainSociete, anSociete, valeurSociete, revenuProjets, recalculer, apport, famille,
+    ouvrirGroupe, placesGroupe: places, integrationsEnCours: enCours, prixPour, chanceBas, coutAudit, dureeIntegration, peutRacheter, auditer, acheter, integrer, coutDevelopper, DEVELOPPER, developper, prixRevente, revendre, proposerOffre,
+    prixMastok, mastokAVendre, reprendreMastok, racheterMastok, PROJET: PAR, coutEtape, coutProjet, lieuxProjet, lancerProjet, suiteProjet, progresProjet, jourGroupe, moisGroupe, bonusDe: (x, S) => val(x, S) || {}
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ancienne-partie.js */
+/* Remet au niveau une partie commencée avec une version précédente du jeu. Aucune partie ne doit jamais être perdue.
+   Règles pour ajouter du contenu :
+   - ne jamais retirer ni renommer un pays, un métier, un imprévu, un secteur, un grand projet ou un objectif : des parties s'en servent ;
+   - un nouveau champ simple s'écrit dans PSM.nouvelle (ou PSM.groupeNeuf) : il est ajouté tout seul aux anciennes parties ;
+   - si une ancienne partie demande plus que ça, augmente PSM.CONTENU et ajoute une étape ci-dessous ;
+   - garde une vraie partie de l'ancienne version dans outils/parties : les tests vérifient qu'elle s'ouvre et continue. */
+(function (G) {
+  const PSM = G.PSM;
+  PSM.CONTENU = 1;
+  // Ordre des objectifs dans la toute première version : une partie n'y gardait que son rang.
+  const PREMIERS = 'pub prix qualite deux bureau bras frontiere voyage adapter dixmille filiale direction cinq continent centmille atelier dix million continents bourse milliard trente monde'.split(' ');
+  const ETAPES = {
+    1: S => { // après le milliard : objectifs suivis par leur nom, groupe, rachats et grands projets
+      S.atteints = PREMIERS.slice(0, S.obj);
+      if (S.atteints.includes('milliard') || PSM.valeur(S) >= 1e9 || S.hist.some(h => h.v >= 1e9)) PSM.ouvrirGroupe(S);
+    }
+  };
+  /* Ajoute à « a » ce qui n'existe que dans le modèle « b », sans rien changer d'autre. */
+  function completer(a, b) {
+    for (const k in b) {
+      if (a[k] === undefined) a[k] = b[k];
+      else if (a[k] && b[k] && typeof a[k] === 'object' && typeof b[k] === 'object' && !Array.isArray(b[k])) completer(a[k], b[k]);
+    }
+  }
+  const nombre = x => typeof x === 'number' && isFinite(x);
+  /* Un nombre abîmé devient vide dans le texte enregistré : on lui rend une valeur raisonnable plutôt que de refuser la partie. */
+  function reparer(S) {
+    if (!nombre(S.tresorerie)) S.tresorerie = 0;
+    if (!nombre(S.boite.rep)) S.boite.rep = 50;
+    if (!nombre(S.boite.qualite)) S.boite.qualite = 1;
+    if (!nombre(S.boite.prix)) S.boite.prix = 1;
+    for (const c in S.pays) { const p = S.pays[c]; if (!nombre(p.unites)) p.unites = 1; if (!nombre(p.notoriete)) p.notoriete = 40; if (!nombre(p.fx)) p.fx = 1; }
+    S.hist = S.hist.filter(h => h && nombre(h.ca) && nombre(h.net) && nombre(h.tr) && nombre(h.v));
+  }
+  PSM.mettreAJour = function (S) {
+    const de = S.maj || 0, modele = PSM.nouvelle({ pays: S.boite.pays, metier: S.boite.metier, niveau: S.niveau, graine: 1 }), pays = modele.pays[S.boite.pays];
+    completer(S, modele);
+    for (const c in S.pays) completer(S.pays[c], pays);
+    reparer(S);
+    if (S.candidats && Object.keys(PSM.POSTES).some(p => !S.candidats.l[p])) S.candidats = null;
+    if (S.evt && !PSM.EVTS.some(e => e.id === S.evt.id)) S.evt = null;
+    for (let n = de + 1; n <= PSM.CONTENU; n++) ETAPES[n](S);
+    PSM.recalculer(S); S.maj = PSM.CONTENU; S.obj = PSM.prochainObjectif(S);
+    return S;
+  };
+  /* Une partie saine : tout ce qui sert à chaque calcul existe et donne de vrais nombres. */
+  PSM.saine = S => nombre(S.jour) && !!PSM.SIEGES[S.boite.siege] && !!PSM.NIVEAUX[S.niveau] && !!S.pays[S.boite.pays] && Object.keys(S.pays).every(c => PSM.PAYS[c]) && nombre(PSM.valeur(S)) && nombre(PSM.bilan(S).net);
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* donnees/evenements.js */
 /* Imprévus et décisions.
    Effets : cash (part du CA mensuel), cashP (part du CA du pays), rep, nrj, not (notoriété du pays visé), notM (maison mère),
-   xp {compétence: points}, eff [[clé, facteur, mois, 'ici' ?]], parts, tard {mois, cash, txt}, fn, puce, hasard {p, oui, non}. */
+   xp {compétence: points}, eff [[clé, facteur, mois, 'ici' ?]], parts, prix (montant exact en euros), tard {mois, cash, txt}, fn, puce (texte, ou {t, g} pour choisir sa couleur), hasard {p, oui, non}. */
 (function (G) {
   const PSM = G.PSM = G.PSM || {};
   const { PAYS, METIERS } = PSM;
@@ -1675,6 +2192,12 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   const etrangers = S => PSM.ouverts(S).filter(c => c !== S.boite.pays);
   const FRANCO = ['FR', 'BE', 'CH', 'LU', 'CA', 'MA', 'TN', 'DZ', 'SN', 'CI', 'MG'];
   const moisAid = S => { const y = PSM.annee(S); let j = (68 - 10.88 * (y - 2027)) % 354; if (j < 0) j += 354; return Math.min(11, Math.floor(j / 30.4)); };
+
+  /* L'entreprise du groupe dont parle un imprévu : toujours la même tant que la fenêtre est ouverte. */
+  const pretes = S => S.groupe.societes.filter(e => e.mode && !e.integ), soc = X => { const l = pretes(X.S); return l[X.S.evt.v % l.length]; };
+  // Un montant à la taille du groupe, sans jamais prendre plus du tiers de la caisse.
+  const ampleur = (S, x) => PSM.arrondi(Math.max(5e5, Math.min(x, S.tresorerie / 3))), bon = t => ({ t, g: 'bon' }), mal = t => ({ t, g: 'mauvais' });
+  const TERRE = ['rail', 'recherche', 'quartier', 'carbone', 'parc'], fouille = S => { const q = S.groupe.projet; return q && !q.attente && TERRE.includes(q.id) && !(q.id === 'rail' && S.boite.metier === 'appli') ? q : null; };
 
   const E = [
     { id: 'viral', p: 5, img: 'telephone', si: S => S.jour > 60,
@@ -1943,10 +2466,59 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
         { t: 'Refuser et finir ton café', e: { nrj: 8, rep: 4 }, res: 'Il repart sans son chèque, et sans payer son café.' },
         { t: 'Tout vendre et partir à la plage', e: { puce: 'Met fin à la partie', fn: S => { S.cheque = PSM.valeur(S) * .3; S.tresorerie += S.cheque; S.fini = 'vente'; } }, res: 'Tu signes. Demain, pour la première fois depuis des années, ton réveil ne sonnera pas.' }] },
     { id: 'mastokvend', p: 9, img: 'mastok', une: true, si: S => S.rival.actif && S.rival.pays.length > 6 && PSM.valeur(S) > 4e8 && S.tresorerie > PSM.valeur(S) * .07,
-      titre: 'Mastok est à vendre', txt: X => `Edgar Mastok a vieilli. « Mes enfants veulent faire de la poterie. Prenez tout pour ${PSM.euros(PSM.arrondi(PSM.valeur(X.S) * .06))}. »`,
+      titre: 'Mastok est à vendre', txt: X => `Edgar Mastok a vieilli. « Mes enfants veulent faire de la poterie. Prenez tout pour ${PSM.euros(PSM.prixMastok(X.S))}. »`,
       choix: () => [
-        { t: 'Racheter Mastok', e: { puce: 'Ton concurrent disparaît', fn: S => { S.tresorerie -= PSM.arrondi(PSM.valeur(S) * .06); S.rival.rachete = true; S.rival.actif = false; for (const c of PSM.ouverts(S)) if (S.rival.pays.includes(c)) { S.pays[c].notoriete = Math.min(97, S.pays[c].notoriete + 14); if (S.pays[c].mode === 'filiale') S.pays[c].unites = Math.min(PSM.tailleMax(S, c), Math.ceil(S.pays[c].unites * 1.2)); } S.rival.pays = []; S.faits.mastok = S.jour; } }, res: 'Tu décroches toi-même la première banderole. Elle fera une très belle nappe.' },
+        { t: 'Racheter Mastok', e: { puce: 'Ton concurrent disparaît', fn: S => { S.tresorerie -= PSM.prixMastok(S); PSM.reprendreMastok(S); } }, res: 'Tu décroches toi-même la première banderole. Elle fera une très belle nappe.' },
         { t: 'Lui souhaiter bon vent', e: { rep: 2 }, res: 'Il ouvre un petit atelier de poterie. Il paraît qu\'il est doué.' }] },
+
+    /* ---- après le milliard ---- */
+    { id: 'autorite', p: 5, img: 'loi', role: 'Autorité de la concurrence', si: S => pretes(S).length >= 3,
+      titre: 'Trop grand pour jouer ?', txt: () => '« Votre groupe avance vite. Nous voulons être sûrs que les autres ont encore leur place. » Le dossier fait déjà 400 pages.',
+      choix: X => { const petite = pretes(X.S).sort((a, b) => a.prof * a.mult - b.prof * b.mult)[0], prix = PSM.arrondi(petite.prof * petite.mult), amende = ampleur(X.S, PSM.valeur(X.S) * .01); return [
+        { t: 'Tout ouvrir, jusqu\'au dernier tiroir', e: { cash: -.04, rep: 4, nrj: -15, xp: { gestion: 20 } }, res: 'Six semaines de questions, puis un tampon : « Dossier exemplaire. » Colette l\'a fait encadrer.' },
+        { t: `Revendre ${petite.nom} pour montrer l'exemple`, e: { rep: 6, puce: bon(`+${PSM.euros(prix)}`), fn: S => PSM.revendre(S, petite.id, prix) }, res: 'Tout le monde y gagne, même ta tranquillité. L\'inspectrice te serre la main.' },
+        { t: 'Envoyer trois cabinets d\'avocats', e: { cash: -.06, puce: mal(`Au pire, −${PSM.euros(amende)}`), hasard: { p: () => .5, oui: { res: 'Affaire classée. La facture des avocats, elle, est bien rangée.' }, non: { prix: -amende, rep: -5, res: 'L\'affaire fait la une. Le mot « arrogant » revient quatre fois.' } } } }]; } },
+    { id: 'cantine', p: 5, img: 'bulle', role: 'Deux équipes, une cantine', si: S => pretes(S).some(e => S.jour - e.j < 700),
+      titre: 'La guerre des plateaux', txt: X => `Chez ${soc(X).nom}, on déjeune à midi pile. Chez toi, plutôt vers treize heures. Résultat : deux groupes, une cantine et beaucoup de soupirs.`,
+      choix: () => [
+        { t: 'Un grand repas tous ensemble, à midi et demi', e: { cash: -.01, rep: 3, xp: { equipe: 15 } }, res: 'Quelqu\'un sort un accordéon. À 16 h, personne n\'a repris le travail. Le lendemain, tout va mieux.' },
+        { t: 'Monter une équipe mélangée, et la laisser décider', e: { nrj: -6, eff: [['salaires', .985, 8]] }, res: 'Elle garde les deux horaires et supprime onze réunions. Personne ne regrette les réunions.' },
+        { t: 'Laisser le temps faire', e: { eff: [['salaires', 1.01, 4]] }, res: 'Ça grogne quelques mois. Puis quelqu\'un propose un tournoi de ping-pong.' }] },
+    { id: 'releve', p: 5, img: 'personne', role: X => soc(X).nom, visage: X => soc(X), si: S => pretes(S).some(e => S.jour - e.j > 500),
+      titre: X => `${soc(X).chef} veut passer la main`, txt: X => `« J'ai dirigé ${soc(X).nom} pendant trente ans. Maintenant, j'ai un potager, et il ne m'attendra pas. »`,
+      choix: X => { const e = soc(X); return [
+        { t: 'Garder ses conseils, un jour par semaine', e: { cash: -.015, puce: bon('Ses bénéfices +4 %'), fn: () => { e.prof *= 1.04; } }, res: 'Le mardi, tout le monde vient poser ses questions. Le mercredi, il y a des tomates sur les bureaux.' },
+        { t: 'Miser sur quelqu\'un de la jeune équipe', e: { hasard: { p: S => .45 + n(S, 'equipe') * .04, oui: { puce: bon('Ses bénéfices +10 %'), fn: () => { e.prof *= 1.1; }, res: 'Trois mois plus tard, l\'atelier tourne mieux qu\'avant. Et la machine à café aussi.' }, non: { puce: mal('Ses bénéfices −5 %'), fn: () => { e.prof *= .95; }, res: 'Trop tôt, trop vite. On ajuste, on apprend, on recommence.' } } } },
+        { t: 'Une grande fête, et on verra lundi', e: { cash: -.01, rep: 3 }, res: 'Un discours, deux larmes, un râteau en cadeau. Lundi, tout le monde est à l\'heure.' }]; } },
+    { id: 'fouilles', p: 14, img: 'poterie', role: 'Ton grand chantier', si: S => !!fouille(S),
+      titre: 'Quelque chose dort sous le chantier', txt: X => `Une pelleteuse s'arrête net ${PAYS[fouille(X.S).c].en}. Sous la terre : des poteries que personne n'avait vues depuis des siècles.`,
+      choix: X => { const S = X.S, total = PSM.coutProjet(S, PSM.PROJET[fouille(S).id]), detour = ampleur(S, total * .05), excuses = ampleur(S, total * .12); return [
+        { t: 'Tout arrêter et appeler des archéologues', e: { rep: 7, puce: mal('Chantier retardé de deux mois'), fn: S => { S.groupe.projet.a += 60; } }, res: 'Un petit musée ouvrira juste à côté. L\'entrée sera gratuite.' },
+        { t: 'Contourner la zone, quitte à redessiner les plans', e: { prix: -detour, rep: 3 }, res: 'L\'architecte soupire, puis trouve que c\'est mieux ainsi.' },
+        { t: 'Reboucher sans rien dire', e: { puce: mal(`Au pire, −${PSM.euros(excuses)}`), hasard: { p: () => .3, oui: { res: 'Personne ne l\'apprend. Toi, tu y penses encore de temps en temps.' }, non: { prix: -excuses, rep: -10, res: 'Une photo circule. Les excuses coûtent plus cher que des archéologues.' } } } }]; } },
+    { id: 'acheteur', p: 5, img: 'billet', role: 'Un fonds d\'investissement', si: S => pretes(S).length >= 2,
+      titre: X => `On veut t'acheter ${soc(X).nom}`, txt: X => `L'offre tient sur une page : ${PSM.euros(PSM.arrondi(soc(X).prof * soc(X).mult * 1.3))}, soit 30 % de plus que son prix. « Vous avez jusqu'à la fin du café. »`,
+      choix: X => { const e = soc(X), prix = PSM.arrondi(e.prof * e.mult * 1.3); return [
+        { t: 'Signer avant la dernière gorgée', e: { puce: bon(`+${PSM.euros(prix)}`), fn: S => PSM.revendre(S, e.id, prix) }, res: 'Le stylo est encore chaud. Tu as déjà une idée pour la suite.' },
+        { t: '« Elle n\'est pas à vendre »', e: { rep: 2, puce: bon('Ses bénéfices +3 %'), fn: () => { e.prof *= 1.03; } }, res: 'L\'équipe l\'apprend dans l\'heure. Elle s\'en souviendra longtemps.' }]; } },
+    { id: 'quincaillerie', p: 14, img: 'colette', une: true, si: S => S.groupe.ouvert && S.jour > S.groupe.ouvert + 150,
+      titre: 'La boutique d\'en face', txt: () => '« Mon ancienne quincaillerie est à vendre. Ils veulent en faire un parking. » Colette ne demande rien. Elle regarde par la fenêtre.',
+      choix: () => [
+        { t: 'L\'acheter, et lui rendre les clés', e: { cash: -.003, rep: 3, nrj: 12 }, res: 'Elle rouvre le lundi suivant. Elle vend des vis à l\'unité et donne des conseils gratuits.' },
+        { t: 'En faire le petit musée de ton entreprise', e: { cash: -.008, notM: 10, rep: 2 }, res: 'Ta première caisse est sous verre. Le bouton de chemise est toujours dedans.' },
+        { t: 'Laisser faire le parking', e: { rep: -2 }, res: 'Colette hausse les épaules. Elle n\'a même pas de voiture.' }] },
+    { id: 'film', p: 7, img: 'film', une: true, si: S => S.groupe.ouvert && PSM.valeur(S) > 3e9,
+      titre: 'Ta vie au cinéma', txt: () => 'On veut raconter ton histoire sur grand écran. Dans le scénario, tu ouvres ta première boutique sous l\'orage, avec un perroquet.',
+      choix: () => [
+        { t: 'Dire oui, perroquet compris', e: { hasard: { p: () => .6, oui: { notM: 8, eff: [['ventes', 1.06, 4]], res: 'Trois millions d\'entrées. Le perroquet vole la vedette à tout le monde.' }, non: { rep: -3, res: 'Le film dure trois heures et quart. Toi, tu as bien aimé la musique.' } } } },
+        { t: 'Dire oui, mais sans perroquet', e: { cash: .01, notM: 4, rep: 2 }, res: 'Un film honnête et sobre. À la sortie, on demande quand même où est passé le perroquet.' },
+        { t: 'Refuser gentiment', e: { nrj: 8 }, res: 'Tu gardes tes souvenirs pour toi. Et pour Colette, qui les connaît déjà.' }] },
+    { id: 'raid', p: 7, img: 'courbe', role: 'La Bourse', si: S => S.groupe.ouvert && !!S.bourse,
+      titre: 'Quelqu\'un ramasse tes actions', txt: () => 'Depuis des semaines, une main inconnue achète tes actions par petits paquets. Elle en a déjà 4 %. Personne ne sait ce qu\'elle veut.',
+      choix: X => { const S = X.S, v = PSM.valeur(S), prix = ampleur(S, v * .02), parts = Math.min(100, S.parts + prix / v / 1.1 * 100); return [
+        { t: 'L\'inviter à déjeuner', e: { hasard: { p: S => .45 + n(S, 'vente') * .04, oui: { rep: 5, res: 'C\'est une dame de 84 ans. Elle adore tes produits, voilà tout. Elle a pris deux desserts.' }, non: { rep: -2, eff: [['frais', 1.05, 6]], res: 'Il veut un siège au conseil, un bureau d\'angle et parler en premier. Ça va être long.' } } } },
+        { t: 'Racheter une partie de tes actions', e: { prix: -prix, puce: bon(Math.round(parts) > Math.round(S.parts) ? `Ta part passe de ${Math.round(S.parts)} à ${Math.round(parts)} %` : 'Ta part augmente un peu'), fn: S => { S.parts = parts; } }, res: 'Le cours monte, l\'inconnu revend et disparaît. Tu détiens un peu plus de ton entreprise.' },
+        { t: 'Attendre', e: { rep: -1 }, res: 'Un matin, tout est revendu. Tu ne sauras jamais qui c\'était.' }]; } },
 
     /* ---- secours, jamais tiré au hasard ---- */
     { id: 'secours', p: 0, img: 'banque', titre: 'La banque t\'appelle',
@@ -2012,19 +2584,22 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     if (e.parts) l.push({ t: `Tu cèdes ${-e.parts} % du capital`, g: 'mauvais' });
     if (e.tard) l.push({ t: `${euro(X.k(e.tard.cash))} dans ${e.tard.mois} mois`, g: 'bon' });
     if (e.xp) for (const k in e.xp) l.push({ t: `${PSM.COMP[k].nom} progresse`, g: 'bon' });
-    if (e.puce) l.push({ t: e.puce, g: 'neutre' });
+    if (e.prix) l.push({ t: euro(e.prix), g: e.prix > 0 ? 'bon' : 'mauvais' });
+    if (e.puce) l.push(typeof e.puce === 'string' ? { t: e.puce, g: 'neutre' } : e.puce);
     if (e.hasard) l.push({ t: `Pari : ${Math.round(Math.min(.95, e.hasard.p(S)) * 100)} % de chances`, g: 'neutre' });
     if (!l.length) l.push({ t: 'Sans effet', g: 'neutre' });
     return l;
   }
   function vueEvenement(S) {
     const e = PAR[S.evt.id], X = contexte(S);
-    return { id: e.id, img: v(e.img, X), role: e.role, moi: e.moi, f: e.f, h: e.h, age: e.age, c: S.evt.c, graine: S.evt.v, titre: v(e.titre, X), txt: v(e.txt, X), choix: e.choix(X).map(x => ({ t: x.t, puces: puces(S, X, x.e || {}) })) };
+    const qui = e.visage ? e.visage(X) : null, g = qui && PSM.genreNom ? PSM.genreNom(qui.chef, qui.c) : e; // le visage et le prénom d'une personne du groupe vont ensemble
+    return { id: e.id, img: v(e.img, X), role: v(e.role, X), moi: e.moi, f: g.f, h: g.h, age: e.age, c: qui ? qui.c : S.evt.c, graine: qui ? qui.v : S.evt.v, titre: v(e.titre, X), txt: v(e.txt, X), choix: e.choix(X).map(x => ({ t: x.t, puces: puces(S, X, x.e || {}) })) };
   }
   function appliquer(S, X, e) {
     const doux = S.evt.doux;
     if (e.cash) S.tresorerie += X.k(e.cash * (e.cash < 0 ? doux : 1));
     if (e.cashP) S.tresorerie += X.kp(e.cashP * (e.cashP < 0 ? doux : 1));
+    if (e.prix) S.tresorerie += e.prix;
     if (e.rep) PSM.reputation(S, e.rep);
     if (e.nrj) PSM.energie(S, e.nrj);
     if (e.not) { const p = S.pays[X.c] && S.pays[X.c].ouvert ? S.pays[X.c] : S.pays[S.boite.pays]; p.notoriete = PSM.borne(p.notoriete + e.not, 5, 99); }
@@ -2037,13 +2612,12 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   }
   function choisir(S, i) {
     const def = PAR[S.evt.id], X = contexte(S), ch = def.choix(X)[i], e = ch.e || {};
-    let res = ch.res, suite = null;
+    let res = ch.res, suite = null; const c = S.evt.c, titre = v(def.titre, X);
     appliquer(S, X, e);
     if (e.hasard) {
       const ok = PSM.alea(S) < Math.min(.95, e.hasard.p(S)), h = ok ? e.hasard.oui : e.hasard.non;
       appliquer(S, X, h); res = h.res; suite = { ok, puces: puces(S, X, h).filter(p => p.t !== 'Sans effet') };
     }
-    const c = S.evt.c, titre = v(def.titre, X);
     S.evt = null;
     PSM.dire(S, `${titre} : ${ch.t.charAt(0).toLowerCase() + ch.t.slice(1)}.`.replace(/[!.]\.$/, m => m[0]), 'info', c);
     PSM.objectifs(S);
@@ -2067,6 +2641,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
 (function (G) {
   const PSM = G.PSM = G.PSM || {};
   const loin = S => PSM.ouverts(S).filter(c => c !== S.boite.pays);
+  const faits = S => Object.keys(S.groupe.faits).length, achats = { onglet: 'groupe', volet: 'rachats', cible: 'offres' }, projets = { onglet: 'groupe', volet: 'projets', cible: 'projets' };
   const dernier = S => S.hist.length ? S.hist[S.hist.length - 1].net : 0;
   PSM.OBJECTIFS = [
     { id: 'pub', titre: 'Fais-toi connaître', but: 'Lance une campagne de pub dans ton pays', txt: 'Une bonne boutique que personne ne connaît reste une boutique vide. Commence par là.', prime: 1500, vers: { pays: 'maison', cible: 'pub' }, ok: S => S.pays[S.boite.pays].pub || S.pays[S.boite.pays].notoriete > 48 },
@@ -2091,7 +2666,18 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     { id: 'bourse', titre: 'Sonne la cloche', but: 'Entre en Bourse', txt: 'Des milliers de gens vont posséder un petit bout de ton histoire. Ne les fais pas trop attendre.', prime: 0, vers: { onglet: 'argent', cible: 'bourse' }, ok: S => !!S.bourse },
     { id: 'milliard', titre: 'Un milliard', but: 'Atteins 1 milliard d\'euros de valeur', txt: 'On appelle ça une licorne. Moi j\'appelle ça des années de réveils à 5 heures.', prime: 0, vers: { onglet: 'argent' }, ok: S => PSM.valeur(S) >= 1e9, final: true },
     { id: 'trente', titre: 'Trente drapeaux', but: 'Sois présent dans 30 pays', txt: 'Continue si le cœur t\'en dit. Le monde est grand, et ton passeport a encore des pages.', prime: 5e6, vers: { onglet: 'monde', cible: 'conseils' }, ok: S => PSM.ouverts(S).length >= 30 },
-    { id: 'monde', titre: 'Pignon sur monde', but: 'Sois présent dans les 62 pays', txt: 'Le tour complet. Personne ne l\'a jamais fait. Enfin, pas que je sache.', prime: 0, vers: { onglet: 'monde', cible: 'conseils' }, ok: S => PSM.ouverts(S).length >= 62, final: true }
+    /* Après le milliard */
+    { id: 'rachat', titre: 'Agrandir la famille', but: 'Rachète une première entreprise', txt: 'Quand on a de l\'argent de côté et plus le temps de tout faire, on achète le savoir-faire des autres. Regarde bien avant de signer.', prime: 1e7, vers: achats, ok: S => S.stats.rachats >= 1 },
+    { id: 'chantier', titre: 'Voir grand', but: 'Lance un grand projet', txt: 'Une affaire, ça se compte. Une œuvre, ça se visite. Choisis quelque chose qui te ressemble.', prime: 1e7, vers: projets, ok: S => !!S.groupe.projet || faits(S) >= 1 },
+    { id: 'dixmilliards', titre: 'Dix milliards', but: 'Atteins 10 milliards d\'euros de valeur', txt: 'Dix fois la licorne. Il va falloir une plus grande écurie.', prime: 0, vers: { onglet: 'argent' }, ok: S => PSM.valeur(S) >= 1e10 },
+    { id: 'famille', titre: 'La grande famille', but: 'Possède 4 entreprises en même temps', txt: 'Des camions, une école, des chocolats… Le repas de fin d\'année promet d\'être animé.', prime: 5e7, vers: achats, ok: S => S.groupe.societes.length >= 4 },
+    { id: 'oeuvre', titre: 'Ton nom quelque part', but: 'Termine un grand projet', txt: 'J\'irai voir l\'inauguration. J\'ai déjà choisi mon chapeau.', prime: 5e7, vers: projets, ok: S => faits(S) >= 1 },
+    { id: 'cinquante', titre: 'Cinquante drapeaux', but: 'Sois présent dans 50 pays', txt: 'Ma mappemonde ne tient plus au mur. Trop d\'épingles.', prime: 5e7, vers: { onglet: 'monde', cible: 'conseils' }, ok: S => PSM.ouverts(S).length >= 50 },
+    { id: 'batisseur', titre: 'L\'âme bâtisseuse', but: 'Termine 4 grands projets', txt: 'Dans cent ans, personne ne se souviendra de tes marges. De ça, si.', prime: 2.5e8, vers: projets, ok: S => faits(S) >= 4 },
+    { id: 'centmilliards', titre: 'Cent milliards', but: 'Atteins 100 milliards d\'euros de valeur', txt: 'J\'ai compté sur mes doigts. Il m\'en manque.', prime: 0, vers: { onglet: 'argent' }, ok: S => PSM.valeur(S) >= 1e11, final: true },
+    { id: 'monde', titre: 'Pignon sur monde', but: 'Sois présent dans les 62 pays', txt: 'Le tour complet. Personne ne l\'a jamais fait. Enfin, pas que je sache.', prime: 0, vers: { onglet: 'monde', cible: 'conseils' }, ok: S => PSM.ouverts(S).length >= 62, final: true },
+    { id: 'orbite', titre: 'Pignon sur orbite', but: 'Ouvre une adresse en orbite', txt: 'Le monde entier, c\'est fait. Alors j\'ai levé la tête.', prime: 0, vers: projets, ok: S => !!S.groupe.faits.orbite, final: true },
+    { id: 'mille', titre: 'Mille milliards', but: 'Atteins 1 000 milliards d\'euros de valeur', txt: 'Très peu d\'entreprises y sont arrivées. Aucune n\'avait commencé en face de chez moi.', prime: 0, vers: { onglet: 'argent' }, ok: S => PSM.valeur(S) >= 1e12, final: true }
   ];
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -2352,6 +2938,8 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     palette: '<path d="M12 3a9 9 0 1 0 0 18c1.600 0 2-1.200 1.300-2.200-.8-1.200 0-2.800 1.700-2.800h2.500c2 0 3.500-1.500 3.500-4C21 7 17 3 12 3Z"/><path d="M7.500 12v.2M9.500 7.800v.2M14.500 7.500v.2"/>',
     comptes: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1.500M14.500 12H16M8 16.500h1.500M14.500 16.500H16"/>',
     vendre: '<path d="M6 8h12l1.500 12.500h-15ZM9 10.500V7a3 3 0 0 1 6 0v3.500"/>',
+    groupe: '<rect x="8.5" y="3" width="7" height="6" rx="1.2"/><rect x="2.5" y="15" width="7" height="6" rx="1.2"/><rect x="14.5" y="15" width="7" height="6" rx="1.2"/><path d="M12 9v3M6 15v-3h12v3"/>',
+    chantier: '<path d="M5 21V4M10 21V4M5 9l5-5M5 14l5-5M5 19l5-5M3 4h18l-9-2M18 4v5M15.500 9h5v4h-5ZM3 21h18"/>',
     des: '<rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500v.1M15.500 8.500v.1M12 12v.1M8.500 15.500v.1M15.500 15.500v.1" stroke-width="2.800"/>'
   };
   PSM.ico = (n, cl = '') => `<svg viewBox="0 0 24 24" class="ico ${cl}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(I[n] || '').replace(/(\d?\.\d)00\b/g, '$1')}</svg>`;
@@ -2390,6 +2978,51 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     return `<svg viewBox="0 0 120 126" class="timbre" aria-hidden="true"><mask id="${id}"><rect width="120" height="126" fill="#fff"/><g fill="#000">${DENTS}</g></mask><g mask="url(#${id})"><rect width="120" height="126" fill="#fff"/><rect x="8" y="8" width="104" height="110" fill="${fond}"/><clipPath id="c${id}"><rect x="8" y="8" width="104" height="110"/></clipPath><g clip-path="url(#c${id})">${in_.replace(/(\d?\.\d)00\b/g, '$1')}</g></g></svg>`;
   };
   PSM.TIMBRES = Object.keys(T);
+  /* D'autres fichiers peuvent ajouter leurs dessins ; un nom seul reprend un dessin existant. */
+  PSM.ajouterTimbres = l => { for (const k in l) T[k] = typeof l[k] === 'string' ? T[l[k]] : l[k]; PSM.TIMBRES = Object.keys(T); };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* dessins/groupe.js */
+/* Timbres du groupe : un par secteur d'entreprise et un par grand projet. Le nom du dessin est celui du secteur ou du projet. */
+(function (G) {
+  const PSM = G.PSM, N = '#14233b', R = '#e23b2e', J = '#ffcb2f', V = '#2e9e5b', B = '#1f57b5', C = '#bfe3ec', S = '#9fb0bd', W = '#fff';
+  const trait = (d, c = N, w = 3, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+  const plein = (d, c) => `<path d="${d}" fill="${c}"/>`, rond = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, boite = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${r ? ` rx="${r}"` : ''}/>`;
+  const roue = (x, y, r = 9) => rond(x, y, r, N) + rond(x, y, r * .42, W), pale = (x, y, l, a) => `<path d="M${x} ${y}L${x - l * .11} ${y - l * .2} ${x} ${y - l} ${x + l * .13} ${y - l * .18}Z" fill="${W}" transform="rotate(${a} ${x} ${y})"/>`;
+  const eolienne = (x, y, l, sol) => plein(`M${x - l * .07} ${sol}L${x - l * .035} ${y}H${x + l * .035}L${x + l * .07} ${sol}Z`, W) + [12, 132, 252].map(a => pale(x, y, l, a)).join('') + rond(x, y, l * .085, R);
+  const fenetres = (x, y, n, m, dx, dy, c, w = 7, h = 8) => Array.from({ length: n * m }, (_, i) => boite(x + (i % n) * dx, y + Math.floor(i / n) * dy, w, h, c)).join('');
+  const maison = (x, y, l, mur, toit) => boite(x, y, l, 102 - y, mur) + plein(`M${x - 4} ${y}L${x + l / 2} ${y - l * .55} ${x + l + 4} ${y}Z`, toit) + boite(x + l * .36, 88, l * .28, 14, N) + boite(x + l * .14, y + 5, l * .24, 7, C) + boite(x + l * .62, y + 5, l * .24, 7, C);
+  PSM.ajouterTimbres({
+    transport: ['bleu', boite(16, 44, 58, 42, W, 3) + boite(16, 74, 58, 12, R) + plein('M76 56h13l15 17v13H76Z', R) + plein('M81 61h7l10 12H81Z', C) + boite(12, 86, 96, 5, N) + roue(34, 92) + roue(86, 92) + trait('M26 56h30M26 65h18', S) + trait('M8 104h104', W, 4)],
+    fournisseur: ['vert', plein('M36 46c-13 13-17 45-6 56h50c11-11 7-43-6-56Z', '#d9a066') + plein('M36 46h38l7-15c-9 5-16-3-26 3-9-6-16 1-26-3Z', '#ecc08e') + trait('M35 47h40', R, 5) + rond(55, 74, 14, W) + plein('M47 82c-1-11 6-16 17-16 1 10-6 16-17 16Z', V) + trait('M47 83l11-11', W, 1.6) + boite(84, 80, 20, 22, '#c1854a') + trait('M84 87h20M84 95h20', '#8a5a34', 2)],
+    emballage: 'carton',
+    pub: ['jaune', boite(18, 26, 84, 50, W, 2) + boite(23, 31, 74, 40, B) + rond(44, 51, 12, J) + trait('M39 51l4 4 7-8', B, 3.4) + trait('M65 43h24M65 52h24M65 61h14', W, 4) + trait('M36 76v26M84 76v26', N, 5) + trait('M30 26l-4-8M60 26v-9M90 26l4-8', N) + trait('M14 103h92', N)],
+    media: ['rose', trait('M80 46L100 20', N) + trait('M30 46v-8h32v8', N, 4) + boite(20, 46, 80, 48, R, 7) + boite(20, 84, 80, 10, '#b42a1f', 5) + rond(42, 67, 15, W) + trait('M42 57a10 10 0 1 0 .1 0M42 63a4 4 0 1 0 .1 0', N, 2) + boite(64, 54, 29, 11, W) + trait('M75 54v11', R, 2) + rond(70, 76, 4.5, J) + rond(86, 76, 4.5, J) + trait('M30 95v6M90 95v6', N, 5)],
+    logiciel: ['gris', boite(24, 32, 72, 50, N, 5) + boite(29, 37, 62, 40, W) + trait('M45 48l-8 9 8 9M61 48l8 9-8 9M56 45l-6 24', R, 4) + rond(81, 46, 4, V) + trait('M76 70h9', B, 4) + plein('M14 84h92l-7 13H21Z', S) + boite(49, 84, 22, 4, N)],
+    energie: ['bleu', rond(84, 34, 13, J) + trait('M84 13v3M84 52v3M63 34h3M102 34h3M69 19l2 2M97 47l2 2M99 19l-2 2', J, 4) + plein('M28 54h50l16 38H12Z', B) + trait('M22 66h61M17 79h71M44 54l-7 38M61 54l7 38', W, 2) + trait('M53 93v10M38 104h30', N, 5)],
+    ecole: ['vert', plein('M34 62v22c9 11 43 11 52 0V62L60 74Z', B) + plein('M60 32L106 54 60 76 14 54Z', N) + trait('M60 54l32 7v22', J) + plein('M88 82h8l3 18H85Z', J) + rond(60, 54, 3, J)],
+    paiement: ['orange', `<g transform="rotate(-9 52 66)">${boite(14, 44, 72, 46, B, 6) + boite(14, 53, 72, 9, N) + boite(22, 69, 15, 12, J, 2.5) + trait('M44 73h34M44 81h20', W, 3)}</g>` + trait('M84 34a11 11 0 0 1 6 10M88 25a21 21 0 0 1 11 19M92 16a31 31 0 0 1 16 28', N, 4)],
+    hotel: ['nuit', plein('M95 15a12 12 0 1 0 9 19 10 10 0 0 1-9-19Z', J) + boite(28, 38, 62, 64, R) + boite(23, 32, 72, 8, W) + fenetres(35, 46, 4, 2, 14, 15, J, 8, 9) + plein('M46 81h26l5-7H41Z', W) + boite(51, 81, 16, 21, N) + boite(35, 80, 8, 12, J) + boite(75, 80, 8, 12, J) + trait('M14 103h92', W)],
+    gourmand: ['rose', plein('M43 52L18 38l3 19-7 9 30 1ZM77 60l25 14-3-19 7-9-30-1Z', J) + rond(60, 56, 20, R) + trait('M44 50a18 18 0 0 1 16-12M50 68c12-6 20-16 21-29M64 74c8-6 13-13 15-22', W, 5) + boite(30, 84, 60, 20, '#6b3c22', 2.5) + trait('M45 84v20M60 84v20M75 84v20M30 94h60', '#a06a42', 2)],
+    luxe: ['nuit', `<circle cx="60" cy="82" r="20" fill="none" stroke="${J}" stroke-width="7"/>` + plein('M42 30h36l12 14-30 27-30-27Z', C) + trait('M31 44h58M42 30l8 14 10 26 10-26 8-14M50 44l10-13 10 13', W, 2.4) + plein('M96 20l2.500 7 7 2.500-7 2.500-2.500 7-2.500-7-7-2.500 7-2.500ZM24 60l2 5.500 5.500 2-5.500 2-2 5.500-2-5.500-5.500-2 5.500-2Z', W)],
+    batiment: ['jaune', trait('M34 102V32M46 102V32M34 44l12-12M46 44L34 32M34 58l12-12M46 58L34 46M34 72l12-12M46 72L34 60M34 86l12-12M46 86L34 74M34 100l12-12', R, 2.6) + trait('M18 32h86M40 15L18 31M40 15l58 16M40 15v16', R, 3.4) + trait('M92 33v17', N, 2) + boite(81, 50, 22, 13, B) + boite(60, 74, 40, 28, W) + fenetres(66, 80, 3, 2, 11, 12, S, 7, 7) + trait('M14 103h92', N)],
+    jouets: ['vert', boite(26, 58, 48, 26, R, 4) + boite(66, 38, 30, 46, B, 4) + boite(72, 45, 18, 15, W, 2) + boite(61, 32, 40, 8, N, 3) + boite(36, 40, 12, 18, N) + boite(32, 34, 20, 8, J, 2) + boite(20, 82, 80, 7, N, 3) + rond(38, 92, 11, J) + rond(38, 92, 4, W) + rond(82, 92, 11, J) + rond(82, 92, 4, W) + rond(60, 94, 8, R) + rond(60, 94, 3, W)],
+    enseigne: ['vert', boite(22, 60, 76, 42, W) + plein('M18 38h84l4 20H14Z', R) + plein('M35 38h17v20H31ZM69 38h17l3 20H69Z', W) + boite(30, 68, 34, 24, C) + boite(72, 68, 18, 34, B) + rond(86, 86, 1.8, J) + boite(30, 22, 60, 14, N, 2) + trait('M40 29h40', J, 4) + trait('M14 103h92', N)],
+    // Grands projets
+    fondation: ['rose', plein('M60 96C30 76 20 60 24 43c4-15 26-18 36-3 10-15 32-12 36 3 4 17-6 33-36 53Z', R) + trait('M34 48c1-7 8-11 15-8', W, 5) + boite(47, 60, 26, 22, W) + plein('M42 61l18-15 18 15Z', J) + boite(56, 68, 9, 14, N)],
+    rail: ['bleu', trait('M44 88L28 112M76 88l16 24M38 97h44M32 106h56', N, 4) + plein('M38 20h44a11 11 0 0 1 11 11v44a13 13 0 0 1-13 13H40a13 13 0 0 1-13-13V31a11 11 0 0 1 11-11Z', R) + boite(35, 32, 50, 24, C, 4) + trait('M60 32v24', R) + rond(41, 71, 6, J) + rond(79, 71, 6, J) + trait('M53 71h14', W, 5) + boite(48, 24, 24, 5, N, 2)],
+    cable: ['bleu', plein('M8 58q9-7 18 0t18 0 18 0 18 0 18 0 18 0v62H8Z', B) + plein('M28 40h58l-10 17H36Z', N) + boite(42, 26, 20, 14, W) + boite(65, 30, 9, 10, R) + trait('M83 44c18 8 14 30-6 35s-42 2-46 14 12 12 20 10', J, 5) + plein('M84 92c6-7 14-7 19 0-5 7-13 7-19 0ZM103 92l8-6v12Z', W) + rond(90, 91, 1.6, N) + trait('M22 74h9M56 68h7', '#8fb1df', 3)],
+    eolien: ['bleu', eolienne(66, 48, 36, 92) + eolienne(27, 60, 21, 90) + plein('M8 90q9-7 18 0t18 0 18 0 18 0 18 0 18 0v30H8Z', B) + trait('M20 102h16M54 106h20M86 101h12', '#8fb1df')],
+    recherche: ['gris', plein('M50 28h20v22l21 40c4 8-1 14-10 14H39c-9 0-14-6-10-14l21-40Z', W) + plein('M41 68h38l12 23c3 7-1 13-9 13H38c-8 0-12-6-9-13Z', V) + trait('M45 27h30', N, 5) + rond(50, 84, 5, W) + rond(66, 78, 3.5, W) + rond(70, 93, 4.500, W) + rond(62, 15, 3.5, V) + rond(52, 18, 2.4, V)],
+    course: ['jaune', plein('M42 26l10-4c3 8 13 8 16 0l10 4 22 22-14 13-7-7v48H41V54l-7 7-14-13Z', W) + boite(41, 66, 38, 17, R) + trait('M57 71l5-3v13', W, 3.4) + trait('M42 26L41 54M78 26l1 28', S, 2) + trait('M52 22c3 8 13 8 16 0', R, 3)],
+    quartier: ['bleu', rond(93, 34, 9, J) + maison(16, 66, 26, W, R) + maison(46, 56, 28, J, B) + maison(78, 68, 24, W, V) + rond(44, 84, 8, V) + trait('M44 90v12', '#8a5a34', 4) + rond(76, 88, 6, V) + trait('M76 92v10', '#8a5a34', 3) + trait('M12 103h96', N)],
+    carbone: ['bleu', plein('M16 102V64l22 13V64l22 13V64l22 13V40h16l4 62Z', W) + boite(84, 30, 13, 12, R) + plein('M90 28c-3-12 6-19 18-18 1 12-6 19-18 18Z', V) + trait('M90 28l10-10', W, 1.6) + fenetres(24, 84, 4, 1, 15, 10, V, 9, 8) + trait('M12 103h96', N)],
+    parc: ['rose', trait('M60 56L40 102M60 56l20 46', N, 4) + `<circle cx="60" cy="54" r="33" fill="none" stroke="${W}" stroke-width="5"/>` + trait('M60 21v66M27 54h66M37 31l46 46M83 31L37 77', W, 2.4) + [0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => rond((60 + 33 * Math.cos(a * Math.PI / 180)).toFixed(1), (54 + 33 * Math.sin(a * Math.PI / 180)).toFixed(1), 6.5, [R, J, B, V][i % 4])).join('') + rond(60, 54, 6, R) + trait('M14 103h92', N)],
+    orbite: ['nuit', plein('M8 118V98c26-18 78-18 104 0v20Z', B) + plein('M22 104c10-7 24-3 30-8s18-6 22 0-8 10-20 10-24 6-32-2Z', V) + `<g transform="rotate(-14 60 54)">${boite(14, 42, 27, 24, '#4f86d8') + boite(79, 42, 27, 24, '#4f86d8') + trait('M14 54h27M79 54h27M23 42v24M32 42v24M88 42v24M97 42v24', W, 1.6) + trait('M41 54h38', S, 4) + boite(46, 40, 28, 28, W, 6) + rond(60, 54, 7, J) + boite(52, 34, 16, 7, R, 2)}</g>` + rond(26, 24, 1.8, W) + rond(92, 20, 1.8, W) + rond(100, 84, 1.6, W) + rond(48, 18, 1.3, W) + rond(18, 82, 1.5, W)],
+    // Imprévus du groupe
+    poterie: ['orange', plein('M42 40h36c-2 8 16 16 16 34 0 18-16 28-34 28S26 92 26 74c0-18 18-26 16-34Z', '#c1613a') + boite(38, 30, 44, 10, '#a94d2a', 3) + trait('M29 66q8-8 15 0t15 0 15 0 16 0', W, 4) + trait('M30 80h60', J, 4) + plein('M60 40l5 12-7 8 5 12-8-12 6-8Z', N)],
+    film: ['nuit', boite(20, 50, 80, 50, W, 4) + boite(20, 50, 80, 14, N) + plein('M20 64l10-14h12L32 64ZM46 64l10-14h12L58 64ZM72 64l10-14h12L84 64Z', W) + `<g transform="rotate(-13 22 48)">${boite(20, 34, 80, 13, N) + plein('M26 47l8-13h12l-8 13ZM52 47l8-13h12l-8 13ZM78 47l8-13h12l-8 13Z', W)}</g>` + plein('M54 72l18 10-18 10Z', R)]
+  });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* dessins/batiments.js */
@@ -2672,11 +3305,12 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
       for (const c in els) if (!S.pays[c]) { els[c].remove(); delete els[c]; }
       for (const c of l) {
         const p = S.pays[c]; let e = els[c];
-        if (!e) { e = els[c] = document.createElement('button'); e.type = 'button'; e.className = 'repere'; e.dataset.c = c; e.innerHTML = '<span class="dess"></span><span class="nb"></span><i class="pastille" hidden></i>'; zr.append(e); }
+        if (!e) { e = els[c] = document.createElement('button'); e.type = 'button'; e.className = 'repere'; e.dataset.c = c; e.innerHTML = '<span class="dess"></span><span class="nb"></span><i class="pastille" hidden></i><span class="bati"></span>'; zr.append(e); }
         const enCours = !p.ouvert, k = [p.mode, enCours ? 0 : taillePour(p), co.c, enCours].join();
         if (e.dataset.k !== k) { e.dataset.k = k; e.firstChild.innerHTML = PSM.repere(p.mode, p.unites, co.c, co.f, enCours); if (e.dataset.pret) { e.classList.remove('saut'); void e.offsetWidth; e.classList.add('saut'); } e.dataset.pret = 1; }
         const nb = enCours ? '' : p.mode === 'export' ? '' : PSM.nombre(p.unites); if (e.children[1].textContent !== nb) e.children[1].textContent = nb;
         const al = op.alerte ? op.alerte(c) : null, pas = e.children[2]; pas.hidden = !al; if (al && pas.dataset.t !== al) { pas.dataset.t = al; pas.className = 'pastille ' + al; pas.textContent = al === 'perte' ? '!' : '+'; }
+        const mon = Object.keys(S.groupe.faits).filter(id => S.groupe.faits[id].c === c), bt = e.children[3]; if ((bt.dataset.k || '') !== mon.join()) { bt.dataset.k = mon.join(); bt.innerHTML = mon.map(id => PSM.timbre(id === 'rail' && S.boite.metier === 'appli' ? 'cable' : id)).join(''); }
         const nomE = `${PSM.PAYS[c].nom}${enCours ? ', ouverture en préparation' : nb ? `, ${nb} ${p.unites > 1 ? PSM.METIERS[S.boite.metier].des : PSM.METIERS[S.boite.metier].un}` : ', vente à distance'}`; if (e.getAttribute('aria-label') !== nomE) e.setAttribute('aria-label', nomE);
         e.classList.toggle('sel', c === sel); e.classList.toggle('chantier', !!p.chantier);
       }
@@ -2706,7 +3340,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     }
 
     /* ---------- trajets : avions et camionnettes ---------- */
-    let vols = [], prochain = 0, avance = 0;
+    let vols = [], prochain = 0, avance = 0, orbite = .3;
     const arc = (a, b, t) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy), h = Math.min(260, d * .22) * Math.sin(Math.PI * t); return [a[0] + dx * t, a[1] + dy * t - h]; };
     function trajets(dt, vit) {
       c2.setTransform(dpr, 0, 0, dpr, 0, 0); c2.clearRect(0, 0, L, H);
@@ -2729,8 +3363,17 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
       }
       vols = vols.filter(v => v.t < 1);
       if (V) { c2.lineWidth = 2.6; ligne(PSM.lieu(V.de), PSM.lieu(V.vers), '#ffcb2f', [7, 6]); }
+      if (S.groupe.faits.orbite) { // ton adresse en orbite passe au-dessus de toutes les autres
+        orbite = (orbite + dt * Math.min(1.5, vit) / 50) % 1; const la = k => { const p = plan(-178 + 356 * k, 50 * Math.sin(k * 4 * Math.PI)); return ecr(p[0], p[1]); };
+        c2.beginPath(); for (let i = 0; i <= 16 && orbite - i / 300 >= 0; i++) { const q = la(orbite - i / 300); i ? c2.lineTo(q[0], q[1]) : c2.moveTo(q[0], q[1]); } c2.lineWidth = 2; c2.setLineDash([3, 5]); c2.strokeStyle = '#ffcb2f'; c2.stroke(); c2.setLineDash([]);
+        const q = la(orbite), s = la(Math.min(1, orbite + .004)); c2.save(); c2.translate(q[0], q[1]); c2.rotate(Math.atan2(s[1] - q[1], s[0] - q[0])); dessinStation(); c2.restore();
+      }
     }
     const AV = new Path2D('M9 0C9 -1.200 7.500 -1.500 6 -1.500L2.500 -1.500 -2 -8H-4.200L-1.700 -1.500 -5.500 -1.300 -7.200 -3.600H-8.800L-7.900 0 -8.800 3.600H-7.200L-5.500 1.300 -1.700 1.500 -4.200 8H-2L2.500 1.500 6 1.500C7.500 1.500 9 1.200 9 0Z'.replace(/(\.\d)00/g, '$1'));
+    function dessinStation() {
+      for (const y of [-16, 6]) { c2.fillStyle = '#fff'; c2.fillRect(-6, y - 1, 12, 12); c2.fillStyle = '#1f57b5'; c2.fillRect(-5, y, 10, 10); c2.fillStyle = '#fff'; c2.fillRect(-.5, y, 1, 10); }
+      c2.fillStyle = '#123c7a'; c2.fillRect(-9, -6, 18, 12); c2.fillStyle = '#fff'; c2.fillRect(-8, -5, 16, 10); c2.fillStyle = co.c; c2.fillRect(3, -5, 5, 10); c2.fillStyle = '#ffcb2f'; c2.beginPath(); c2.arc(-3, 0, 2.6, 0, 7); c2.fill();
+    }
     function dessinVehicule(avion) {
       if (avion) { c2.fillStyle = 'rgba(12,44,92,.25)'; c2.translate(2, 5); c2.fill(AV); c2.translate(-2, -5); c2.lineWidth = 2; c2.strokeStyle = '#123c7a'; c2.stroke(AV); c2.fillStyle = '#fff'; c2.fill(AV); }
       else { c2.fillStyle = '#123c7a'; c2.fillRect(-7, -4.5, 14, 9); c2.fillStyle = '#fff'; c2.fillRect(-6, -3.5, 8, 7); c2.fillStyle = co.c; c2.fillRect(2.5, -3.5, 3.5, 7); }
@@ -3057,6 +3700,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   }
   const enCours = (k, icone, titre, de, a) => `<div class="acte encours" data-k="${k}"><span class="ic">${ico(icone)}</span><span class="tx"><b>${h(t(titre))}</b>${E.jauge(E.progres(de, a), { cl: 'fine' })}</span><span class="px">${E.jours(a - E.S.jour)}</span></div>`;
   const tete = (titre, o = {}) => `<header class="tete">${o.retour ? `<button type="button" class="rond" data-a="retour" aria-label="Retour à la liste des pays">${ico('retour')}</button>` : ''}${o.avant || ''}<div><h2>${titre}</h2>${o.sous ? `<p>${o.sous}</p>` : ''}</div></header>`;
+  E.outils = { acte, enCours, tete, eu, si };
 
   /* Résultat d'un pays : le dernier mois connu, sinon la prévision. */
   const netPays = E.netPays = c => { const p = E.S.pays[c]; return !p.ouvert ? -1e9 : p.hist.length ? p.dernier.net : PSM.compte(E.S, c).net; };
@@ -3185,11 +3829,11 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
 
   /* ---------- Produit ---------- */
   V.produit = function () {
-    const S = E.S, q = S.boite.qualite, std = PSM.standard(S), m = E.metier();
-    let d = tete('Ton produit', { sous: h(`${m.produit.charAt(0).toUpperCase() + m.produit.slice(1)}, qualité ${q} sur ${PSM.QMAX}`) });
-    d += `<div class="crans" role="img" aria-label="Qualité ${q} sur ${PSM.QMAX}">${Array.from({ length: PSM.QMAX }, (_, i) => `<i class="${i < q ? 'on' : ''}"></i>`).join('')}<b style="left:${(PSM.borne(std + 1, 0, PSM.QMAX) / PSM.QMAX * 100).toFixed(1)}%" data-bulle="Niveau moyen des concurrents. Il monte doucement avec les années."></b></div><p class="petit legende"><i></i>Niveau moyen des concurrents</p><div class="actes">`;
+    const S = E.S, q = S.boite.qualite, std = PSM.standard(S), m = E.metier(), mx = PSM.qmax(S);
+    let d = tete('Ton produit', { sous: h(`${m.produit.charAt(0).toUpperCase() + m.produit.slice(1)}, qualité ${q} sur ${mx}`) });
+    d += `<div class="crans" style="--n:${mx}" role="img" aria-label="Qualité ${q} sur ${mx}">${Array.from({ length: mx }, (_, i) => `<i class="${i < q ? 'on' : ''}"></i>`).join('')}<b style="left:${(PSM.borne(std + 1, 0, mx) / mx * 100).toFixed(1)}%" data-bulle="Niveau moyen des concurrents. Il monte doucement avec les années."></b></div><p class="petit legende"><i></i>Niveau moyen des concurrents</p><div class="actes">`;
     if (S.rd) d += `<div class="acte encours" data-k="rd"><span class="ic">${ico('produit')}</span><span class="tx"><b>Amélioration en cours</b>${E.jauge(S.rd.fait / S.rd.total * 100, { cl: 'fine' })}</span><span class="px">${E.jours((S.rd.total - S.rd.fait) / PSM.vitesseRD(S))}</span></div>`;
-    else if (q < PSM.QMAX) { const e = PSM.estimeProduit(S); d += acte({ k: 'rd', cl: 'gros', cible: 'ameliorer', ico: 'produit', a: 'ameliorer', titre: `Passer au niveau ${q + 1}`, txt: `${PSM.signe(e.net)} par mois espérés, ${E.jours(PSM.dureeProduit(S) / PSM.vitesseRD(S))} de travail`, cout: e.cout }); }
+    else if (q < mx) { const e = PSM.estimeProduit(S); d += acte({ k: 'rd', cl: 'gros', cible: 'ameliorer', ico: 'produit', a: 'ameliorer', titre: `Passer au niveau ${q + 1}`, txt: `${PSM.signe(e.net)} par mois espérés, ${E.jours(PSM.dureeProduit(S) / PSM.vitesseRD(S))} de travail`, cout: e.cout }); }
     d += '</div>';
     // Prix
     const px = S.boite.prix, pc = Math.round(px * 100), b0 = PSM.bilan(S, { lisse: true }), occ = (() => { let x = 0, n = 0; for (const c of PSM.ouverts(S)) { const r = PSM.compte(S, c, { lisse: true }), w = r.ca || 1; x += r.occ * w; n += w; } return n ? x / n : 0; })();
@@ -3223,12 +3867,13 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
 
   /* ---------- Argent ---------- */
   V.argent = function () {
-    const S = E.S, b = PSM.bilan(S), v = PSM.valeur(S), o = PSM.offreEmprunt(S), dt = PSM.dette(S), cent = { ...b, sal: b.sal + b.direction, loyer: b.loyer + b.siege, net: b.net + b.dette };
+    const S = E.S, b = PSM.bilan(S), v = PSM.valeur(S), o = PSM.offreEmprunt(S), dt = PSM.dette(S), cent = { ...b, sal: b.sal + b.direction, loyer: b.loyer + b.siege, net: b.net + b.dette - b.groupe }, vg = PSM.valeurGroupe(S);
     let d = tete('Tes comptes', { sous: t(`Ton entreprise vaut <b>${eu(v)}</b>, et tu en détiens ${Math.round(S.parts)} %.`) });
+    if (vg) d += `<p class="petit">${t(`Tes adresses comptent pour ${eu(v - vg - S.tresorerie + dt)}, ton groupe pour ${eu(vg)} et ta trésorerie pour ${eu(S.tresorerie)}${dt > 1 ? `, moins ${eu(dt)} de dettes` : ''}.`)}</p>`;
     d += `<div class="onglets-graphe" role="group" aria-label="Graphique">${[['net', 'Résultat'], ['tr', 'Trésorerie'], ['v', 'Valeur']].map(([k, n]) => `<button type="button" data-a="graphe:${k}" aria-pressed="${U.graphe === k}">${n}</button>`).join('')}</div>${E.graphe(S.hist, U.graphe)}`;
     d += E.cent(cent);
     const L = (n, x, s) => Math.abs(x) >= .5 ? `<tr><th scope="row">${n}</th><td>${s ? '−' : ''}${eu(x)}</td></tr>` : '';
-    d += `<section data-k="cr"><h3>Le mois en cours</h3><table class="compte"><tbody>${L('Ventes', b.ca)}${L('Marchandises', b.mp, 1)}${L('Salaires', b.sal, 1)}${L('Loyers et frais', b.loyer, 1)}${L('Transport et douane', b.transport, 1)}${L('Impôt sur les bénéfices', b.impot, 1)}${L('Siège', b.siege, 1)}${L('Direction', b.direction, 1)}${L('Remboursement d\'emprunts', b.dette, 1)}</tbody><tfoot><tr><th scope="row">Reste à la fin du mois</th><td>${si(b.net)}</td></tr></tfoot></table></section>`;
+    d += `<section data-k="cr"><h3>Le mois en cours</h3><table class="compte"><tbody>${L('Ventes', b.ca)}${b.groupe ? L('Bénéfices du groupe', b.groupe) : ''}${L('Marchandises', b.mp, 1)}${L('Salaires', b.sal, 1)}${L('Loyers et frais', b.loyer, 1)}${L('Transport et douane', b.transport, 1)}${L('Impôt sur les bénéfices', b.impot, 1)}${L('Siège', b.siege, 1)}${L('Direction', b.direction, 1)}${L('Remboursement d\'emprunts', b.dette, 1)}</tbody><tfoot><tr><th scope="row">Reste à la fin du mois</th><td>${si(b.net)}</td></tr></tfoot></table></section>`;
     d += `<section data-k="bq" data-cible="banque"><h3>La banque</h3><p class="petit">${t(o.max >= 1000 ? `Elle peut te prêter jusqu'à <b>${eu(o.max)}</b> à ${String(o.taux).replace('.', ',')} % sur quatre ans.` : 'Elle ne prête rien de plus pour l\'instant. Rembourse un peu ou augmente ton résultat.')}</p>${o.max >= 1000 ? `<div class="trois">${[.25, .5, 1].map(x => { const s = PSM.arrondi(o.max * x); return `<button type="button" class="bt sec" data-a="emprunter:${x}"><span>${eu(s)}</span><small>${t(eu(PSM.mensualite(s, o.taux, o.mois)) + ' / mois')}</small></button>`; }).join('')}</div>` : ''}${dt > 1 ? `<p class="petit">${t(`Il te reste <b>${eu(dt)}</b> à rembourser, soit ${eu(PSM.mensualites(S))} par mois.`)}</p>${acte({ k: 'rem', ico: 'banque', a: 'rembourser', titre: 'Tout rembourser', txt: 'Plus de mensualités', cout: dt })}` : ''}</section>`;
     if (!S.bourse) {
       const l = PSM.offreLevee(S, 10);
@@ -3264,7 +3909,9 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
 <button type="button" class="rond menu" data-k="menu" data-a="menu" aria-label="Menu">${ico('menu')}</button>`;
   };
 
-  V.onglets = () => [['monde', 'Monde'], ['siege', 'Siège'], ['produit', 'Produit'], ['equipe', 'Équipe'], ['argent', 'Argent'], ['toi', 'Toi']].map(([k, n]) => `<button type="button" role="tab" data-k="${k}" data-a="onglet:${k}" aria-selected="${U.onglet === k}">${ico(k)}<span>${n}</span>${E.pastilleOnglet(k) ? '<i class="pastille"></i>' : ''}</button>`).join('');
+  /* Le groupe n'apparaît qu'après le milliard. */
+  E.ONGLETS = S => [['monde', 'Monde'], ['siege', 'Siège'], ['produit', 'Produit'], ['equipe', 'Équipe'], ...(S.groupe.ouvert ? [['groupe', 'Groupe']] : []), ['argent', 'Argent'], ['toi', 'Toi']];
+  V.onglets = () => E.ONGLETS(E.S).map(([k, n]) => `<button type="button" role="tab" data-k="${k}" data-a="onglet:${k}" aria-selected="${U.onglet === k}">${ico(k)}<span>${n}</span>${E.pastilleOnglet(k) ? '<i class="pastille"></i>' : ''}</button>`).join('');
 
   /* Le carnet de Colette */
   V.colette = function () {
@@ -3275,34 +3922,279 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   V.fil = function () { const f = E.S.fil[0]; return f ? `<button type="button" data-a="journal" aria-label="Ouvrir le journal"><time>${E.date(E.S, f.j)}</time><span data-k="f${f.j}${f.t.length}">${f.c ? PSM.drapeau(f.c) : ''}<i>${h(t(f.t))}</i></span></button>` : ''; };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
-/* ecran/sauvegarde.js */
-/* Sauvegarde : dans le navigateur, et dans l'espace privé du joueur quand la page est ouverte sur claude.ai. */
+/* ecran/groupe.js */
+/* L'onglet Groupe, après le milliard : les entreprises à racheter, celles que tu as, et les grands projets. */
 (function (G) {
-  const PSM = G.PSM, E = PSM.E, CLE = 'pignon-sur-monde';
-  let db = null, chemin = null, lu = false, bloque = false, enCours = false, attente = null, dernier = 0, prevenu = false;
-  /* Une page protégée peut refuser la mémoire du navigateur : on l'essaie avant de promettre quoi que ce soit. */
-  const repli = (() => { try { const k = CLE + '-essai'; G.localStorage.setItem(k, '1'); const ok = G.localStorage.getItem(k) === '1'; G.localStorage.removeItem(k); return ok ? 'locale' : 'aucune'; } catch { return 'aucune'; } })();
-  const emballer = S => ({ v: 1, t: Date.now(), json: JSON.stringify({ ...S, signaux: [] }) });
-  function deballer(x) {
-    try { const S = JSON.parse(x.json); if (!S || S.v !== 1 || !S.boite || !PSM.METIERS[S.boite.metier] || !PSM.PAYS[S.boite.pays]) return null; S.signaux = []; return { S, t: x.t || 0 }; } catch { return null; }
+  const PSM = G.PSM, E = PSM.E, A = E.actions, U = E.U, h = E.h, t = E.t, ico = PSM.ico;
+  const { acte, tete, eu, si } = E.outils, { PAYS, SECTEURS } = PSM;
+  const virgule = (x, n = 1) => String(Math.round(x * 10 ** n) / 10 ** n).replace('.', ','), pl = (n, mot, s = 's') => `${n} ${mot}${n > 1 ? s : ''}`;
+  const puces = l => `<span class="puces">${l.filter(Boolean).map(E.puce).join('')}</span>`, nom = c => h(PAYS[c].nom);
+  const vignette = k => `<span class="ic vig">${PSM.timbre(k)}</span>`;
+  const dessinProjet = p => p.id === 'rail' && E.S.boite.metier === 'appli' ? 'cable' : p.id;
+  const trouver = id => E.S.groupe.societes.find(e => e.id === +id);
+  const annonce = (img, role, titre, txt) => `<div class="evt-haut">${img}<div><small class="role">${role}</small><h2>${h(t(titre))}</h2><p>${h(t(txt))}</p></div></div>`;
+  const fiche = l => `<dl class="chiffres">${l.map(x => `<div><dt>${x[0]}</dt><dd>${h(t(x[1]))}</dd></div>`).join('')}</dl>`;
+  const raisons = l => `<ul class="raisons">${l.filter(Boolean).map(x => `<li class="${x[0]}">${ico({ plus: 'plus', moins: 'moins', doute: 'loupe' }[x[0]])}<span>${x[1] ? `<b>${h(t(x[1]))}</b>${x[2] ? '<br>' : ''}` : ''}${h(t(x[2] || ''))}</span></li>`).join('')}</ul>`;
+  const bouton = (a, titre, l, cout) => { const m = cout != null && cout > E.S.tresorerie; return `<button type="button" data-a="${a}"${m ? ' aria-disabled="true"' : ''}><b>${h(t(titre))}</b>${puces([cout != null && { t: PSM.signe(-cout), g: 'neutre' }, m ? { t: E.manque(cout), g: 'mauvais' } : null, ...l])}</button>`; };
+  const majuscule = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const an = j => PSM.annee({ jour: j });
+
+  /* Un effet du groupe en mots : « Transport −7 % ». Pour les ventes et la recherche, il vaut mieux que ça monte ; pour le reste, que ça baisse. */
+  function direBonus(k, x) {
+    if (k === 'plateau') return { t: `Notoriété de base +${virgule(x)}`, g: 'bon' };
+    if (k === 'qmax') return { t: `Qualité possible jusqu'à ${PSM.QMAX + x}`, g: 'bon' };
+    if (k === 'socle') return { t: `Réputation jamais sous ${x}`, g: 'bon' };
+    return { t: `${PSM.NOMS_BONUS[k]} ${x > 1 ? '+' : '−'}${virgule(Math.abs(x - 1) * 100)} %`, g: (x > 1) === (k === 'ventes' || k === 'rd') ? 'bon' : 'mauvais' };
   }
-  const lireLocal = () => { try { const x = G.localStorage.getItem(CLE); return x ? deballer(JSON.parse(x)) : null; } catch { return null; } };
+  const direApport = (e, mode) => { const a = PSM.apport(E.S, e, mode); return a && direBonus(a.k, a.k === 'plateau' ? a.x : 1 + a.x); };
+  const direListe = b => Object.keys(b).map(k => direBonus(k, b[k]));
+  const gainAn = (p, o) => { const r = (p.revenu || 0) + (o && o.revenu || 0); return r ? { t: `Rapporte ${PSM.euros(p.cout * r)} par an`, g: 'bon' } : null; };
+  const direRep = n => n ? { t: `Réputation ${n > 0 ? '+' : '−'}${Math.abs(n)}`, g: n > 0 ? 'bon' : 'mauvais' } : null;
+
+  /* ---------- l'onglet ---------- */
+  const attendProjet = S => { const q = S.groupe.projet; return !!q && q.attente && PSM.coutEtape(S, PSM.PROJET[q.id], q.e + 1, 'b') <= S.tresorerie; };
+  E.groupeAttend = (S, volet) => (volet !== 'projets' && (S.groupe.societes.some(e => !e.mode) || S.groupe.offres.some(o => o.id > (S.groupe.lu || 0)))) || (volet !== 'rachats' && attendProjet(S));
+  E.vues.groupe = function () {
+    const S = E.S, g = S.groupe, n = g.societes.length, p = PSM.profitGroupe(S);
+    return tete('Ton groupe', { sous: t(n || p ? `${pl(n, 'entreprise')} sur ${PSM.placesGroupe(S)}, <b class="${p < 0 ? 'perte' : 'gain'}">${h(PSM.signe(p))}</b> par mois` : 'Ton argent peut maintenant racheter, et bâtir.') })
+      + `<div class="onglets-graphe" role="group" aria-label="Partie du groupe">${[['rachats', 'Rachats'], ['projets', 'Grands projets']].map(([k, x]) => `<button type="button" data-a="volet:${k}" aria-pressed="${(U.volet || 'rachats') === k}">${x}${(U.volet || 'rachats') !== k && E.groupeAttend(S, k) ? '<i class="pastille"></i>' : ''}</button>`).join('')}</div>`
+      + (U.volet === 'projets' ? projets(S) : rachats(S));
+  };
+  A.volet = k => { U.volet = k; if (k === 'rachats') E.S.groupe.lu = E.S.groupe.n; E.rendre(); E.$('#contenu').scrollTop = 0; PSM.son('clic'); };
+
+  function rachats(S) {
+    const g = S.groupe, m = E.metier(), plein = g.societes.length >= PSM.placesGroupe(S), occupe = PSM.integrationsEnCours(S) >= 2;
+    let d = g.societes.filter(e => !e.mode).map(e => `<div class="note" data-k="att${e.id}"><p>${t(`<b>${h(e.nom)}</b> attend de savoir comment tu l'accueilles.`)}</p><button type="button" class="bt sec" data-a="accueillir:${e.id}">Décider</button></div>`).join('');
+    d += `<section data-k="offres" data-cible="offres"><h3>À vendre</h3>${plein ? `<p class="petit">${t('Ton groupe est au complet. Un grand projet terminé donne une place de plus.')}</p>` : occupe ? `<p class="petit">${t('Deux entreprises s\'installent déjà. Laisse-leur un peu de temps avant la suivante.')}</p>` : ''}${g.offres.length ? `<div class="actes">${g.offres.slice().sort((a, b) => a.fin - b.fin).map(o => {
+      const reste = o.fin - S.jour, gain = o.g === 'enseigne' ? { t: `+${E.unites(o.n)}`, g: 'bon' } : direApport(o, 'groupe');
+      return `<button type="button" class="acte" data-k="o${o.id}" data-a="offre:${o.id}">${vignette(o.s)}<span class="tx"><b>${h(o.nom)}</b><small>${h(t(`${o.g === 'enseigne' ? majuscule(m.des) : o.metier}, ${PAYS[o.c].nom}`))}</small><small class="gain">${h(t(gain.t))}</small></span><span class="px${o.prix > S.tresorerie ? ' cher' : ''}">${eu(o.prix)}<small>${reste < 45 ? t(`encore ${E.jours(reste)}`) : ''}</small></span></button>`;
+    }).join('')}</div>` : `<p class="petit">${t('Personne ne vend en ce moment. De nouveaux dossiers arrivent tous les mois ou deux.')}</p>`}</section>`;
+    if (PSM.mastokAVendre(S)) d += `<section data-k="mastok"><h3>Et ce cher Mastok ?</h3>${acte({ k: 'mk', ico: 'franchise', a: 'mastok', titre: 'Racheter Mastok', txt: `${pl(S.rival.pays.length, 'pays', '')}, et Edgar en prime`, cout: PSM.prixMastok(S) })}</section>`;
+    d += `<section data-k="socs" data-cible="societes"><h3>Tes entreprises</h3>${g.societes.length ? `<div class="actes">${g.societes.slice().sort((a, b) => PSM.valeurSociete(S, b) - PSM.valeurSociete(S, a)).map(e => `<button type="button" class="acte" data-k="s${e.id}" data-a="societe:${e.id}">${vignette(e.s)}<span class="tx"><b>${h(e.nom)}</b>${!e.mode ? '<small>À accueillir</small>' : e.integ ? `<small>${t(`S'installe, encore ${E.jours(e.integ.a - S.jour)}`)}</small>${E.jauge(E.progres(e.integ.de, e.integ.a), { cl: 'fine plein' })}` : e.chant ? `<small>${t(`Travaux, encore ${E.jours(e.chant.a - S.jour)}`)}</small>${E.jauge(E.progres(e.chant.de, e.chant.a), { cl: 'fine plein' })}` : `<small>${h(t(`${e.metier}, ${PAYS[e.c].nom}`))}</small>`}</span><span class="px">${si(PSM.gainSociete(S, e))}<small>${t('par mois')}</small></span></button>`).join('')}</div>` : `<p class="petit">${t(`Aucune pour l'instant. Tu peux en avoir ${PSM.placesGroupe(S)} en même temps.`)}</p>`}</section>`;
+    const b = direListe(g.bon); if (b.length) d += `<section data-k="bonus"><h3>Ce que le groupe change partout</h3>${puces(b)}</section>`;
+    return d;
+  }
+
+  const barres = q => `<span class="temps3" role="img" aria-label="Étape ${q.e + 1} sur 3">${[0, 1, 2].map(i => `<i><b style="width:${i < q.e || (i === q.e && q.attente) ? 100 : i === q.e ? E.progres(q.de, q.a).toFixed(0) : 0}%"></b></i>`).join('')}</span>`;
+  function projets(S) {
+    const g = S.groupe, q = g.projet; let d = '';
+    if (q) {
+      const p = PSM.PROJET[q.id];
+      d += `<div class="grand-projet" data-k="enc" data-cible="projets">${PSM.timbre(dessinProjet(p))}<div><h3>${h(t(p.nom(S)))}</h3><p class="petit">${PSM.drapeau(q.c)} ${nom(q.c)}</p>${barres(q)}<p class="petit">${h(t(q.attente ? `« ${p.etapes[q.e]} », c'est fait.` : `${p.etapes[q.e]}, encore ${E.jours(q.a - S.jour)}.`))}</p></div>${q.attente ? `<button type="button" class="bt large" data-a="suiteChantier"><span>${q.e ? 'Lancer la dernière étape' : 'Décider de la suite'}</span></button>` : ''}</div>`;
+    }
+    const l = PSM.PROJETS.filter(p => !g.faits[p.id] && !(q && q.id === p.id));
+    if (l.length) d += `<section data-k="lst" ${q ? '' : 'data-cible="projets"'}><h3>${q ? 'Et ensuite' : 'Que veux-tu bâtir ?'}</h3><div class="actes">${l.map(p => { const x = PSM.coutProjet(S, p), un = PSM.coutEtape(S, p, 0); return `<button type="button" class="acte" data-k="p${p.id}" data-a="projet:${p.id}">${vignette(dessinProjet(p))}<span class="tx"><b>${h(t(p.nom(S)))}</b><small class="gain">${h(t(direListe(PSM.bonusDe(p.bon, S)).slice(0, 2).map(b => b.t).join(', ')))}</small></span><span class="px${un > S.tresorerie ? ' cher' : ''}">${eu(x)}</span></button>`; }).join('')}</div></section>`;
+    const f = Object.keys(g.faits); if (f.length) d += `<section data-k="faits"><h3>Ce que tu as bâti</h3><div class="batis">${f.map(id => `<button type="button" data-k="f${id}" data-a="oeuvre:${id}">${PSM.timbre(dessinProjet(PSM.PROJET[id]))}<b>${h(t(PSM.PROJET[id].court(S)))}</b><small>${nom(g.faits[id].c)}, ${an(g.faits[id].j)}</small></button>`).join('')}</div></section>`;
+    return d;
+  }
+
+  /* ---------- un dossier de vente ---------- */
+  A.offre = id => {
+    const S = E.S, o = S.groupe.offres.find(x => x.id === +id); if (!o) return; let msg = null;
+    const chaine = o.g === 'enseigne', la = S.pays[o.c], role = `${PSM.drapeau(o.c)}${chaine ? 'Chaîne locale' : PSM.TAILLES[o.t]}, ${nom(o.c)}`;
+    const force = PSM.FORCES[o.force], faible = PSM.FAIBLESSES[o.faible];
+    E.ouvrir({
+      cl: 'evt', croix: true, nom: o.nom,
+      html: () => {
+        const pb = PSM.peutRacheter(S, o), dem = PSM.prixPour(o, 'juste');
+        let d = annonce(PSM.timbre(o.s), role, o.nom, chaine ? `${o.chef} vend ${E.unites(o.n)} et part à la retraite. Ses équipes, elles, restent.` : `${o.txt} ${o.chef} cherche à qui passer la main.`);
+        d += fiche(chaine ? [['Prix demandé', PSM.euros(dem)], ['Adresses', PSM.nombre(o.n)], ['Prête en', '45 jours']] : [['Prix demandé', PSM.euros(dem)], ['Gagne par an', PSM.euros(o.prof)], ['Rentable en', `${Math.round(dem / o.prof)} ans`]]);
+        d += raisons(chaine ? [['plus', la ? `+${E.unites(o.n)} d'un coup` : `Tu entres ${PAYS[o.c].en} par la grande porte`, 'Ton enseigne remplace la leur.'], ['plus', 'Des gens du quartier', la && la.mode === 'filiale' ? 'Ta notoriété y gagne 12 points.' : 'On te connaît dès le premier jour.'], o.rival && ['moins', 'Quelqu\'un d\'autre est sur l\'affaire', 'Une offre trop basse aura peu de chances.']]
+          : [['plus', `Pour toi : ${direApport(o, 'groupe').t}`, 'Une fois installée dans ton groupe.'], ['plus', force.nom, `${majuscule(force.txt)}.`], faible && ['moins', faible.nom, `${majuscule(faible.txt)}.`], !o.vu && ['doute', 'Comptes non vérifiés', 'Près d\'une entreprise sur trois cache quelque chose.'], o.rival && ['moins', 'Quelqu\'un d\'autre est sur l\'affaire', 'Une offre trop basse aura peu de chances.']]);
+        if (msg) d += `<p class="diag ${msg.g}">${h(t(msg.t))}</p>`;
+        if (pb) return d + `<div class="note"><p>${h(t(pb))}</p></div>`;
+        if (!chaine && !o.vu) d += `<div class="actes">${acte({ k: 'audit', ico: 'loupe', a: 'auditer', titre: 'Faire vérifier les comptes', txt: 'On ouvre tous les placards avant de signer', cout: PSM.coutAudit(o) })}</div>`;
+        return d + `<div class="choix">${bouton('signerOffre:juste', 'Payer le prix demandé', [], dem)}${bouton('signerOffre:bas', 'Proposer 15 % de moins', [{ t: `${Math.round(PSM.chanceBas(S, o) * 20) * 5} % de chances`, g: 'neutre' }, { t: 'Un refus, et c\'est fini', g: 'mauvais' }], PSM.prixPour(o, 'bas'))}${chaine ? '' : bouton('signerOffre:haut', 'Offrir 10 % de plus', [{ t: 'Installation plus rapide', g: 'bon' }], PSM.prixPour(o, 'haut'))}</div>`;
+      }
+    });
+    A.auditer = () => {
+      const r = PSM.auditer(S, o.id); if (!r.ok) return E.suite(r);
+      msg = r.loup >= 0 ? { g: 'moyen', t: `On a trouvé quelque chose : ${PSM.LOUPS[r.loup]}. Le prix tombe à ${PSM.euros(o.prix)}, en toute connaissance de cause.` } : { g: 'bon', t: `Tout est en ordre.${r.hausse ? ` Mais quelqu'un d'autre s'est manifesté : le prix monte à ${PSM.euros(o.prix)}.` : ''}` };
+      PSM.son(r.loup >= 0 ? 'toc' : 'juste'); E.repeindreFenetre();
+    };
+    A.signerOffre = ton => {
+      const r = PSM.acheter(S, o.id, ton); if (!r.ok) return E.suite(r); E.fermer();
+      if (r.refus) { E.suite(r, 'rate'); E.avis(`${o.nom} trouve ton offre trop basse et part avec quelqu'un d'autre.`, 'mauvais', { ico: 'alerte', duree: 5000 }); return; }
+      E.suite(r, 'tampon', r.enseigne ? `${o.nom} est à toi. Les enseignes changent dans six semaines.` : undefined); if (r.societe) A.accueillir(r.societe.id);
+    };
+  };
+  A.mastok = () => { const S = E.S; E.confirmer('Racheter Mastok ?', `Pour ${PSM.euros(PSM.prixMastok(S))}, ses clients et ses meilleures adresses passent chez toi. Edgar demande à garder sa tasse.`, 'Racheter', () => E.suite(PSM.racheterMastok(S), 'cloche', 'Mastok est à toi. Edgar a gardé sa tasse.')); };
+
+  /* ---------- accueillir une entreprise ---------- */
+  A.accueillir = id => {
+    const S = E.S, e = trouver(id); if (!e || e.mode) return; const duree = m => ({ t: `Installation en ${E.jours(PSM.dureeIntegration(S, e, m))}`, g: 'neutre' });
+    E.ouvrir({
+      cl: 'evt', croix: true, nom: e.nom,
+      html: () => annonce(PSM.timbre(null, { fond: 'vert', dedans: PSM.visage(PSM.visageDe(e.v, PSM.genreNom(e.chef, e.c)), { couleur: E.couleur().c }) }), `${PSM.drapeau(e.c)}${h(e.chef)}, ${h(e.nom)}`, 'Les clés sont à toi', '« Toute l\'équipe attend ton premier mot. On garde notre nom, ou on prend le tien ? »')
+        + `<div class="choix">${bouton('installer:groupe', 'Elle rejoint ta marque', [duree('groupe'), { t: 'Ses bénéfices +12 %', g: 'bon' }, direApport(e, 'groupe')])}${bouton('installer:nom', 'Elle garde son nom', [duree('nom'), direRep(2), direApport(e, 'nom')])}</div>`
+    });
+    A.installer = m => { const r = PSM.integrer(S, e.id, m); E.fermer(); E.suite(r, 'juste', m === 'nom' ? `${e.nom} garde son nom. Tout le monde respire.` : `${e.nom} passe à tes couleurs.`); };
+  };
+
+  /* ---------- une entreprise du groupe ---------- */
+  A.societe = id => {
+    const S = E.S, e = trouver(id); if (!e) return; if (!e.mode) return A.accueillir(id);
+    const def = SECTEURS[e.s], force = PSM.FORCES[e.force], faible = e.faible === 'machines' && e.dev ? null : PSM.FAIBLESSES[e.faible];
+    E.ouvrir({
+      cl: 'evt', croix: true, nom: e.nom,
+      html: () => {
+        const n = PSM.DEVELOPPER.length, libre = !e.integ && !e.chant;
+        return annonce(PSM.timbre(e.s), `${PSM.drapeau(e.c)}${h(e.metier)}, ${nom(e.c)}`, e.nom, `${def.txt || 'Elle fabrique ce dont tu as besoin chaque jour.'} ${e.mode === 'nom' ? 'Elle a gardé son nom.' : 'Elle porte tes couleurs.'}`)
+          + fiche([['Gagne par an', PSM.euros(PSM.gainSociete(S, e) * 12)], ['Vaut', PSM.euros(PSM.valeurSociete(S, e))], [`Achetée en ${an(e.j)}`, PSM.euros(e.paye)]])
+          + raisons([['plus', `Pour toi : ${direApport(e, e.mode).t}`, e.integ ? 'Dès la fin de son installation.' : ''], ['plus', force.nom, ''], faible && ['moins', faible.nom, `${majuscule(faible.txt)}.`]])
+          + (e.integ ? `<div class="actes"><div class="acte encours"><span class="ic">${ico('calendrier')}</span><span class="tx"><b>Elle s'installe</b>${E.jauge(E.progres(e.integ.de, e.integ.a), { cl: 'fine' })}</span><span class="px">${E.jours(e.integ.a - S.jour)}</span></div></div>` : e.chant ? `<div class="actes"><div class="acte encours"><span class="ic">${ico('chantier')}</span><span class="tx"><b>Travaux en cours</b>${E.jauge(E.progres(e.chant.de, e.chant.a), { cl: 'fine' })}</span><span class="px">${E.jours(e.chant.a - S.jour)}</span></div></div>` : '')
+          + (libre ? `<div class="actes">${e.dev < n ? acte({ k: 'dev', ico: 'agrandir', a: 'developper', titre: `Agrandir (${e.dev} fois sur ${n})`, txt: `Ses bénéfices montent de ${Math.round(PSM.DEVELOPPER[e.dev] * 100)} %, après neuf mois de travaux`, cout: PSM.coutDevelopper(e) }) : `<div class="acte fait"><span class="ic">${ico('ok')}</span><span class="tx"><b>Agrandie ${n} fois</b><small>Elle est au mieux de sa forme</small></span></div>`}</div><button type="button" class="lien danger" data-a="revendre">Revendre pour ${eu(PSM.prixRevente(e))}</button>` : '');
+      }
+    });
+    A.developper = () => { if (E.suite(PSM.developper(S, e.id))) E.repeindreFenetre(); };
+    A.revendre = () => { E.fermer(); E.confirmer(`Revendre ${e.nom} ?`, `Tu reçois ${PSM.euros(PSM.prixRevente(e))}. Tu perds ses bénéfices et ce qu'elle apportait au reste du groupe.`, 'Revendre', () => E.suite(PSM.revendre(S, e.id), 'piece', `${e.nom} a de nouveaux propriétaires.`)); };
+  };
+
+  /* ---------- un grand projet ---------- */
+  A.projet = id => {
+    const S = E.S, p = PSM.PROJET[id], g = S.groupe; if (!p) return; if (g.faits[id]) return A.oeuvre(id);
+    const l = PSM.lieuxProjet(S, id), k = dessinProjet(p); let c = l[0];
+    E.ouvrir({
+      cl: 'evt', croix: true, nom: p.nom(S),
+      html: () => {
+        const x = PSM.coutEtape(S, p, 0), m = p.mois.reduce((a, b) => a + b, 0), trop = x > S.tresorerie;
+        return annonce(PSM.timbre(k), 'Grand projet', p.nom(S), p.txt(S)) + puces([...direListe(PSM.bonusDe(p.bon, S)), gainAn(p), direRep(p.rep), { t: 'Une place de plus dans le groupe', g: 'bon' }])
+          + `<div class="espace">${fiche([['Coût total', PSM.euros(PSM.coutProjet(S, p))], ['Durée', PSM.duree(m)], ['Étapes', '3']])}</div>`
+          + (g.projet ? `<div class="note"><p>${h(t(`Un grand projet à la fois. ${PSM.PROJET[g.projet.id].court(S)} occupe déjà tout le monde.`))}</p></div>`
+            : `<h3>Où ?</h3><div class="modes trio-l" role="radiogroup" aria-label="Pays du projet">${l.map(y => `<button type="button" role="radio" aria-checked="${y === c}" data-a="lieu:${y}">${PSM.drapeau(y)}<b>${nom(y)}</b></button>`).join('')}</div><button type="button" class="bt large" data-a="batir" ${trop ? 'aria-disabled="true"' : ''}><span>Lancer la première étape</span><span>${eu(x)}</span></button><p class="petit centre">${h(t(trop ? `${E.manque(x)}.` : `« ${p.etapes[0]} » : ${p.mois[0]} mois. Tu paieras la suite étape par étape.`))}</p>`);
+      }
+    });
+    A.lieu = y => { c = y; PSM.son('clic'); E.repeindreFenetre(); };
+    A.batir = () => { const r = PSM.lancerProjet(S, id, c); if (r.ok) E.fermer(); U.volet = 'projets'; E.suite(r, 'cloche', `C'est parti ${PAYS[c].en} : ${p.etapes[0].toLowerCase()}.`); };
+  };
+  A.suiteChantier = () => {
+    const S = E.S, q = S.groupe.projet; if (!q || !q.attente) return; const p = PSM.PROJET[q.id], n = q.e + 1;
+    const choix = () => n === 1 ? ['a', 'b'].map(o => { const x = p.choix[o]; return bouton('poursuivre:' + o, x.t, [{ t: `${Math.round(p.mois[1] * (x.temps || 1))} mois`, g: 'neutre' }, gainAn({ cout: p.cout }, x), direRep(x.rep), ...direListe(PSM.bonusDe(x.bon, S))], PSM.coutEtape(S, p, 1, o)); }) : [bouton('poursuivre', p.etapes[2], [{ t: `${Math.round(p.mois[2] * (p.choix[q.o].temps || 1))} mois`, g: 'neutre' }], PSM.coutEtape(S, p, 2))];
+    E.ouvrir({ cl: 'evt', croix: true, nom: p.nom(S), html: () => annonce(PSM.timbre(dessinProjet(p)), `${PSM.drapeau(q.c)}${h(t(p.court(S)))}, ${nom(q.c)}`, n === 1 ? p.choix.q : 'Dernière ligne droite', n === 1 ? `« ${p.etapes[0]} », c'est fait. La suite dépend de toi.` : 'Encore un effort, et tu pourras couper le ruban.') + `<div class="choix">${choix().join('')}</div><button type="button" class="lien centre-b" data-a="fermer">Plus tard</button>` });
+    A.poursuivre = o => { const r = PSM.suiteProjet(S, typeof o === 'string' ? o : undefined); if (r.ok) E.fermer(); E.suite(r, 'depense', `${p.court(S)} avance : ${p.etapes[n].toLowerCase()}.`); };
+  };
+  A.oeuvre = id => {
+    const S = E.S, f = S.groupe.faits[id], p = PSM.PROJET[id]; if (!f) return; const o = p.choix[f.o];
+    E.ouvrir({ cl: 'evt', croix: true, nom: p.nom(S), html: () => annonce(PSM.timbre(dessinProjet(p)), `${PSM.drapeau(f.c)}${nom(f.c)}, ${E.date(S, f.j)}`, p.nom(S), p.fin(S)) + puces([...direListe(PSM.bonusDe(p.bon, S)), ...direListe(PSM.bonusDe(o.bon, S)), gainAn(p, o), direRep((p.rep || 0) + (o.rep || 0))]) + `<p class="savoir espace">${h(t(p.savoir(S)))}</p><button type="button" class="bt large" data-a="fermer" autofocus><span>Continuer</span></button>` });
+  };
+
+  /* ---------- Colette présente la suite ---------- */
+  E.presenterGroupe = function (miseAJour) {
+    const S = E.S; if (S.faits.groupe) return; S.faits.groupe = 1; PSM.son('cloche');
+    E.ouvrir({ cl: 'evt', nom: 'Après le milliard', html: () => `<div class="evt-haut">${PSM.timbre(null, { fond: 'rose', dedans: PSM.colette({ humeur: 'ravi' }) })}<div><small class="role">Colette, ta voisine</small><h2>Et après le milliard ?</h2><p>${t(`J'ai recousu des pages à mon carnet. ${h(S.boite.nom)} est assez solide pour devenir un groupe.`)}</p></div></div><ul class="regles"><li>${ico('franchise')}<span>${t('<b>Rachète des entreprises :</b> transport, école, énergie… Chacune gagne de l\'argent et aide toutes les autres.')}</span></li><li>${ico('chantier')}<span>${t('<b>Bâtis de grandes choses :</b> neuf grands projets, d\'une fondation jusqu\'à une adresse en orbite.')}</span></li><li>${ico('cible')}<span>${t('<b>Vise plus loin :</b> de nouveaux objectifs t\'attendent dans le carnet.')}</span></li></ul>${miseAJour ? `<p class="diag bon espace">${t('Ta partie est intacte. Une copie d\'avant la mise à jour est gardée dans « Mes sauvegardes ».')}</p>` : ''}<button type="button" class="bt large" data-a="versGroupe" autofocus><span>Voir l'onglet Groupe</span></button>` });
+  };
+  A.versGroupe = () => { E.fermer(); U.volet = 'rachats'; if (U.onglet !== 'groupe' || U.pays) A.onglet('groupe'); else E.rendre(); };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ecran/sauvegarde.js */
+/* Sauvegarde : dans le navigateur, et dans l'espace privé du joueur quand la page est ouverte sur claude.ai.
+   Règle d'or : une partie enregistrée n'est jamais remplacée par une autre sans avoir été copiée avant. Les copies de secours :
+   maj (la partie d'avant une mise à jour du jeu), jour (à la première ouverture de la journée), avant (juste avant une reprise),
+   ancienne1 à 3 (parties remplacées), illisible (une partie qui ne s'ouvre pas, mise de côté telle quelle). */
+(function (G) {
+  const PSM = G.PSM, E = PSM.E, CLE = 'pignon-sur-monde', COPIE = CLE + '-copie-', PLACES = ['ancienne1', 'ancienne2', 'ancienne3'], MARQUE = 'PSM1:';
+  let db = null, chemin = null, lu = false, bloque = false, enCours = false, attente = null, dernier = 0, prevenu = false, ecrit = null, auteur = null, demande = false;
+  const lire = k => { try { return G.localStorage.getItem(k); } catch { return null; } };
+  const poser = (k, txt) => { try { G.localStorage.setItem(k, txt); return true; } catch { return false; } };
+  /* Quand la place manque, les copies de confort partent d'abord. */
+  const forcer = (k, txt) => { if (poser(k, txt)) return true; for (const p of ['jour', 'avant']) if (COPIE + p !== k) { oter(COPIE + p); if (poser(k, txt)) return true; } return false; };
+  const oter = k => { try { G.localStorage.removeItem(k); } catch { /* rien à enlever */ } };
+  /* Une page protégée peut refuser la mémoire du navigateur : on l'essaie avant de promettre quoi que ce soit. */
+  const repli = (() => { const k = CLE + '-essai', ok = forcer(k, '1') && lire(k) === '1'; oter(k); return ok ? 'locale' : 'aucune'; })();
+
+  const emballer = S => ({ v: 1, t: Date.now(), json: JSON.stringify({ ...S, signaux: [] }) });
+  /* Ouvre une partie et la met au niveau du jeu. Rend { S, t, de } ou { refus } : « abimee », ou « future » si une version plus récente l'a écrite. */
+  function deballer(x) {
+    try {
+      const S = JSON.parse(x.json), de = S.maj || 0;
+      if (S.v !== 1 || !PSM.METIERS[S.boite.metier] || !PSM.PAYS[S.boite.pays]) return { refus: 'abimee' };
+      if (de > PSM.CONTENU) return { refus: 'future' };
+      S.signaux = []; PSM.mettreAJour(S);
+      return PSM.saine(S) ? { S, t: x.t || 0, de } : { refus: 'abimee' };
+    } catch { return { refus: 'abimee' }; }
+  }
+  const deballerTexte = txt => { try { return deballer(JSON.parse(txt)); } catch { return { refus: 'abimee' }; } };
+  /* L'essentiel d'une partie, lu sans l'ouvrir : sert à comparer et à présenter les copies. */
+  function resume(txt) {
+    try {
+      const x = JSON.parse(txt), S = JSON.parse(x.json), d = S.hist && S.hist[S.hist.length - 1];
+      return { id: S.id || null, jour: S.jour || 0, t: x.t || 0, nom: String(S.boite.nom), pays: Object.keys(S.pays).length, v: d ? d.v : 0 };
+    } catch { return null; }
+  }
+  function mettreDeCote(txt) { const k = COPIE + 'illisible', deja = lire(k); if (!deja || txt.length > deja.length) forcer(k, txt); }
+  /* Garde une partie qui va être remplacée. Trois places : la moins avancée laisse la sienne. */
+  function archiver(txt) {
+    const r = resume(txt); if (!r) return mettreDeCote(txt); if (r.jour < 60) return;
+    const l = PLACES.map(p => ({ p, r: resume(lire(COPIE + p)) })), meme = l.find(x => x.r && r.id && x.r.id === r.id);
+    if (meme) { if (r.jour >= meme.r.jour) forcer(COPIE + meme.p, txt); return; }
+    const place = l.find(x => !x.r) || l.sort((a, b) => a.r.jour - b.r.jour)[0]; if (!place.r || r.jour > place.r.jour) forcer(COPIE + place.p, txt);
+  }
+  /* Une copie par jour de vraie vie, prise avant la première écriture. */
+  function copieDuJour(txt) { const d = new Date(), j = [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); if (lire(CLE + '-jour') !== j && poser(COPIE + 'jour', txt)) poser(CLE + '-jour', j); }
+
+  /* ---------- à l'ouverture de la page ---------- */
+  const brut = lire(CLE), premier = brut ? deballerTexte(brut) : null;
+  if (premier && premier.refus === 'abimee') mettreDeCote(brut);
+  if (premier && premier.S) {
+    if (premier.de < PSM.CONTENU) forcer(COPIE + 'maj', brut);
+    copieDuJour(brut);
+  }
+
   const B = E.sauvegarde = {
-    etat: repli, su: false, partie: lireLocal(),
+    etat: repli, su: false, partie: premier && premier.S ? premier : null, souci: premier && premier.refus || null,
     /* Où la partie est gardée, en une phrase. « su » passe à vrai quand on sait s'il y a un compte. */
-    phrase: () => B.etat === 'compte' ? `Partie enregistrée toute seule${repli === 'locale' ? ', dans ton navigateur et' : ''} sur ton compte.` : B.etat === 'locale' ? 'Partie enregistrée toute seule dans ce navigateur.' : 'Cette page ne peut pas garder ta partie. Avant de la fermer, utilise « Copier ou coller ma partie ».',
+    phrase: () => B.etat === 'compte' ? `Partie enregistrée toute seule${repli === 'locale' ? ', dans ton navigateur et' : ''} sur ton compte.` : B.etat === 'locale' ? 'Partie enregistrée toute seule dans ce navigateur.' : 'Cette page ne peut pas garder ta partie. Avant de la fermer, copie-la depuis « Mes sauvegardes ».',
     perdue: () => B.su && B.etat === 'aucune',
     ecrire(S, tout) {
-      if (!S) return; const x = emballer(S); B.partie = { S: JSON.parse(x.json), t: x.t };
-      try { G.localStorage.setItem(CLE, JSON.stringify(x)); } catch { /* navigation privée : on se passe du navigateur */ }
+      if (!S) return;
+      const x = emballer(S), txt = JSON.stringify(x), la = repli === 'locale' ? lire(CLE) : null;
+      // Une autre partie, ou un autre onglet, a écrit ici : on la garde avant de prendre sa place.
+      if (la && (la !== ecrit || auteur !== S.id)) { const r = resume(la); if (!r || r.id !== (S.id || null) || r.jour > S.jour) archiver(la); }
+      if (la && la === ecrit && auteur === S.id) copieDuJour(la);
+      B.partie = { S: JSON.parse(x.json), t: x.t, de: PSM.CONTENU }; B.souci = null;
+      if (repli === 'locale') {
+        if (forcer(CLE, txt)) { ecrit = txt; auteur = S.id; } else if (!prevenu && B.etat !== 'compte') { prevenu = true; E.avis('Ton navigateur n\'a plus de place pour ta partie. Copie-la depuis le menu.', 'mauvais', { ico: 'alerte', duree: 9000 }); }
+        proteger();
+      }
       if (db && lu && !bloque && (tout || Date.now() - dernier > 25000)) pousser(x);
       if (!tout && !prevenu && B.perdue()) { prevenu = true; E.avis('Cette page ne peut pas garder ta partie. Avant de la fermer, copie-la depuis le menu.', 'mauvais', { ico: 'alerte', duree: 9000 }); }
     },
-    effacer() { B.partie = null; try { G.localStorage.removeItem(CLE); } catch { /* rien à effacer */ } },
     debloquer() { bloque = false; },
-    exporter: S => btoa(unescape(encodeURIComponent(JSON.stringify(emballer(S))))),
-    importer(txt) { try { return deballer(JSON.parse(decodeURIComponent(escape(atob(txt.trim().replace(/\s+/g, '')))))); } catch { return null; } }
+
+    /* ---------- copies de secours ---------- */
+    copies() {
+      const NOMS = { avant: 'Juste avant ta dernière reprise', maj: 'Avant la mise à jour du jeu', jour: 'Au début de la journée', illisible: 'Partie qui ne s\'ouvre pas' };
+      return ['avant', 'maj', 'jour', ...PLACES, 'illisible'].map(m => { const txt = lire(COPIE + m); return txt ? { m, nom: NOMS[m] || 'Partie remplacée', r: m === 'illisible' ? null : resume(txt), txt } : null; })
+        .filter((x, i, l) => x && l.findIndex(y => y && y.txt === x.txt) === i);
+    },
+    reprendre(m) {
+      const txt = lire(COPIE + m), x = txt ? deballerTexte(txt) : { refus: 'abimee' }; if (!x.S) return x;
+      const la = lire(CLE), a = lire(COPIE + 'avant'); if (la && la !== txt) { if (a && a !== txt) archiver(a); forcer(COPIE + 'avant', la); }
+      return x;
+    },
+    archiver: x => archiver(JSON.stringify(emballer(x.S))),
+
+    /* ---------- texte à copier : compressé quand le navigateur sait le faire, trois fois plus court ---------- */
+    async exporter(S) {
+      const txt = JSON.stringify(emballer(S));
+      if (typeof G.CompressionStream === 'function') try { return MARQUE + versTexte(await passer(new TextEncoder().encode(txt), new G.CompressionStream('gzip'))); } catch { /* ancien format */ }
+      return versTexte(new TextEncoder().encode(txt));
+    },
+    async importer(txt) {
+      const net = String(txt).replace(/\s+/g, ''), court = net.startsWith(MARQUE); if (!net) return { refus: 'vide' };
+      if (court && typeof G.DecompressionStream !== 'function') return { refus: 'vieux' };
+      try { let o = versOctets(court ? net.slice(MARQUE.length) : net); if (court) o = await passer(o, new G.DecompressionStream('gzip')); return deballer(JSON.parse(new TextDecoder().decode(o))); } catch { return { refus: court || /^eyJ/.test(net) ? 'coupee' : 'abimee' }; }
+    }
   };
+  const passer = async (o, flux) => new Uint8Array(await new Response(new Blob([o]).stream().pipeThrough(flux)).arrayBuffer());
+  const versTexte = o => { let s = ''; for (let i = 0; i < o.length; i += 8192) s += String.fromCharCode(...o.subarray(i, i + 8192)); return btoa(s); };
+  const versOctets = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  /* Demande au navigateur de ne pas faire le ménage tout seul. Firefox poserait une question : on s'en passe. */
+  function proteger() {
+    if (demande) return; demande = true;
+    try { const n = G.navigator; if (n && n.storage && n.storage.persist && !/firefox/i.test(n.userAgent)) n.storage.persist().catch(() => {}); } catch { /* tant pis */ }
+  }
+
   async function pousser(x) {
     if (enCours) { attente = x; return; } enCours = true; dernier = Date.now();
     try { await db.doc(chemin).set(x); B.etat = 'compte'; } catch { B.etat = repli; }
@@ -3316,8 +4208,10 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
       const id = await u.id(); if (!id) return; chemin = `data/users/${id}/save`;
       const r = await Promise.race([d.doc(chemin).get(), new Promise((_, non) => setTimeout(() => non(new Error('trop long')), 10000))]);
       if (!r.exists && r.metadata && r.metadata.fromCache) return;
-      db = d; lu = true; B.etat = 'compte';
       const x = r.exists ? deballer(r.data()) : null;
+      if (x && x.S && x.de < PSM.CONTENU && !lire(COPIE + 'maj')) poser(COPIE + 'maj', JSON.stringify(r.data()));
+      if (x && !x.S) return; // une partie que cette version ne sait pas ouvrir : on n'y touche surtout pas
+      db = d; lu = true; B.etat = 'compte';
       if (x && (!B.partie || x.t > B.partie.t + 2000)) { if (E.S && E.S.id !== x.S.id) bloque = true; surTrouve(x); }
     } catch { /* pas de compte, ou pas de réseau : la sauvegarde du navigateur suffit */ } finally { B.su = true; }
   };
@@ -3390,31 +4284,77 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   /* ---------- journal, menu, aide, à propos ---------- */
   A.journal = () => { const S = E.S; E.ouvrir({ cl: 'large', croix: true, nom: 'Journal', html: () => `<h2>Le journal de ${h(S.boite.nom)}</h2><ul class="journal">${S.fil.map(f => `<li class="${f.g}"><time>${E.date(S, f.j)}</time><span>${f.c ? PSM.drapeau(f.c) : ''}${h(t(f.t))}</span></li>`).join('')}</ul>` }); };
   A.menu = () => {
-    E.ouvrir({ cl: 'mince', croix: true, nom: 'Menu', html: () => `<h2>Menu</h2><div class="menu-l"><button type="button" data-a="sons">${ico(PSM.sonMuet() ? 'muet' : 'son')}<span>Sons : ${PSM.sonMuet() ? 'coupés' : 'activés'}</span></button><button type="button" data-a="aide">${ico('livre')}<span>Comment jouer</span></button><button type="button" data-a="transfert">${ico('copier')}<span>Copier ou coller ma partie</span></button><button type="button" data-a="apropos">${ico('info')}<span>À propos et sources</span></button><button type="button" data-a="recommencer">${ico('recommencer')}<span>Nouvelle partie</span></button></div><p class="petit centre">${E.sauvegarde.phrase()}</p><claude-share data-fixe="1"></claude-share>` });
+    E.ouvrir({ cl: 'mince', croix: true, nom: 'Menu', html: () => `<h2>Menu</h2><div class="menu-l"><button type="button" data-a="sons">${ico(PSM.sonMuet() ? 'muet' : 'son')}<span>Sons : ${PSM.sonMuet() ? 'coupés' : 'activés'}</span></button><button type="button" data-a="aide">${ico('livre')}<span>Comment jouer</span></button><button type="button" data-a="transfert">${ico('copier')}<span>Mes sauvegardes</span></button><button type="button" data-a="apropos">${ico('info')}<span>À propos et sources</span></button><button type="button" data-a="recommencer">${ico('recommencer')}<span>Nouvelle partie</span></button></div><p class="petit centre">${E.sauvegarde.phrase()}</p><claude-share data-fixe="1"></claude-share>` });
   };
   A.sons = () => { PSM.sonMuet(!PSM.sonMuet()); try { G.localStorage.setItem('psm-muet', PSM.sonMuet() ? '1' : ''); } catch { /* tant pis */ } PSM.son('clic'); E.repeindreFenetre(); };
-  const remplacer = f => { E.fenetre = null; E.ouvrir({ ...f, remplace: true }); };
-  A.aide = () => remplacer({ cl: 'large', croix: true, nom: 'Comment jouer', html: () => `<h2>Comment jouer</h2><ul class="regles"><li>${ico('cible')}<span>${t('<b>Le but :</b> partir d\'une seule adresse et t\'installer partout dans le monde. Atteindre un milliard d\'euros de valeur, ou les 62 pays, ou les deux.')}</span></li><li>${ico('pub')}<span>${t('<b>Faire venir du monde :</b> la notoriété baisse si on l\'oublie. Une campagne de pub de temps en temps, une direction qui s\'en occupe, un bon produit.')}</span></li><li>${ico('agrandir')}<span>${t('<b>Grandir au bon moment :</b> ouvre de nouvelles adresses quand la fréquentation dépasse 85. Un « + » jaune sur la carte te prévient.')}</span></li><li>${ico('export')}<span>${t('<b>Entrer dans un pays :</b> vente à distance pour tâter le terrain, franchise pour aller vite, filiale pour gagner plus avec le temps.')}</span></li><li>${ico('adapter')}<span>${t('<b>S\'adapter :</b> ce qui marche chez toi ne marche pas partout. Visiter un pays rend son entrée et son adaptation moins chères.')}</span></li><li>${ico('eclair')}<span>${t('<b>Te ménager :</b> ton énergie baisse quand tu travailles et voyages. Souffle avant d\'arriver à zéro.')}</span></li></ul><p class="petit">Au clavier : espace pour la pause, 1, 2 et 3 pour la vitesse, Échap pour revenir en arrière.</p>` });
-  A.transfert = () => {
-    let msg = '';
-    remplacer({ cl: 'large', croix: true, nom: 'Copier ou coller ma partie', html: () => `<h2>Copier ou coller ma partie</h2><p>${t('Pour changer d\'appareil ou garder une copie : copie ce texte, puis colle-le ici sur l\'autre appareil.')}</p>${E.S ? `<button type="button" class="bt sec" data-a="copier">${ico('copier')} Copier ma partie</button>` : ''}<label class="champ"><span>Coller une partie</span><textarea id="colle" rows="4" spellcheck="false" placeholder="Colle le texte ici"></textarea></label><button type="button" class="bt" data-a="importer">Reprendre cette partie</button><p class="petit" role="status">${h(msg)}</p>` });
-    A.copier = async () => { const x = E.sauvegarde.exporter(E.S); try { await G.navigator.clipboard.writeText(x); msg = 'Copié. Garde ce texte en lieu sûr.'; } catch { const z = E.$('#colle'); z.value = x; z.select(); let fait = false; try { fait = G.document.execCommand('copy'); } catch { /* il reste la copie à la main */ } msg = fait ? 'Copié. Garde ce texte en lieu sûr.' : G.matchMedia('(pointer: coarse)').matches ? 'Texte sélectionné : garde le doigt dessus, puis « Copier ».' : 'Sélectionné : copie-le avec Ctrl+C.'; } E.repeindreFenetre(); };
-    A.importer = () => { const r = E.sauvegarde.importer(E.$('#colle').value); if (!r) { msg = 'Ce texte n\'est pas une partie valide.'; PSM.son('rate'); E.repeindreFenetre(); return; } E.fermer(); E.jouer(r.S); E.avis('Partie retrouvée.', 'bon', { ico: 'ok' }); };
-  };
-  A.apropos = () => remplacer({ cl: 'large', croix: true, nom: 'À propos', html: () => `<h2>À propos</h2><p>${t('Pignon sur monde est un jeu. L\'entreprise, les personnages et la chaîne Mastok sont inventés ; toute ressemblance serait un hasard. Les pays, eux, sont réels.')}</p><h3>D'où viennent les chiffres</h3><ul class="sources"><li>${t('<b>Population :</b> ONU, 1er juillet 2023.')}</li><li>${t('<b>Richesse par habitant :</b> FMI, estimations pour 2026.')}</li><li>${t('<b>Impôt sur les sociétés :</b> relevé PwC de 2026. Pour la Suisse, l\'Allemagne, le Japon, le Canada, les États-Unis et la Corée du Sud, une moyenne des impôts locaux est ajoutée. Pour le Maroc, c\'est le taux des petites sociétés.')}</li><li>${t('<b>Droits de douane :</b> moyennes appliquées relevées par l\'OMC entre 2016 et 2024, corrigées des grands accords commerciaux. Le taux américain (10 %) est approché, car il change souvent.')}</li><li>${t('<b>Fond de carte :</b> Natural Earth, domaine public. Les frontières sont simplifiées et ne prennent pas position.')}</li></ul><h3>Ce qui est simplifié</h3><p>${t('Salaires, loyers, ventes et prix des travaux sont des ordres de grandeur, réglés pour que la partie soit agréable. Ne t\'en sers pas pour un vrai projet : une chambre de commerce ou un expert-comptable fera bien mieux.')}</p><h3>Tes données</h3><p>${t('Ta partie reste dans ton navigateur quand il le permet.' + (G.claude ? ' Sur claude.ai, elle peut aussi être gardée dans un espace que toi seul·e peux lire.' : '') + ' Le menu dit où elle est enregistrée. Aucun pistage, aucune publicité. Les polices viennent de Google Fonts.')}</p>` });
-  A.recommencer = () => { E.fenetre = null; E.confirmer('Commencer une nouvelle partie ?', 'Ta partie actuelle sera remplacée dès que la nouvelle commencera. Tu peux d\'abord la copier depuis le menu.', 'Nouvelle partie', () => E.accueil(1), 'Continuer celle-ci'); };
+  const remplacer = E.remplacer = f => { E.fenetre = null; E.ouvrir({ ...f, remplace: true }); };
+  A.aide = () => remplacer({ cl: 'large', croix: true, nom: 'Comment jouer', html: () => `<h2>Comment jouer</h2><ul class="regles"><li>${ico('cible')}<span>${t('<b>Le but :</b> partir d\'une seule adresse et t\'installer partout dans le monde. Atteindre un milliard d\'euros de valeur, ou les 62 pays, ou les deux.')}</span></li><li>${ico('pub')}<span>${t('<b>Faire venir du monde :</b> la notoriété baisse si on l\'oublie. Une campagne de pub de temps en temps, une direction qui s\'en occupe, un bon produit.')}</span></li><li>${ico('agrandir')}<span>${t('<b>Grandir au bon moment :</b> ouvre de nouvelles adresses quand la fréquentation dépasse 85. Un « + » jaune sur la carte te prévient.')}</span></li><li>${ico('export')}<span>${t('<b>Entrer dans un pays :</b> vente à distance pour tâter le terrain, franchise pour aller vite, filiale pour gagner plus avec le temps.')}</span></li><li>${ico('adapter')}<span>${t('<b>S\'adapter :</b> ce qui marche chez toi ne marche pas partout. Visiter un pays rend son entrée et son adaptation moins chères.')}</span></li><li>${ico('eclair')}<span>${t('<b>Te ménager :</b> ton énergie baisse quand tu travailles et voyages. Souffle avant d\'arriver à zéro.')}</span></li><li>${ico('groupe')}<span>${t('<b>Après le milliard :</b> un onglet Groupe s\'ouvre. Tu y rachètes des entreprises et tu y lances de grands projets.')}</span></li></ul><p class="petit">Au clavier : espace pour la pause, 1, 2 et 3 pour la vitesse, Échap pour revenir en arrière.</p>` });
+  A.apropos = () => remplacer({ cl: 'large', croix: true, nom: 'À propos', html: () => `<h2>À propos</h2><p>${t('Pignon sur monde est un jeu. L\'entreprise, les personnages et la chaîne Mastok sont inventés ; toute ressemblance serait un hasard. Les pays, eux, sont réels.')}</p><h3>D'où viennent les chiffres</h3><ul class="sources"><li>${t('<b>Population :</b> ONU, 1er juillet 2023.')}</li><li>${t('<b>Richesse par habitant :</b> FMI, estimations pour 2026.')}</li><li>${t('<b>Impôt sur les sociétés :</b> relevé PwC de 2026. Pour la Suisse, l\'Allemagne, le Japon, le Canada, les États-Unis et la Corée du Sud, une moyenne des impôts locaux est ajoutée. Pour le Maroc, c\'est le taux des petites sociétés.')}</li><li>${t('<b>Droits de douane :</b> moyennes appliquées relevées par l\'OMC entre 2016 et 2024, corrigées des grands accords commerciaux. Le taux américain (10 %) est approché, car il change souvent.')}</li><li>${t('<b>Fond de carte :</b> Natural Earth, domaine public. Les frontières sont simplifiées et ne prennent pas position.')}</li><li>${t('<b>Grands projets :</b> service-public.gouv.fr (fondations), Ademe (train), ONU (câbles sous-marins), EDF (éoliennes de Saint-Nazaire), Eurostat (recherche), Ville de Noisiel, Agence internationale de l\'énergie, Legoland, History et la NASA.')}</li></ul><h3>Ce qui est simplifié</h3><p>${t('Salaires, loyers, ventes et prix des travaux sont des ordres de grandeur, réglés pour que la partie soit agréable. Ne t\'en sers pas pour un vrai projet : une chambre de commerce ou un expert-comptable fera bien mieux.')}</p><h3>Tes données</h3><p>${t('Ta partie reste dans ton navigateur quand il le permet.' + (G.claude ? ' Sur claude.ai, elle peut aussi être gardée dans un espace que toi seul·e peux lire.' : '') + ' Des copies de secours y sont gardées aussi : le menu « Mes sauvegardes » les montre. Aucun pistage, aucune publicité. Les polices viennent de Google Fonts.')}</p>` });
+  A.recommencer = () => { E.fenetre = null; E.confirmer('Commencer une nouvelle partie ?', 'Ta partie actuelle ira dans tes copies de secours. Tu pourras la reprendre quand tu veux, dans « Mes sauvegardes ».', 'Nouvelle partie', () => E.accueil(1), 'Continuer celle-ci'); };
 
   /* ---------- fin d'un chapitre : la une du magazine ---------- */
   E.une = function (genre) {
     const S = E.S, co = E.couleur(), n = PSM.ouverts(S).length, v = PSM.valeur(S), an = Math.max(1, Math.round(S.jour / PSM.AN)), comp = Object.entries(S.perso.comp).sort((a, b) => b[1].n - a[1].n)[0][0], st = S.stats, m = E.metier();
-    const gros = { milliard: 'Le milliard !', monde: 'Le tour du monde', vente: 'Rideau !' }[genre], sous = { milliard: `${S.perso.nom} a bâti un empire en partant d'une seule adresse à ${S.boite.ville}.`, monde: `${S.boite.nom} est présent dans les 62 pays. Personne ne l'avait jamais fait.`, vente: `${S.perso.nom} vend ${S.boite.nom} à Mastok et part avec le sourire.` }[genre];
+    const gros = { milliard: 'Le milliard !', centmilliards: 'Cent milliards !', monde: 'Le tour du monde', orbite: 'Par la fenêtre', mille: 'Mille milliards !', vente: 'Rideau !' }[genre], sous = { milliard: `${S.perso.nom} a bâti un empire en partant d'une seule adresse à ${S.boite.ville}.`, monde: `${S.boite.nom} est présent dans les 62 pays. Personne ne l'avait jamais fait.`, centmilliards: `Tout a commencé dans une rue de ${S.boite.ville}. ${S.boite.nom} vaut aujourd'hui cent milliards d'euros.`, orbite: `${S.boite.nom} ouvre une adresse en orbite. On y voit toutes les autres par la fenêtre.`, mille: `${S.boite.nom} vaut mille milliards d'euros. Colette a dû racheter un carnet.`, vente: `${S.perso.nom} vend ${S.boite.nom} à Mastok et part avec le sourire.` }[genre];
     PSM.son('bravo'); setTimeout(() => PSM.son('cloche'), 700);
     E.ouvrir({
       cl: 'une', nom: gros, croix: genre !== 'vente',
-      html: () => `<div class="couv" style="--marque:${co.c};--marque-f:${co.f}"><div class="titre-mag">Pignon <small>magazine</small></div><div class="num">n° ${S.jour % 900 + 100}, ${E.date(S)}</div><div class="port">${PSM.visage(S.perso.visage, { couleur: co.c, humeur: 'ravi' })}</div><div class="manchettes"><h2>${h(gros)}</h2><p>${h(t(sous))}</p><ul><li>${t(`${an} an${an > 1 ? 's' : ''} de travail, ${n} pays`)}</li><li>${{ vente: 'Son secret : l\'art de la vente', gestion: 'Son secret : des comptes au carré', creation: 'Son secret : ne jamais cesser d\'inventer', equipe: 'Son secret : une équipe soudée', culture: 'Son secret : écouter avant de parler' }[comp]}</li><li>${t(`Colette raconte : « J'ai tout vu »`)}</li></ul></div></div><div class="stats-fin"><dl><div><dt>Valeur</dt><dd>${eu(v)}</dd></div><div><dt>Réseau</dt><dd>${h(E.unites(PSM.reseauTotal(S)))}</dd></div><div><dt>Meilleur mois</dt><dd>${eu(st.meilleurMois)}</dd></div><div><dt>Voyages</dt><dd>${st.voyages}</dd></div><div><dt>Imprévus surmontés</dt><dd>${st.evts}</dd></div>${st.questions ? `<div><dt>Questions de culture</dt><dd>${st.bonnes} / ${st.questions}</dd></div>` : ''}</dl>${genre === 'vente' ? '<button type="button" class="bt large" data-a="rejouer" autofocus><span>Nouvelle partie</span></button><button type="button" class="lien" data-a="garder">Finalement, je garde mon entreprise</button>' : `<button type="button" class="bt large" data-a="fermer" autofocus><span>Continuer l'aventure</span></button><button type="button" class="lien" data-a="rejouer">Recommencer avec un autre métier</button>`}</div>`
+      html: () => `<div class="couv" style="--marque:${co.c};--marque-f:${co.f}"><div class="titre-mag">Pignon <small>magazine</small></div><div class="num">n° ${S.jour % 900 + 100}, ${E.date(S)}</div><div class="port">${PSM.visage(S.perso.visage, { couleur: co.c, humeur: 'ravi' })}</div><div class="manchettes"><h2>${h(gros)}</h2><p>${h(t(sous))}</p><ul><li>${t(`${an} an${an > 1 ? 's' : ''} de travail, ${n} pays`)}</li><li>${{ vente: 'Son secret : l\'art de la vente', gestion: 'Son secret : des comptes au carré', creation: 'Son secret : ne jamais cesser d\'inventer', equipe: 'Son secret : une équipe soudée', culture: 'Son secret : écouter avant de parler' }[comp]}</li><li>${t(`Colette raconte : « J'ai tout vu »`)}</li></ul></div></div><div class="stats-fin"><dl><div><dt>Valeur</dt><dd>${eu(v)}</dd></div><div><dt>Réseau</dt><dd>${h(E.unites(PSM.reseauTotal(S)))}</dd></div>${S.groupe.ouvert ? `<div><dt>Groupe</dt><dd>${h(t(`${S.groupe.societes.length} entreprise${S.groupe.societes.length > 1 ? 's' : ''}, ${Object.keys(S.groupe.faits).length} grand${Object.keys(S.groupe.faits).length > 1 ? 's projets' : ' projet'}`))}</dd></div>` : ''}<div><dt>Meilleur mois</dt><dd>${eu(st.meilleurMois)}</dd></div><div><dt>Voyages</dt><dd>${st.voyages}</dd></div><div><dt>Imprévus surmontés</dt><dd>${st.evts}</dd></div>${st.questions ? `<div><dt>Questions de culture</dt><dd>${st.bonnes} / ${st.questions}</dd></div>` : ''}</dl>${genre === 'vente' ? '<button type="button" class="bt large" data-a="rejouer" autofocus><span>Nouvelle partie</span></button><button type="button" class="lien" data-a="garder">Finalement, je garde mon entreprise</button>' : `<button type="button" class="bt large" data-a="fermer" autofocus><span>Continuer l'aventure</span></button><button type="button" class="lien" data-a="rejouer">Recommencer avec un autre métier</button>`}</div>`
     });
     A.rejouer = () => { E.fermer(); E.accueil(1); };
     A.garder = () => { S.tresorerie -= S.cheque || 0; S.cheque = 0; S.fini = null; E.finie = false; PSM.dire(S, 'Tu rends son chèque à Mastok. Edgar soupire.', 'info'); E.fermer(); E.sauvegarde.ecrire(S, true); };
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ecran/copies.js */
+/* « Mes sauvegardes » : copier sa partie, la ranger dans un fichier, en reprendre une, retrouver une copie de secours. */
+(function (G) {
+  const PSM = G.PSM, E = PSM.E, A = E.actions, h = E.h, t = E.t, ico = PSM.ico, doc = G.document, B = E.sauvegarde;
+  const REFUS = {
+    vide: 'Colle d\'abord le texte de ta partie dans la case.', abimee: 'Ce n\'est pas une partie de Pignon sur monde.', coupee: 'Ce texte est incomplet : il a été coupé en route. Copie-le de nouveau, en entier.',
+    future: 'Cette partie vient d\'une version plus récente du jeu. Recharge la page, puis réessaie.', vieux: 'Ce navigateur est trop ancien pour lire ce texte. Essaie avec un autre.'
+  };
+  const tactile = () => G.matchMedia('(pointer: coarse)').matches, COPIE = 'Copié. Garde ce texte en lieu sûr.';
+  const quand = x => { try { return new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(new Date(x)).replace(':', ' h ').replace(/^1 /, '1er '); } catch { return ''; } };
+  let texteCase = () => {};
+
+  A.transfert = () => {
+    const S = E.ecran === 'jeu' ? E.S : null, l0 = () => B.copies(); let msg = '', pret = null, l = [];
+    if (S) { B.ecrire(S, true); B.exporter(S).then(x => { pret = x; }); } l = l0();
+    const dire = (m, rate) => { msg = m; if (rate) PSM.son('rate'); E.repeindreFenetre(); };
+    const ligne = x => `<div class="acte copie" data-k="${x.m}"><span class="ic">${ico(x.r ? 'recommencer' : 'alerte')}</span><span class="tx"><b>${h(x.nom)}</b><small>${x.r ? h(t(`${x.r.nom}, ${E.date(null, x.r.jour)}, ${x.r.pays} pays${x.r.v ? ', ' + PSM.euros(x.r.v) : ''}. Enregistrée le ${quand(x.r.t)}.`)) : 'Copie son texte et garde-le : une prochaine version du jeu saura peut-être l\'ouvrir.'}</small></span><button type="button" class="mini" data-a="${x.r ? 'reprendre' : 'copierIllisible'}:${x.m}">${x.r ? 'Reprendre' : 'Copier'}</button></div>`;
+    E.remplacer({
+      cl: 'large', croix: true, nom: 'Mes sauvegardes',
+      html: () => `<h2>Mes sauvegardes</h2><p>${S || B.partie ? B.phrase() : t('Aucune partie ici pour l\'instant.')}</p>${S ? `<h3>Garder une copie chez toi</h3><p class="petit">${t(`Utile pour changer d'appareil, ou pour dormir tranquille. Envoie-toi le texte par e-mail${G.claude ? '' : ', ou range le fichier où tu veux'}.`)}</p><div class="copies-bt"><button type="button" class="bt sec" data-a="copier">${ico('copier')} Copier le texte</button>${G.claude ? '' : `<button type="button" class="bt sec" data-a="enFichier">${ico('export')} ${tactile() ? 'Envoyer un fichier' : 'Enregistrer un fichier'}</button>`}</div>` : ''}<h3>Reprendre une partie</h3><label class="champ"><span class="hors">Texte de la partie</span><textarea id="colle" rows="3" spellcheck="false" placeholder="Colle ici le texte de ta partie"></textarea></label><div class="copies-bt"><button type="button" class="bt" data-a="importer">Reprendre ce texte</button><button type="button" class="bt sec" data-a="choisirFichier">Ouvrir un fichier</button></div><input type="file" id="fichier" class="hors" accept=".txt,text/plain" tabindex="-1" aria-label="Fichier de la partie"><p class="etat-copie" role="status">${h(t(msg))}</p>${l.length ? `<h3>Copies de secours</h3><p class="petit">${t('Le jeu les garde tout seul, dans ce navigateur. En reprendre une n\'efface pas ta partie actuelle.')}</p><div class="actes">${l.map(ligne).join('')}</div>` : ''}`
+    });
+    async function copierTexte(x) {
+      try { await G.navigator.clipboard.writeText(x); dire(COPIE); }
+      catch { const z = E.$('#colle'); z.value = x; z.select(); let fait = false; try { fait = doc.execCommand('copy'); } catch { /* il reste la copie à la main */ } dire(fait ? COPIE : tactile() ? 'Texte sélectionné : garde le doigt dessus, puis « Copier ».' : 'Texte sélectionné : copie-le avec Ctrl+C.'); }
+    }
+    const texte = async () => pret || (pret = await B.exporter(S));
+    A.copier = async () => copierTexte(await texte());
+    A.copierIllisible = m => copierTexte((l.find(x => x.m === m) || {}).txt || '');
+    A.enFichier = async () => {
+      const x = await texte(), nom = `pignon-${(S.boite.nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'partie').slice(0, 24)}-${E.date(S).replace(' ', '-').normalize('NFD').replace(/[\u0300-\u036f]/g, '')}.txt`, f = new File([x], nom, { type: 'text/plain' });
+      if (tactile() && G.navigator.canShare && G.navigator.canShare({ files: [f] })) { try { await G.navigator.share({ files: [f] }); dire('Fichier envoyé.'); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      const a = doc.createElement('a'); a.href = URL.createObjectURL(f); a.download = nom; doc.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); dire(`Fichier « ${nom} » enregistré dans tes téléchargements.`);
+    };
+    const jouer = (x, avis) => { E.fermer(); E.jouer(x.S); B.ecrire(x.S, true); E.avis(avis, 'bon', { ico: 'ok' }); };
+    texteCase = async x => { const r = await B.importer(x); if (r.S) jouer(r, 'Partie retrouvée.'); else dire(REFUS[r.refus], true); };
+    A.importer = () => texteCase(E.$('#colle').value);
+    A.choisirFichier = () => E.$('#fichier').click();
+    A.reprendre = m => {
+      const c = l.find(x => x.m === m), go = () => { const x = B.reprendre(m); if (x.S) jouer(x, 'Copie de secours reprise.'); else E.avis(REFUS[x.refus], 'mauvais', { ico: 'alerte' }); };
+      E.fenetre = null; E.confirmer('Reprendre cette copie ?', `Tu retrouveras ${c.r.nom} en ${E.date(null, c.r.jour)}.${S || B.partie ? ' Ta partie actuelle sera gardée dans tes copies de secours.' : ''}`, 'Reprendre', go);
+    };
+  };
+  doc.addEventListener('change', e => { if (e.target.id !== 'fichier' || !e.target.files[0]) return; const f = e.target.files[0]; e.target.value = ''; if (f.size > 5e6) texteCase('?'); else f.text().then(x => texteCase(x)); });
+  A.recharger = () => G.location.reload();
+
+  /* Première ouverture d'une partie après une mise à jour du jeu. */
+  E.nouveautes = function () {
+    const S = E.S, nouveau = (S.faits.vu || 0) < PSM.CONTENU; S.faits.vu = PSM.CONTENU;
+    if (S.groupe.ouvert && !S.faits.groupe) E.presenterGroupe(nouveau); else if (nouveau) E.avis('Le jeu a été mis à jour. Ta partie est intacte.', 'bon', { ico: 'ok', duree: 6000 });
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -3434,8 +4374,9 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   E.pastilleOnglet = k => {
     const S = E.S, net = PSM.moyenne(S, 'net', 3);
     if (k === 'siege') return S.boite.siege < 6 && PSM.codes(S).length >= PSM.SIEGES[S.boite.siege].pays && PSM.coutSiege(S) <= S.tresorerie;
-    if (k === 'produit') return !S.rd && S.boite.qualite < PSM.QMAX && PSM.coutProduit(S) < S.tresorerie * .45;
+    if (k === 'produit') return !S.rd && S.boite.qualite < PSM.qmax(S) && PSM.coutProduit(S) < S.tresorerie * .45;
     if (k === 'equipe') return Object.keys(S.equipe).length < PSM.SIEGES[S.boite.siege].postes && net > PSM.salairePoste(S, 2) * 1.6;
+    if (k === 'groupe') return U.onglet !== 'groupe' && E.groupeAttend(S);
     if (k === 'argent') return S.tresorerie < 0;
     if (k === 'toi') return S.perso.energie < 22 && S.perso.activite !== 'repos';
     return false;
@@ -3444,14 +4385,21 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
     const S = E.S, P = PSM, h = S.boite.pays, T = S.tresorerie, net = P.moyenne(S, 'net', 3), ou = P.ouverts(S), en = c => P.PAYS[c].en;
     if (T < 0) return { t: 'Ta trésorerie est dans le rouge. Un petit emprunt te ferait passer le cap.', vers: { onglet: 'argent', cible: 'banque' } };
     if (S.perso.energie < 22 && S.perso.activite !== 'repos' && !S.perso.burnout) return { t: 'Tu tires sur la corde. Souffle un peu avant l\'épuisement.', vers: { onglet: 'toi', cible: 'activite' } };
+    const g = S.groupe, seule = g.societes.find(e => !e.mode);
+    if (seule) return { t: `${seule.nom} attend de savoir comment tu l'accueilles.`, vers: { onglet: 'groupe', volet: 'rachats' } };
+    if (g.projet && E.groupeAttend(S, 'projets')) return { t: `${P.PROJET[g.projet.id].court(S)} attend ton feu vert.`, vers: { onglet: 'groupe', volet: 'projets', cible: 'projets' } };
     if (S.obj < 3) return null; // le carnet suffit au tout début
     const pertes = ou.filter(c => E.alerte(c) === 'perte'); if (pertes.length) return { t: `Tu perds de l'argent ${en(pertes[0])}. Va voir ce qui cloche.`, vers: { pays: pertes[0] } };
     const pleins = ou.filter(c => E.alerte(c) === 'plus').sort((a, b) => P.compte(S, b).net - P.compte(S, a).net); if (pleins.length) return { t: `C'est plein ${en(pleins[0])}. Ouvre plus grand !`, vers: { pays: pleins[0], cible: 'agrandir' } };
-    if (!S.rd && S.boite.qualite < P.QMAX && P.coutProduit(S) < T * .4) return { t: 'Tu as de quoi améliorer ton produit.', vers: { onglet: 'produit', cible: 'ameliorer' } };
+    if (!S.rd && S.boite.qualite < P.qmax(S) && P.coutProduit(S) < T * .4) return { t: 'Tu as de quoi améliorer ton produit.', vers: { onglet: 'produit', cible: 'ameliorer' } };
     const bas = ou.filter(c => S.pays[c].notoriete < 38 && !S.pays[c].pub && P.coutPub(S, c) < T * .3); if (bas.length) return { t: `On te connaît peu ${en(bas[0])}. Une campagne ?`, vers: { pays: bas[0], cible: 'pub' } };
     if (S.boite.siege < 6 && P.codes(S).length >= P.SIEGES[S.boite.siege].pays && P.coutSiege(S) < T * .8) return { t: 'Ton siège est plein. Un étage de plus et tu repars.', vers: { onglet: 'siege', cible: 'siege' } };
     if (Object.keys(S.equipe).length < P.SIEGES[S.boite.siege].postes && net > P.salairePoste(S, 2) * 1.8) return { t: 'Un bureau est libre à la direction. Qui pour t\'aider ?', vers: { onglet: 'equipe', cible: 'recruter' } };
     if (P.codes(S).length < P.SIEGES[S.boite.siege].pays && S.obj > 6) { const k = E.conseils()[0]; if (k && k.cout < T * .7) return { t: `On t'attend ${en(k.c)} : à toi de voir.`, vers: { pays: k.c, mode: k.mode } }; }
+    if (g.ouvert && T > P.valeur(S) * .25) { // l'argent qui dort
+      const o = g.offres.find(o => o.prix < T * .8 && !P.peutRacheter(S, o)); if (o) return { t: `Ton argent dort un peu. ${o.nom} est à vendre.`, vers: { onglet: 'groupe', volet: 'rachats', cible: 'offres' } };
+      if (!g.projet && P.PROJETS.some(p => !g.faits[p.id] && P.coutProjet(S, p) < T * .7)) return { t: 'Tu as de quoi lancer un grand projet.', vers: { onglet: 'groupe', volet: 'projets', cible: 'projets' } };
+    }
     const da = ou.filter(c => c !== h && S.pays[c].adaptation < 2 && S.pays[c].mode !== 'export' && !S.pays[c].chantier && P.coutAdapter(S, c) < T * .3); if (da.length) return { t: `Ton offre peut mieux coller aux goûts ${en(da[0])}.`, vers: { pays: da[0], cible: 'adapter' } };
     return null;
   }
@@ -3461,7 +4409,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   function montrer(v) {
     if (!v) return; const S = E.S, loin = PSM.ouverts(S).filter(c => c !== S.boite.pays);
     if (v.pays) { const c = v.pays === 'maison' ? S.boite.pays : v.pays; A.pays(c, v.mode); }
-    else { U.pays = null; U.onglet = v.onglet; U.feuille = true; carte.choisir(null); E.rendre(); majMarges(); }
+    else { if (v.volet) U.volet = v.volet; lire(v.onglet); U.pays = null; U.onglet = v.onglet; U.feuille = true; carte.choisir(null); E.rendre(); majMarges(); }
     let cible = v.cible; const o = PSM.OBJECTIFS[S.obj];
     if (cible === 'ouverts' && o) {
       const k = { voyage: 'voyager', adapter: 'adapter', filiale: 'filiale', direction: 'direction', atelier: 'agrandir' }[o.id]; let l = loin;
@@ -3478,7 +4426,9 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
 
   /* ---------- navigation ---------- */
   const haut = () => { const c = $('#contenu'); c.scrollTop = 0; };
-  A.onglet = k => { const meme = U.onglet === k && !U.pays; if (meme && etroit()) U.feuille = !U.feuille; else { U.feuille = true; U.onglet = k; if (U.pays) { U.pays = null; carte.choisir(null); } } E.rendre(); if (!meme) haut(); PSM.son('clic'); majMarges(); };
+  /* Les dossiers de vente vus en ouvrant (ou en quittant) l'onglet Groupe ne sont plus signalés. */
+  function lire(k) { const g = E.S.groupe; if ((k === 'groupe' || U.onglet === 'groupe') && U.volet !== 'projets') g.lu = g.n; }
+  A.onglet = k => { lire(k); const meme = U.onglet === k && !U.pays; if (meme && etroit()) U.feuille = !U.feuille; else { U.feuille = true; U.onglet = k; if (U.pays) { U.pays = null; carte.choisir(null); } } E.rendre(); if (!meme) haut(); PSM.son('clic'); majMarges(); };
   A.pays = (c, mode) => { if (!PSM.PAYS[c]) return; if (E.fenetre && E.fenetre.croix) E.fermer(); const neuf = U.pays !== c; U.onglet = 'monde'; U.pays = c; U.mode = E.MODES[mode] ? mode : null; U.feuille = true; carte.choisir(c); E.rendre(); majMarges(); if (neuf) { carte.voir(c); haut(); } PSM.son('clic'); };
   A.retour = () => { U.pays = null; carte.choisir(null); E.rendre(); haut(); };
   A.mode = m => { U.mode = m; E.rendre(); PSM.son('clic'); };
@@ -3530,6 +4480,12 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
         case 'evenement': voir = true; setTimeout(E.evenement, 0); break;
         case 'burnout': PSM.son('rate'); E.avis('Épuisement : repos forcé pendant plusieurs semaines.', 'mauvais', { ico: 'alerte' }); break;
         case 'fete': PSM.son('bravo'); break;
+        case 'groupe': setTimeout(() => E.presenterGroupe(), 1700); break; // après la une du milliard, qui s'ouvre au bout de 1,5 s
+        case 'integre': { const e = S.groupe.societes.find(x => x.id === s.id); if (e) { PSM.son('juste'); E.avis(`${e.nom} a trouvé sa place dans le groupe.`, 'bon', { c: e.c }); } break; }
+        case 'loup': { const e = S.groupe.societes.find(x => x.id === s.id); if (e) { PSM.son('rate'); E.avis(`Mauvaise surprise chez ${e.nom} : ${PSM.LOUPS[s.loup]}.`, 'mauvais', { ico: 'alerte', duree: 7000 }); } break; }
+        case 'developpe': { const e = S.groupe.societes.find(x => x.id === s.id); if (e) { PSM.son('juste'); E.avis(`${e.nom} s'est agrandie : ses bénéfices montent.`, 'bon', { c: e.c }); } break; }
+        case 'etape': PSM.son('toc'); setTimeout(() => A.suiteChantier(), 0); break;
+        case 'oeuvre': PSM.son('bravo'); carte.majReperes(); setTimeout(() => { PSM.son('cloche'); A.oeuvre(s.id); }, E.calme() ? 0 : 700); break;
         case 'bourse': PSM.son('cloche'); break;
         case 'mois': for (const c of PSM.ouverts(S)) { const n = S.pays[c].dernier.net; if (Math.abs(n) > 50) carte.flotter(c, PSM.signe(n), n >= 0 ? 'gain' : 'perte'); } if (PSM.mois(S) % 2 === 0) E.sauvegarde.ecrire(S); break;
       }
@@ -3560,7 +4516,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
     return `${PSM.drapeau(c)}<b>${E.h(d.nom)}</b><small>${!p ? 'Pas encore ouvert' : !p.ouvert ? 'Ouverture en préparation' : `${p.mode === 'export' ? 'Vente à distance' : E.unites(p.unites)}, ${E.h(PSM.signe(E.netPays(c)))} / mois`}</small>`;
   }
   E.jouer = function (S, neuf) {
-    E.S = S; E.finie = !!S.fini; S.signaux = []; E.ecran = 'jeu'; Object.assign(U, { onglet: 'monde', pays: null, pause: true, lance: !neuf, feuille: !etroit(), mode: null, cand: {}, cherche: '', continent: null }); astuce = null; tAstuce = 0;
+    E.S = S; E.finie = !!S.fini; S.signaux = []; E.ecran = 'jeu'; Object.assign(U, { onglet: 'monde', volet: 'rachats', pays: null, pause: true, lance: !neuf, feuille: !etroit(), mode: null, cand: {}, cherche: '', continent: null }); astuce = null; tAstuce = 0;
     const co = E.couleur(), r = doc.documentElement.style; r.setProperty('--marque', co.c); r.setProperty('--marque-f', co.f);
     $('#accueil').hidden = true; $('#jeu').hidden = false; doc.title = S.boite.nom + ', Pignon sur monde';
     if (!carte) { carte = E.carte = PSM.Carte($('#carte'), { alerte: E.alerte, humeur, info, clic: c => { if (c) A.pays(c); else if (U.pays) A.retour(); else if (etroit() && U.feuille) A.replier(); } }); new ResizeObserver(majMarges).observe($('#jeu')); }
@@ -3568,6 +4524,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
     const l = PSM.codes(S); if (l.length > 2) carte.cadrer(l, 0); else { const p = PSM.lieu(S.boite.pays); Object.assign(carte.vue, { x: p[0], y: p[1], z: etroit() ? .95 : 1.25 }); carte.marges({}); }
     if (neuf) { E.sauvegarde.ecrire(S, true); E.bienvenue(); }
     if (S.fini) E.une(S.fini); else if (S.evt) E.evenement();
+    if (!neuf) E.nouveautes();
   };
   E.apresFenetre = () => { reste = 0; if (E.ecran === 'jeu') E.rendre(); };
 
@@ -3620,7 +4577,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
 
   function formulaire() {
     const p = E.sauvegarde.partie;
-    if (etape === 0) return `<div class="intro"><p class="accroche">${t('Ouvre une boutique au coin de la rue. Puis une deuxième. Puis une à Tokyo.')}</p>${p ? `<button type="button" class="bt large" data-a="continuer"><span>Continuer</span><span>${h(p.S.boite.nom)}</span></button><p class="petit centre">${E.date(p.S)}, ${PSM.ouverts(p.S).length} pays</p><button type="button" class="bt sec large" data-a="etape:1"><span>Nouvelle partie</span></button>` : `<button type="button" class="bt large" data-a="etape:1"><span>Créer mon personnage</span></button><button type="button" class="bt sec large" data-a="vite"><span>Partie rapide, au hasard</span></button>`}${E.sauvegarde.perdue() ? '<p class="petit centre">Ici, ta partie ne sera pas gardée après la fermeture de la page. Tu pourras la copier depuis le menu.</p>' : ''}<div class="liens"><button type="button" class="lien" data-a="aide">Comment jouer</button><button type="button" class="lien" data-a="transfert">Coller une partie</button><button type="button" class="lien" data-a="apropos">À propos et sources</button><claude-share data-fixe="1"></claude-share></div></div>`;
+    if (etape === 0) return `<div class="intro"><p class="accroche">${t('Ouvre une boutique au coin de la rue. Puis une deuxième. Puis une à Tokyo.')}</p>${p ? `<button type="button" class="bt large" data-a="continuer"><span>Continuer</span><span>${h(p.S.boite.nom)}</span></button><p class="petit centre">${E.date(p.S)}, ${PSM.ouverts(p.S).length} pays</p><button type="button" class="bt sec large" data-a="etape:1"><span>Nouvelle partie</span></button>` : `<button type="button" class="bt large" data-a="etape:1"><span>Créer mon personnage</span></button><button type="button" class="bt sec large" data-a="vite"><span>Partie rapide, au hasard</span></button>`}${E.sauvegarde.souci === 'future' ? `<div class="note"><p>${t('Ta partie est bien là, mais cette page est une ancienne version du jeu. Recharge-la pour la retrouver.')}</p><button type="button" class="bt sec" data-a="recharger">Recharger la page</button></div>` : E.sauvegarde.souci ? `<div class="note"><p>${t('Une partie enregistrée ici ne s\'ouvre pas. Elle est mise de côté dans « Mes sauvegardes » : rien n\'est effacé.')}</p></div>` : ''}${E.sauvegarde.perdue() ? '<p class="petit centre">Ici, ta partie ne sera pas gardée après la fermeture de la page. Tu pourras la copier depuis le menu.</p>' : ''}<div class="liens"><button type="button" class="lien" data-a="aide">Comment jouer</button><button type="button" class="lien" data-a="transfert">Mes sauvegardes</button><button type="button" class="lien" data-a="apropos">À propos et sources</button><claude-share data-fixe="1"></claude-share></div></div>`;
     const v = C.visage, pas = `<ol class="pas">${['Toi', 'Ta boutique', 'Ton départ'].map((n, i) => `<li ${i + 1 === etape ? 'aria-current="step"' : ''} class="${i + 1 < etape ? 'vu' : ''}">${n}</li>`).join('')}</ol>`;
     const fleches = (cle, nom, val) => `<div class="fleches" data-k="${cle}"><button type="button" data-a="tourner:${cle}:-1" aria-label="${nom}, précédent">${ico('droite')}</button><span><small>${nom}</small>${val}</span><button type="button" data-a="tourner:${cle}:1" aria-label="${nom}, suivant">${ico('droite')}</button></div>`;
     const rond = c => `<i class="rondc" style="background:${c}"></i>`;
@@ -3654,7 +4611,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   function lancer() {
     const net = (s, d) => (s || '').replace(/\s+/g, ' ').trim() || d;
     const S = PSM.nouvelle({ nom: net(C.nom, 'Alex'), visage: C.visage, profil: C.profil, boite: net(C.boite, 'Ma boutique'), metier: C.metier, couleur: C.couleur, pays: C.pays, ville: net(C.ville, PSM.PAYS[C.pays].ville), niveau: C.niveau });
-    S.id = Date.now().toString(36) + alea(1e6).toString(36); PSM.son('porte'); E.jouer(S, true);
+    S.id = Date.now().toString(36) + alea(1e6).toString(36); S.faits.vu = PSM.CONTENU; PSM.son('porte'); E.jouer(S, true);
   }
   A.lancer = lancer;
   A.vite = () => { C.metier = C._m; C.boite = au(NOMS[C.metier]); lancer(); };
@@ -3666,8 +4623,8 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   E.sauvegarde.brancher(x => {
     if (E.ecran === 'accueil') { E.sauvegarde.partie = x; if (etape === 0) rendre(); return; }
     if (E.S && E.S.id === x.S.id && x.S.jour <= E.S.jour) { E.sauvegarde.debloquer(); return; }
-    E.confirmer('Une autre partie t\'attend', `Ton compte garde une partie de ${x.S.boite.nom}, en ${E.date(x.S)}. La reprendre ? Sinon, la partie actuelle la remplacera.`, 'La reprendre', () => { E.sauvegarde.debloquer(); E.jouer(x.S); }, 'Garder celle-ci');
-    const f = E.fenetre; if (f) f.fin = () => E.sauvegarde.debloquer();
+    E.confirmer('Une autre partie t\'attend', `Ton compte garde une partie de ${x.S.boite.nom}, en ${E.date(x.S)}. La reprendre ? Celle que tu laisses ira dans tes copies de secours.`, 'La reprendre', () => { E.sauvegarde.debloquer(); E.jouer(x.S); }, 'Garder celle-ci');
+    const f = E.fenetre; if (f) f.fin = () => { E.sauvegarde.archiver(x); E.sauvegarde.debloquer(); };
   }).then(() => { if (E.ecran === 'accueil' && etape === 0 && E.sauvegarde.perdue()) rendre(); });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
