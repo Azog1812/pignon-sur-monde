@@ -443,6 +443,41 @@ body:has(#plaque.va) #avis{top:calc(26% + 98px)}
 @keyframes montre{0%,100%{box-shadow:0 0 0 3px #ffcb2f00}50%{box-shadow:0 0 0 5px var(--soleil)}}
 .bulle{position:fixed;left:0;top:0;z-index:90;max-width:260px;background:var(--email-f);color:#fff;border-radius:7px;padding:7px 11px 8px;font-size:15px;line-height:1.3;pointer-events:none}
 
+/* ---------- Album de timbres et paris ---------- */
+.album-b{display:flex;gap:16px;align-items:center;width:100%;padding:12px 16px 12px 14px;border-radius:var(--r);background:#f2ecdd}
+.album-b:hover{background:#eae1cb}
+.album-b>.ic{width:42px;height:42px;display:grid;place-items:center;border-radius:9px;background:#fff;color:var(--email)}
+.album-b .tx{flex:1;display:grid;gap:5px;min-width:0}
+.album-b b{font:700 21px/1.1 var(--titre)}
+.eventail{display:flex;flex:none}
+.eventail .timbre{width:50px;transform:rotate(-8deg)}
+.eventail .timbre+.timbre{margin-left:-22px;transform:rotate(1deg)}
+.eventail .timbre+.timbre+.timbre{transform:rotate(9deg)}
+.score{margin-left:10px;font:600 14px/1 Barlow,sans-serif;color:var(--doux);white-space:nowrap}
+.pari .jauge{margin:2px 0}
+.feuillet{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin-bottom:12px;text-align:center}
+.feuillet h3{margin:0;font-size:22px}
+.feuillet small{color:var(--doux)}
+.feuillet .rond{background:var(--creux)}
+.feuillet .avant svg{transform:scaleX(-1)}
+.planche{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;padding:12px 8px;border-radius:var(--r);background:#f2ecdd}
+.planche button{display:grid;justify-items:center;align-content:start;gap:6px;padding:7px 3px 8px;border-radius:8px;text-align:center}
+.planche button:hover{background:#fff8}
+.planche .timbre{width:min(92px,100%);transform:none}
+.planche b{font:700 16px/1.1 var(--titre)}
+.planche [aria-pressed=true]{background:#fff;box-shadow:0 0 0 2px var(--email)}
+.planche .manque .timbre{filter:grayscale(1);opacity:.34}
+.planche .manque b{font-weight:600;color:#5d5a4c}
+.legende{display:grid;gap:4px;align-content:center;min-height:104px;padding:12px 2px;text-wrap:pretty}
+.legende h3{margin:0}
+.legende .lien{justify-self:start}
+.ou-j-en-suis{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:4px}
+.recompense{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:var(--r);background:var(--creux)}
+.recompense>div{display:grid;gap:6px}
+.recompense small{color:var(--doux)}
+.recompense.prete{background:#ffe9a8}.recompense.prete small{color:var(--encre);font-weight:600}
+.recompense.prise{background:var(--vert-c)}
+
 /* ---------- Fenêtres ---------- */
 #voile{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:#0c1c38a3;animation:fondu .15s}
 @keyframes fondu{from{opacity:0}}
@@ -1264,8 +1299,8 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
       tresorerie: N.cash, dettes: [], parts: 100, bourse: null, leve: -999,
       pays: {}, equipe: {}, innov: {}, rd: null, invention: null, effets: [], culture: {}, visites: {}, tampons: {}, ateliers: 0,
       rival: { nom: 'Mastok', actif: false, pays: [], prochain: 560 },
-      obj: 0, atteints: [], groupe: PSM.groupeNeuf(), faits: {}, fil: [], hist: [], moisEnCours: { ca: 0, net: 0 }, evt: null, vus: {}, prochainEvt: 75, candidats: null, choix: { pub: true },
-      stats: { questions: 0, bonnes: 0, evts: 0, meilleurMois: 0, voyages: 0, secours: 0, rachats: 0, projets: 0 }, fini: false, maj: PSM.CONTENU
+      obj: 0, atteints: [], groupe: PSM.groupeNeuf(), album: PSM.albumNeuf(), paris: PSM.parisNeufs(), faits: {}, fil: [], hist: [], moisEnCours: { ca: 0, net: 0 }, evt: null, vus: {}, prochainEvt: 75, candidats: null, choix: { pub: true },
+      stats: { questions: 0, bonnes: 0, evts: 0, meilleurMois: 0, voyages: 0, secours: 0, rachats: 0, projets: 0, adaptations: 0 }, fini: false, maj: PSM.CONTENU
     };
     S.pays[c] = etatPays('filiale', 18, 2);
     S.pays[c].unites = 1; S.pays[c].ouvert = true; S.pays[c].chantier = null;
@@ -1585,7 +1620,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
       p.notoriete = Math.max(12, p.notoriete * Math.pow(av / ch.vers, .22));
       dire(S, `${ch.vers} ${ch.vers > 1 ? m.des : m.un} ${d.en}.`, 'bon', c); signal(S, { t: 'agrandi', c });
     } else if (ch.t === 'adapter') {
-      p.adaptation = ch.vers; dire(S, `Ton offre est mieux adaptée ${d.en}.`, 'bon', c); signal(S, { t: 'agrandi', c });
+      p.adaptation = ch.vers; S.stats.adaptations++; dire(S, `Ton offre est mieux adaptée ${d.en}.`, 'bon', c); signal(S, { t: 'agrandi', c });
     } else if (ch.t === 'atelier') {
       p.atelier = true; dire(S, `Ton atelier ${PSM.CONTINENTS[d.cont].en} démarre.`, 'bon', c); signal(S, { t: 'agrandi', c });
     }
@@ -1672,6 +1707,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   /* S.atteints garde les objectifs réussis par leur nom : on peut en ajouter au milieu sans rien casser. S.obj est le rang du prochain. */
   const prochainObjectif = S => { const i = PSM.OBJECTIFS.findIndex(o => !S.atteints.includes(o.id)); return i < 0 ? PSM.OBJECTIFS.length : i; };
   function objectifs(S) {
+    PSM.suivreParis(S); PSM.suivreAlbum(S);
     const o = PSM.OBJECTIFS && PSM.OBJECTIFS[S.obj];
     if (!o || !o.ok(S, PSM)) return;
     const prime = o.prime || 0;
@@ -1891,6 +1927,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     for (const k in pts) b[k] = k === 'plateau' ? douce(pts[k], PLAFONDS[k]) : 1 + MULTIPLIE[k] * douce(pts[k], PLAFONDS[k]);
     const ajouter = l => { for (const k in l) if (k === 'plateau' || k === 'qmax') b[k] = (b[k] || 0) + l[k]; else if (k === 'socle') b[k] = Math.max(b[k] || 0, l[k]); else b[k] = (b[k] || 1) * l[k]; };
     for (const id in S.groupe.faits) { const p = PAR[id]; ajouter(val(p.bon, S)); ajouter(val(p.choix[S.groupe.faits[id].o].bon, S)); }
+    PSM.bonusAlbum(S).forEach(ajouter);
     return b;
   }
   const recalculer = S => { S.groupe.bon = calculer(S); };
@@ -2131,6 +2168,207 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* donnees/album.js */
+/* L'album de timbres : six pages de six. Un timbre se gagne en jouant ; une page complète donne un coup de pouce, à récupérer.
+   id : ne jamais le changer ni le retirer, des parties s'en servent.
+   n(S, P) : où tu en es ; cible : ce qu'il faut atteindre (1 par défaut). but : comment l'avoir. txt : ce qu'on lit une fois le timbre collé. */
+(function (G) {
+  const PSM = G.PSM, { PAYS } = PSM;
+  const dans = cont => (S, P) => P.ouverts(S).filter(c => PAYS[c].cont === cont).length, vu = c => S => S.visites[c] ? 1 : 0;
+  const appli = S => S.boite.metier === 'appli';
+
+  PSM.ALBUM = [
+    { id: 'debuts', nom: 'Premiers pas', bon: { travaux: .97 }, t: [
+      { id: 'adresse', nom: 'La première adresse', img: 'enseigne', n: S => S.hist.length, but: 'Terminer ton premier mois', txt: 'Une rue, une porte, une clochette. Tout est parti de là.' },
+      { id: 'dixmille', nom: 'Le gros billet', img: 'billet', cible: 10000, euros: true, n: S => Math.max(0, S.stats.meilleurMois), but: 'Gagner 10 000 € en un mois', txt: 'Tu l\'as regardé deux fois avant de le ranger.' },
+      { id: 'cartons', nom: 'Adieu les cartons', img: 'carton', cible: 2, n: S => S.boite.siege, but: 'Installer ton siège au deuxième étage', txt: 'L\'arrière-boutique te manque un peu. Les cartons, non.' },
+      { id: 'trio', nom: 'L\'équipe de tête', img: 'podium', cible: 3, n: S => Object.keys(S.equipe).length, but: 'Réunir trois personnes à la direction', txt: 'Trois cafés différents, trois avis différents, une seule décision.' },
+      { id: 'voisine', nom: 'Colette', img: 'colette', cible: 720, jours: true, n: S => S.jour, but: 'Tenir deux ans', txt: 'Deux ans qu\'elle te regarde travailler, de l\'autre côté de la rue.' },
+      { id: 'frontiere', nom: 'Le grand départ', img: 'bateau', n: (S, P) => P.ouverts(S).length - 1, but: 'Vendre dans un premier pays étranger', txt: 'Le premier colis avec une étiquette en langue étrangère. Tu as gardé la photo.' }] },
+    { id: 'continents', nom: 'Les six continents', bon: S => appli(S) ? { frais: .96 } : { transport: .94 }, t: [
+      { id: 'europe', nom: 'Le renard', img: 'renard', cible: 12, n: dans('EU'), but: 'Vendre dans 12 pays d\'Europe', txt: 'Le renard roux habite presque toute l\'Europe, jusque dans les grandes villes.' },
+      { id: 'afrique', nom: 'Le lion', img: 'lion', cible: 6, n: dans('AF'), but: 'Vendre dans 6 pays d\'Afrique', txt: 'Dans la savane, son rugissement peut porter à huit kilomètres. Pas besoin de campagne de pub.' },
+      { id: 'asie', nom: 'Le panda', img: 'panda', cible: 8, n: dans('AS'), but: 'Vendre dans 8 pays d\'Asie', txt: 'À l\'état sauvage, le panda géant ne vit que dans les montagnes de Chine.' },
+      { id: 'amnord', nom: 'Le raton laveur', img: 'raton', cible: 4, n: dans('AN'), but: 'Vendre dans 4 pays d\'Amérique du Nord', txt: 'Ses pattes sont si habiles qu\'il ouvre les poubelles. Personne ne lui a demandé.' },
+      { id: 'amsud', nom: 'Le toucan', img: 'toucan', cible: 4, n: dans('AM'), but: 'Vendre dans 4 pays d\'Amérique du Sud', txt: 'Son bec est immense, mais très léger : à l\'intérieur, il est presque creux.' },
+      { id: 'oceanie', nom: 'Le koala', img: 'koala', cible: 2, n: dans('OC'), but: 'Vendre dans 2 pays d\'Océanie', txt: 'Il peut dormir jusqu\'à vingt heures par jour. Un modèle d\'équilibre.' }] },
+    { id: 'voyages', nom: 'Carnet de voyage', bon: { plateau: 2 }, t: [
+      { id: 'aurore', nom: 'L\'aurore boréale', img: 'aurore', c: 'IS', n: vu('IS'), but: 'Aller en Islande', txt: 'On la guette de septembre à avril, loin des lumières de la ville.' },
+      { id: 'pyramide', nom: 'La Grande Pyramide', img: 'pyramide', c: 'EG', n: vu('EG'), but: 'Aller en Égypte', txt: '146 mètres à l\'origine. Pendant plus de 3 800 ans, personne n\'a bâti plus haut.' },
+      { id: 'fuji', nom: 'Le mont Fuji', img: 'fuji', c: 'JP', n: vu('JP'), but: 'Aller au Japon', txt: '3 776 mètres, et un volcan qui dort depuis 1707.' },
+      { id: 'liberte', nom: 'La statue de la Liberté', img: 'liberte', c: 'US', n: vu('US'), but: 'Aller aux États-Unis', txt: 'En 1886, elle avait la couleur du cuivre. Il lui a fallu une trentaine d\'années pour devenir verte.' },
+      { id: 'machu', nom: 'Le Machu Picchu', img: 'machu', c: 'PE', n: vu('PE'), but: 'Aller au Pérou', txt: 'Une cité inca du XVe siècle, posée à 2 430 mètres d\'altitude. Le lama te juge.' },
+      { id: 'opera', nom: 'L\'opéra de Sydney', img: 'opera', c: 'AU', n: vu('AU'), but: 'Aller en Australie', txt: 'Plus d\'un million de tuiles sur le toit. Personne ne les a comptées deux fois.' }] },
+    { id: 'metier', nom: 'Le métier', bon: { rd: 1.08 }, t: [
+      { id: 'medaille', nom: 'La médaille d\'or', img: 'medaille', cible: 10, n: S => S.boite.qualite, but: 'Atteindre le niveau de qualité 10', txt: 'Le jury a délibéré pendant onze secondes.' },
+      { id: 'labo', nom: 'Le laboratoire', img: 'recherche', cible: 8, n: S => Object.keys(S.innov).length, but: 'Terminer 8 projets de l\'onglet Produit', txt: 'Ça bouillonne, ça fume un peu, et parfois ça marche.' },
+      { id: 'mille', nom: S => appli(S) ? 'Le million' : 'Mille adresses', img: 'quartier', cible: 1000, n: (S, P) => P.reseauTotal(S), but: S => appli(S) ? 'Réunir un million d\'abonnés' : `Compter 1 000 ${PSM.METIERS[S.boite.metier].des}`, txt: 'Mises bout à bout, ça fait une très longue rue.' },
+      { id: 'ateliers', nom: 'Les grands ateliers', img: 'batiment', cible: 3, n: (S, P) => new Set(P.ouverts(S).filter(c => S.pays[c].atelier).map(c => PAYS[c].cont)).size, but: 'Avoir un atelier sur 3 continents', txt: 'Il y en a toujours un qui travaille pendant que les autres dorment.' },
+      { id: 'coeur', nom: 'Le coup de cœur', img: 'coeur', cible: 80, n: S => Math.floor(S.boite.rep), but: 'Atteindre 80 de réputation', txt: 'On te dit bonjour dans la rue, même dans des villes que tu découvres.' },
+      { id: 'dici', nom: 'Comme chez soi', img: 'bulle', cible: 5, n: S => Object.values(S.pays).filter(p => p.adaptation >= 3).length, but: 'Adapter ton offre au maximum dans 5 pays', txt: 'Là-bas, beaucoup jurent que la marque est née au coin de leur rue.' }] },
+    { id: 'vie', nom: 'La belle vie', bon: { salaires: .985 }, t: [
+      { id: 'maitre', nom: 'Le tour de main', img: 'livre', cible: 10, n: S => Math.max(...Object.values(S.perso.comp).map(x => x.n)), but: 'Porter une compétence au niveau 10', txt: 'On te demande des conseils. Le plus étonnant, c\'est qu\'ils marchent.' },
+      { id: 'valise', nom: 'La valise', img: 'valise', cible: 15, n: S => Object.keys(S.visites).length - 1, but: 'Voyager dans 15 pays', txt: 'Elle perd une roue à chaque voyage. Il lui en reste une.' },
+      { id: 'culture', nom: 'La tête bien faite', img: 'ecole', cible: 10, n: (S, P) => P.ouverts(S).length >= Object.keys(PAYS).length ? 10 : S.stats.bonnes, but: 'Donner 10 bonnes réponses avant d\'ouvrir un pays', txt: 'Tu connais la capitale de l\'Australie. Et non, ce n\'est pas Sydney.' },
+      { id: 'tempete', nom: 'Vingt-cinq orages', img: 'orage', cible: 25, n: S => S.stats.evts, but: 'Traverser 25 imprévus', txt: 'Après la pluie, le beau temps. Puis un contrôle fiscal. Puis le beau temps.' },
+      { id: 'sieste', nom: 'La sieste', img: 'chat', n: S => S.jour > 90 && S.perso.energie >= 96 ? 1 : 0, but: 'Souffler jusqu\'à retrouver toute ton énergie', txt: 'Ronron homologué. Rien ne presse avant le goûter.' },
+      { id: 'timbre', nom: 'Ton propre timbre', img: 'moi', n: S => S.faits.timbre ? 1 : 0, but: 'La poste finira bien par t\'écrire', txt: 'Valeur affichée : une lettre. Valeur réelle : inestimable.' }] },
+    { id: 'heures', nom: 'Les grandes heures', bon: { ventes: 1.02 }, t: [
+      { id: 'cloche', nom: 'La cloche de la Bourse', img: 'courbe', n: S => S.bourse ? 1 : 0, but: 'Entrer en Bourse', txt: 'Dix secondes de cloche, puis dix ans de réunions.' },
+      { id: 'licorne', nom: 'La licorne', img: 'licorne', n: S => S.atteints.includes('milliard') ? 1 : 0, but: 'Valoir un milliard d\'euros', txt: 'C\'est le surnom des jeunes entreprises qui valent un milliard sans être en Bourse. La corne est en option.' },
+      { id: 'edgar', nom: 'Edgar, beau joueur', img: 'mastok', n: S => S.paris.gagnes, but: 'Gagner un pari contre Edgar Mastok', txt: 'Il a payé sans discuter. Enfin, presque.' },
+      { id: 'cravate', nom: 'La cravate d\'Edgar', img: 'cravate', cible: 5, n: S => S.paris.gagnes, but: 'Gagner 5 paris contre Edgar', txt: 'Rayée, un peu tachée, jamais lavée. Un trophée.' },
+      { id: 'tablee', nom: 'La grande tablée', img: 'tablee', cible: 6, n: S => S.groupe.societes.filter(e => e.mode).length, but: 'Réunir 6 entreprises dans ton groupe', txt: 'Il a fallu ajouter trois rallonges et emprunter des chaises.' },
+      { id: 'ruban', nom: 'Les ciseaux d\'or', img: 'ruban', cible: 3, n: S => Object.keys(S.groupe.faits).length, but: 'Terminer 3 grands projets', txt: 'Trois rubans coupés, toujours avec les mêmes ciseaux. Ils coincent.' }] }
+  ];
+  PSM.ALBUM_FINI = { ventes: 1.03 }; // les six pages récupérées
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* album.js */
+/* Règles de l'album : S.album = { t: {timbre: jour}, p: {page récupérée: jour}, fini: jour où tout est complet }. */
+(function (G) {
+  const PSM = G.PSM, PAGES = {}, TIMBRES = {}; let total = 0;
+  PSM.ALBUM.forEach(p => { PAGES[p.id] = p; p.t.forEach(x => { TIMBRES[x.id] = { ...x, page: p.id }; total++; }); });
+  const val = (x, S) => typeof x === 'function' ? x(S, PSM) : x, cible = x => x.cible || 1;
+
+  const neuf = () => ({ t: {}, p: {}, fini: 0 });
+  const avance = (S, id) => Math.min(cible(TIMBRES[id]), Math.max(0, val(TIMBRES[id].n, S) || 0));
+  const nom = (S, id) => val(TIMBRES[id].nom, S);
+  const compte = (S, page) => page ? PAGES[page].t.filter(x => S.album.t[x.id] !== undefined).length : Object.keys(TIMBRES).filter(id => S.album.t[id] !== undefined).length;
+  const pleine = (S, page) => compte(S, page) === PAGES[page].t.length;
+  const pretes = S => PSM.ALBUM.filter(p => S.album.p[p.id] === undefined && pleine(S, p.id));
+
+  /* Colle les timbres qui viennent d'être gagnés. muet : pour une ancienne partie, sans rien annoncer. */
+  function suivre(S, muet) {
+    if (!S.hist.length) return; // le premier mois sert à prendre ses marques
+    const l = [];
+    for (const id in TIMBRES) if (S.album.t[id] === undefined && val(TIMBRES[id].n, S) >= cible(TIMBRES[id])) { S.album.t[id] = S.jour; l.push(id); }
+    if (!l.length || muet) return;
+    PSM.dire(S, l.length > 1 ? `${l.length} nouveaux timbres dans ton album.` : `Nouveau timbre dans ton album : « ${nom(S, l[0])} ».`, 'bon');
+    PSM.signal(S, { t: 'timbre', l, pages: [...new Set(l.map(id => TIMBRES[id].page))].filter(p => pleine(S, p)) });
+  }
+  /* Prend la récompense d'une page complète. */
+  function recuperer(S, page) {
+    const p = PAGES[page]; if (!p || S.album.p[page] !== undefined || !pleine(S, page)) return { ok: false, msg: 'Il manque encore des timbres à cette page.' };
+    S.album.p[page] = S.jour; const fini = PSM.ALBUM.every(x => S.album.p[x.id] !== undefined);
+    if (fini) S.album.fini = S.jour;
+    PSM.recalculer(S); PSM.dire(S, `Page complète dans ton album : ${p.nom}.`, 'bon');
+    if (fini) { PSM.dire(S, `Les ${total} timbres sont réunis. Colette a une poussière dans l'œil.`, 'bon'); PSM.signal(S, { t: 'album' }); }
+    return { ok: true, fini };
+  }
+  /* Les coups de pouce en cours, lus par le calcul des effets du groupe. */
+  const bonus = S => [...Object.keys(S.album.p).filter(id => PAGES[id]).map(id => val(PAGES[id].bon, S)), ...(S.album.fini ? [PSM.ALBUM_FINI] : [])];
+
+  Object.assign(PSM, { albumNeuf: neuf, suivreAlbum: suivre, recupererPage: recuperer, pagesPretes: pretes, pagePleine: pleine, timbresColles: compte, avanceTimbre: avance, nomTimbre: nom, bonusAlbum: bonus, TIMBRES_ALBUM: TIMBRES, NB_TIMBRES: total });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* donnees/paris.js */
+/* Les paris d'Edgar Mastok. id : ne jamais le changer ni le retirer, une partie en cours peut s'en servir.
+   prevoir(S, P) : prépare le pari ({ cible, … }), ou null s'il serait impossible ou absurde en ce moment.
+   n(S, q, P) : où tu en es depuis le début. rate(S, q) : pour un pari à tenir jusqu'au bout, vrai dès que c'est perdu.
+   vers : où aller pour avancer. Edgar vouvoie tout le monde, même quand il perd. */
+(function (G) {
+  const PSM = G.PSM, { PAYS, METIERS } = PSM;
+  const etrangers = (S, P) => P.ouverts(S).filter(c => c !== S.boite.pays), somme = (l, f) => l.reduce((t, x) => t + f(x), 0);
+  // Ce qu'on peut raisonnablement dépenser pendant le pari : la caisse, et une part de ce qui rentrera.
+  const dispo = (S, P, mois) => S.tresorerie * .7 + Math.max(0, P.moyenne(S, 'net', 3)) * mois * .6;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1), LETTRES = ['', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq'];
+
+  PSM.PARIS = [
+    { id: 'pays', jours: 240, vers: { onglet: 'monde' },
+      prevoir: (S, P) => { const base = P.ouverts(S).length, cible = base < 6 ? 2 : base < 15 ? 3 : base < 35 ? 4 : 5, l = P.conseils(S, cible); return P.SIEGES[S.boite.siege].pays - P.codes(S).length >= cible && l.length >= cible && somme(l, k => k.cout) < dispo(S, P, 8) ? { cible, base } : null; },
+      n: (S, q, P) => P.ouverts(S).length - q.base,
+      but: q => `ouvrir ${q.cible} nouveaux pays`,
+      defi: q => `${LETTRES[q.cible]} nouveaux pays en huit mois ? Moi, il m'en faut dix.`, gagne: 'Bon. J\'ai dû mal compter les drapeaux.', perdu: 'Le monde est grand, hein ? Je vous l\'avais bien dit.' },
+    { id: 'reseau', jours: 300, vers: { onglet: 'monde' },
+      prevoir: (S, P) => {
+        const base = P.unitesTotal(S), cible = Math.max(2, Math.round(base * .16)); if (base < 5) return null;
+        const l = P.ouverts(S).filter(c => S.pays[c].mode === 'filiale' && !S.pays[c].chantier && S.pays[c].unites < P.tailleMax(S, c)).map(c => ({ n: P.suivant(S, c) - S.pays[c].unites, x: P.coutAgrandir(S, c) })).sort((a, b) => a.x / a.n - b.x / b.n);
+        let n = 0, x = 0; for (const k of l) { if (n >= cible) break; n += k.n; x += k.x; } return n >= cible && x < dispo(S, P, 10) ? { cible, base } : null;
+      },
+      n: (S, q, P) => P.unitesTotal(S) - q.base,
+      but: (q, S) => `ajouter ${PSM.nombre(q.cible)} ${METIERS[S.boite.metier].des} dans tes filiales`,
+      defi: (q, S) => `${PSM.nombre(q.cible)} ${METIERS[S.boite.metier].des} de plus en dix mois ? Vous allez manquer de peinture.`, gagne: 'J\'ai compté deux fois. Puis j\'ai recompté.', perdu: 'Ça pousse moins vite que ma barbe.' },
+    { id: 'mois', jours: 360, vers: { onglet: 'argent' }, euros: true,
+      prevoir: (S, P) => { const l = S.hist.slice(-12).map(h => h.net), haut = Math.max(...l), net = P.moyenne(S, 'net', 3); return l.length >= 8 && net > 1500 && net > haut * .6 ? { cible: P.arrondi(haut * (haut < 1e5 ? 1.5 : haut < 1e7 ? 1.35 : 1.15)), m: P.mois(S) } : null; },
+      n: (S, q) => Math.max(0, ...S.hist.filter(h => h.m >= q.m).map(h => h.net)),
+      but: q => `finir un mois à ${PSM.euros(q.cible)} ou plus`,
+      defi: q => `Un mois à ${PSM.euros(q.cible)} ? Le jour où ça arrive, je mange ma cravate.`, gagne: 'Elle est en polyester. C\'est très long à mâcher.', perdu: 'Ma cravate va très bien, merci.' },
+    { id: 'voyages', jours: 240, vers: { onglet: 'monde' },
+      prevoir: (S, P) => P.ouverts(S).length >= 3 && Object.keys(PAYS).length - Object.keys(S.visites).length >= 3 && !S.perso.burnout ? { cible: 3, base: Object.keys(S.visites).length } : null,
+      n: (S, q) => Object.keys(S.visites).length - q.base,
+      but: () => 'voyager dans 3 pays que tu n\'as encore jamais vus',
+      defi: () => 'Trois pays que vous n\'avez jamais vus, en huit mois ? Vous ne quittez jamais votre bureau.', gagne: 'Et vous m\'avez envoyé trois cartes postales. C\'est mesquin.', perdu: 'Votre valise prend la poussière. La mienne aussi, remarquez.' },
+    { id: 'qualite', jours: 270, vers: { onglet: 'produit', cible: 'ameliorer' },
+      prevoir: (S, P) => { const q = S.boite.qualite, plus = q < 9 ? 2 : 1; return !S.rd && q + plus <= P.qmax(S) && P.dureeProduit(S) * plus * 1.3 < 240 && P.coutProduit(S) * plus * 1.4 < dispo(S, P, 6) ? { cible: q + plus, depart: q } : null; },
+      n: S => S.boite.qualite,
+      but: (q, S) => `amener ${METIERS[S.boite.metier].produit} au niveau ${q.cible}`,
+      defi: q => q.cible - q.depart > 1 ? 'Deux niveaux de qualité en neuf mois ? Chez moi, on n\'en a jamais gagné un seul.' : 'Encore mieux que maintenant, en neuf mois ? Chez moi, on a arrêté d\'essayer.', gagne: 'J\'ai essayé, en cachette. Je ne dirai rien de plus.', perdu: 'Bien, c\'est déjà bien. Mieux, c\'est plus cher.' },
+    { id: 'notoriete', jours: 180, vers: { pays: 1, cible: 'pub' },
+      prevoir: (S, P) => {
+        const l = etrangers(S, P).filter(c => { const p = S.pays[c]; return !p.pub && !p.chantier && p.notoriete > 15 && p.notoriete < 84 && S.jour - p.depuis > 150 && P.coutPub(S, c) * 2.2 < dispo(S, P, 4); }); if (!l.length) return null;
+        const c = P.tire(S, l), depart = Math.floor(S.pays[c].notoriete); return { c, depart, cible: Math.round(depart + (100 - depart) * .45) }; // deux campagnes de suite, à peu près
+      },
+      n: (S, q) => S.pays[q.c] ? Math.floor(S.pays[q.c].notoriete) : 0,
+      but: q => `atteindre ${q.cible} de notoriété ${PAYS[q.c].en}`,
+      defi: q => q.depart < 55 ? `${cap(PAYS[q.c].en)}, on vous confond avec une marque de chaussettes. Six mois pour y changer quelque chose ?` : `Ma cousine habite ${PAYS[q.c].en}, et elle n'a jamais entendu parler de vous. Six mois pour y remédier ?`, gagne: 'Même ma cousine, qui habite là-bas, parle de vous. C\'est vexant.', perdu: 'Ma cousine n\'a toujours rien vu passer. Moi, elle me connaît.' },
+    { id: 'repos', jours: 180, vers: { onglet: 'toi', cible: 'activite' },
+      prevoir: S => S.perso.energie >= 62 && !S.perso.burnout ? { cible: 180 } : null,
+      n: (S, q) => S.jour - q.debut, rate: S => S.perso.energie < 50,
+      but: () => 'garder ton énergie au-dessus de 50 pendant six mois',
+      defi: () => 'Six mois sans finir sur les rotules ? Vous travaillez trop. Moi aussi, d\'ailleurs.', gagne: 'Vous avez bonne mine. C\'est très agaçant.', perdu: 'Allez dormir. C\'est un ordre.' },
+    { id: 'rachat', jours: 270, vers: { onglet: 'groupe', volet: 'rachats' },
+      prevoir: (S, P) => S.groupe.ouvert && S.groupe.societes.length < P.placesGroupe(S) && P.integrationsEnCours(S) < 2 && S.tresorerie > P.valeur(S) * .08 ? { cible: 1, base: S.stats.rachats } : null,
+      n: (S, q) => S.stats.rachats - q.base,
+      but: () => 'signer un rachat dans l\'onglet Groupe',
+      defi: () => 'Racheter une entreprise en neuf mois ? Personne ne vous vendra rien. Je leur ai téléphoné.', gagne: 'Ils ont signé avant la fin du café ? Vous trichez.', perdu: 'Les bonnes affaires, ça se mérite.' },
+    { id: 'adapter', jours: 210, vers: { onglet: 'monde' },
+      prevoir: (S, P) => { const l = etrangers(S, P).filter(c => S.pays[c].mode !== 'export' && !S.pays[c].chantier && S.pays[c].adaptation < 3).map(c => P.coutAdapter(S, c)).sort((a, b) => a - b); return l.length >= 3 && somme(l.slice(0, 3), x => x) < dispo(S, P, 6) ? { cible: 3, base: S.stats.adaptations } : null; },
+      n: (S, q) => S.stats.adaptations - q.base,
+      but: () => 'adapter ton offre 3 fois à l\'étranger',
+      defi: () => 'S\'adapter ? Moi, je vends la même chose partout. Trois fois en sept mois, chiche ?', gagne: 'Des étiquettes dans la langue des gens… Où va-t-on !', perdu: 'Vous voyez, un seul modèle, c\'est plus simple.' },
+    { id: 'invention', jours: 210, vers: { onglet: 'produit' },
+      prevoir: (S, P) => !S.invention && P.INNOV.some(i => !S.innov[i.id] && S.boite.siege >= i.siege && i.jours <= 120 && P.coutInnov(S, i) < dispo(S, P, 3)) ? { cible: 1, base: Object.keys(S.innov).length } : null,
+      n: (S, q) => Object.keys(S.innov).length - q.base,
+      but: () => 'terminer un projet de l\'onglet Produit',
+      defi: () => 'Inventer quelque chose en sept mois ? La dernière fois, moi, j\'ai réinventé la ficelle.', gagne: 'Et ça marche ? Tout seul ? Montrez voir.', perdu: 'La ficelle, finalement, c\'est indémodable.' }
+  ];
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* paris.js */
+/* Règles des paris avec Edgar : un seul à la fois, une mise mesurée, et jamais deux fois le même genre de pari à la suite.
+   S.paris = { cours, offre, gagnes, perdus, pause: jour où Edgar revient, vus: derniers genres proposés }. */
+(function (G) {
+  const PSM = G.PSM, PAR = {}; PSM.PARIS.forEach(p => PAR[p.id] = p);
+  const neufs = () => ({ cours: null, offre: null, gagnes: 0, perdus: 0, pause: 0, vus: [] });
+  PSM.CAISSE_PARI = 25000; // en dessous, l'argent a mieux à faire
+  const edgarEstLa = S => !!(S.rival.actif || S.rival.rachete);
+  // Environ deux semaines de bénéfice, sans jamais dépasser un petit bout de la caisse.
+  const mise = S => PSM.arrondi(Math.max(1000, Math.min(S.tresorerie * .06, Math.max(PSM.moyenne(S, 'ca') * .15, PSM.moyenne(S, 'net') * .5, S.tresorerie * .004))));
+  const peut = S => edgarEstLa(S) && !S.fini && !S.paris.cours && S.jour >= S.paris.pause && S.tresorerie >= PSM.CAISSE_PARI;
+  const prevoir = (S, l) => l.map(p => { const q = p.prevoir(S, PSM); return q && { id: p.id, jours: p.jours, ...q }; }).filter(Boolean);
+  function possibles(S) { const l = prevoir(S, PSM.PARIS.filter(p => !S.paris.vus.includes(p.id))); return l.length ? l : prevoir(S, PSM.PARIS); }
+  const vu = (S, id) => { S.paris.vus = [...S.paris.vus, id].slice(-3); };
+
+  function proposer(S) { const l = possibles(S); S.paris.offre = l.length ? { ...PSM.tire(S, l), mise: mise(S) } : null; return S.paris.offre; }
+  function accepter(S, fois = 1) { const o = S.paris.offre; if (!o) return; S.paris.cours = { ...o, mise: o.mise * fois, debut: S.jour, fin: S.jour + o.jours }; S.paris.offre = null; vu(S, o.id); }
+  function refuser(S) { if (S.paris.offre) vu(S, S.paris.offre.id); S.paris.offre = null; S.paris.pause = S.jour + 120; }
+  /* But, défi et réponse d'Edgar, en mots. */
+  const but = (S, q) => PAR[q.id].but(q, S), defi = (S, q) => PAR[q.id].defi(q, S), avance = (S, q) => PAR[q.id].n(S, q, PSM);
+  function finir(S, ok) {
+    const q = S.paris.cours, x = Math.round(ok ? q.mise : Math.min(q.mise, Math.max(0, S.tresorerie) * .5)); // un pari ne met jamais personne dans le rouge
+    S.paris.cours = null; S.paris.pause = S.jour + 60; S.tresorerie += ok ? x : -x; S.paris[ok ? 'gagnes' : 'perdus']++; if (ok) PSM.reputation(S, 2);
+    PSM.dire(S, ok ? `Pari gagné contre Edgar : +${PSM.euros(x)}.` : `Pari perdu contre Edgar : −${PSM.euros(x)}.`, ok ? 'bon' : 'mauvais');
+    PSM.signal(S, { t: 'pari', ok, x, q });
+  }
+  function suivre(S) {
+    const q = S.paris.cours; if (!q) return; const p = PAR[q.id], fini = S.jour >= q.fin;
+    if (p.rate) { if (p.rate(S, q)) finir(S, false); else if (fini) finir(S, true); }
+    else if (avance(S, q) >= q.cible) finir(S, true); else if (fini) finir(S, false);
+  }
+  Object.assign(PSM, { PARI: PAR, parisNeufs: neufs, edgarEstLa, peutParier: peut, parisPossibles: possibles, proposerPari: proposer, accepterPari: accepter, refuserPari: refuser, suivreParis: suivre, butPari: but, defiPari: defi, avancePari: avance });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ancienne-partie.js */
 /* Remet au niveau une partie commencée avec une version précédente du jeu. Aucune partie ne doit jamais être perdue.
    Règles pour ajouter du contenu :
@@ -2140,14 +2378,15 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
    - garde une vraie partie de l'ancienne version dans outils/parties : les tests vérifient qu'elle s'ouvre et continue. */
 (function (G) {
   const PSM = G.PSM;
-  PSM.CONTENU = 1;
+  PSM.CONTENU = 2;
   // Ordre des objectifs dans la toute première version : une partie n'y gardait que son rang.
   const PREMIERS = 'pub prix qualite deux bureau bras frontiere voyage adapter dixmille filiale direction cinq continent centmille atelier dix million continents bourse milliard trente monde'.split(' ');
   const ETAPES = {
     1: S => { // après le milliard : objectifs suivis par leur nom, groupe, rachats et grands projets
       S.atteints = PREMIERS.slice(0, S.obj);
       if (S.atteints.includes('milliard') || PSM.valeur(S) >= 1e9 || S.hist.some(h => h.v >= 1e9)) PSM.ouvrirGroupe(S);
-    }
+    },
+    2: S => PSM.suivreAlbum(S, true) // l'album : les timbres déjà mérités sont collés d'office
   };
   /* Ajoute à « a » ce qui n'existe que dans le modèle « b », sans rien changer d'autre. */
   function completer(a, b) {
@@ -2198,6 +2437,23 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
   // Un montant à la taille du groupe, sans jamais prendre plus du tiers de la caisse.
   const ampleur = (S, x) => PSM.arrondi(Math.max(5e5, Math.min(x, S.tresorerie / 3))), bon = t => ({ t, g: 'bon' }), mal = t => ({ t, g: 'mauvais' });
   const TERRE = ['rail', 'recherche', 'quartier', 'carbone', 'parc'], fouille = S => { const q = S.groupe.projet; return q && !q.attente && TERRE.includes(q.id) && !(q.id === 'rail' && S.boite.metier === 'appli') ? q : null; };
+
+
+  const appli = X => X.S.boite.metier === 'appli', hiver = X => PSM.moisAn(X.S) > 9 || PSM.moisAn(X.S) < 2;
+  // Une part des ventes d'un mois, mais jamais plus que ce que la chose peut vraiment coûter.
+  const auPlus = (X, part, max) => -Math.min(Math.abs(X.k(part * X.S.evt.doux)), max);
+  const date = j => `${PSM.MOIS_FR[Math.floor(j / PSM.MOIS) % 12]} ${PSM.DEBUT + Math.floor(j / PSM.AN)}`;
+  // Là où un été à 39 degrés est possible.
+  const CHAUD = ['FR', 'BE', 'CH', 'LU', 'DE', 'ES', 'IT', 'PT', 'GB', 'NL', 'AT', 'PL', 'CZ', 'HU', 'RO', 'GR', 'TR', 'CN', 'JP', 'KR', 'US', 'CA', 'MA', 'DZ', 'TN', 'EG'];
+  const OBJET = { boulangerie: 'un croissant', burger: 'un burger', mode: 'une veste', cosmetiques: 'une crème', velo: 'un vélo', appli: 'une appli' };
+  const COLIS = { boulangerie: 'une de tes brioches', burger: 'un de tes burgers', mode: 'un de tes pulls', cosmetiques: 'une de tes crèmes', velo: 'une de tes sonnettes de vélo', appli: 'ton appli, sur sa tablette' };
+  const RECORD = {
+    boulangerie: 'En 2024, à Suresnes, une baguette de 140,53 mètres est entrée dans le livre des records. Ton équipe a repéré une rue de 150 mètres.',
+    burger: 'Ton équipe veut faire griller le plus grand burger du monde. Le pain arrive en camion-benne.',
+    mode: 'Ton équipe veut tricoter la plus longue écharpe du monde. Elle commence à ton bureau et finit dans la ville d\'à côté.',
+    cosmetiques: 'Ton équipe veut mouler le plus gros savon du monde. Il faut une grue, et surtout ne pas glisser.',
+    velo: 'Ton équipe veut construire le plus long vélo du monde. Il a quarante places, et il ne tourne pas.',
+    appli: 'Ton équipe veut organiser la plus grande partie de cache-cache du monde avec ton appli. Le plus dur, c\'est de retrouver tout le monde à la fin.' };
 
   const E = [
     { id: 'viral', p: 5, img: 'telephone', si: S => S.jour > 60,
@@ -2520,6 +2776,106 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
         { t: 'Racheter une partie de tes actions', e: { prix: -prix, puce: bon(Math.round(parts) > Math.round(S.parts) ? `Ta part passe de ${Math.round(S.parts)} à ${Math.round(parts)} %` : 'Ta part augmente un peu'), fn: S => { S.parts = parts; } }, res: 'Le cours monte, l\'inconnu revend et disparaît. Tu détiens un peu plus de ton entreprise.' },
         { t: 'Attendre', e: { rep: -1 }, res: 'Un matin, tout est revendu. Tu ne sauras jamais qui c\'était.' }]; } },
 
+    /* ---- arrivés avec l'album de timbres ---- */
+    { id: 'pari', p: 26, repos: 420, img: 'mastok', role: 'Edgar Mastok', si: S => PSM.peutParier(S) && PSM.parisPossibles(S).length > 0, avant: S => PSM.proposerPari(S),
+      titre: 'Edgar veut parier', txt: X => { const q = X.S.paris.offre; return `« ${PSM.defiPari(X.S, q)} » Il faut ${PSM.butPari(X.S, q)}${PSM.PARI[q.id].rate ? '' : `, d'ici ${date(X.S.jour + q.jours)}`}.`; },
+      choix: X => { const q = X.S.paris.offre; return [
+        { t: 'Pari tenu', e: { puce: `En jeu : ${PSM.euros(q.mise)}`, fn: S => PSM.accepterPari(S) }, res: 'Une poignée de main, un café froid. Tu peux suivre ton pari dans l\'onglet Toi.' },
+        { t: 'Je double la mise', e: { puce: `En jeu : ${PSM.euros(q.mise * 2)}`, fn: S => PSM.accepterPari(S, 2) }, res: 'Edgar avale son café de travers. Tu peux suivre ton pari dans l\'onglet Toi.' },
+        { t: 'Pas cette fois', e: { puce: 'Edgar reviendra', fn: S => PSM.refuserPari(S) }, res: 'Il hausse les épaules. Il a presque l\'air déçu.' }]; } },
+    { id: 'timbreposte', p: 14, une: true, moi: true, role: 'La poste', si: S => S.jour > 400 && !S.faits.timbre,
+      titre: 'Ta tête sur un timbre', txt: () => '« On prépare une série sur les gens qui entreprennent, et on a pensé à toi. Il ne manque que la photo. »',
+      choix: () => { const colle = { puce: bon('Un timbre pour ton album'), fn: S => { S.faits.timbre = S.jour; } }; return [
+        { t: 'La photo officielle, menton levé', e: { rep: 4, ...colle }, res: 'Très digne. Colette en achète deux carnets et les montre à tout le monde.' },
+        { t: 'Celle du premier jour, au milieu des cartons', e: { notM: 8, ...colle }, res: 'On y voit des cernes, un tournevis et un immense sourire. La série est épuisée en une semaine.' },
+        { t: 'Un portrait dessiné par les enfants du quartier', e: { nrj: 10, ...colle }, res: 'Tu as trois bras et les cheveux verts. La ressemblance est frappante, paraît-il.' }]; } },
+    { id: 'panne', p: 4, img: 'panne', si: S => S.jour > 250,
+      titre: 'Écran bleu pour tout le monde', txt: X => `Une mise à jour ratée bloque des millions d'ordinateurs dans le monde. ${appli(X) ? 'Tes serveurs aussi' : 'Tes caisses aussi'}. Le message d'erreur s'excuse, en anglais.`,
+      choix: X => [
+        { t: appli(X) ? 'Écrire à chaque personne abonnée' : 'Ressortir les carnets et les crayons', e: { nrj: -8, rep: 4, eff: [['ventes', .97, 1]] }, res: appli(X) ? 'Des milliers de messages, tous un peu différents. Beaucoup répondent : « Merci, et courage. »' : 'Tout est noté à la main, avec des ratures. Un enfant demande à quoi sert un taille-crayon.' },
+        { t: 'Appeler du renfort en urgence', e: { cash: -.05 }, res: 'Trois personnes arrivent avec du café et des clés USB. Tout repart avant midi. En 2024, une panne de ce genre avait touché 8,5 millions d\'ordinateurs.' },
+        { t: appli(X) ? 'Offrir un mois à tout le monde' : 'Offrir ce qu\'on ne peut pas encaisser', e: { cash: -.1, rep: 8 }, res: appli(X) ? 'Plus personne ne se plaint. Certains espèrent même une autre panne.' : 'La file fait le tour du pâté de maisons. On en parle encore.' }] },
+    { id: 'hirondelles', p: 30, img: 'hirondelle', mois: [3, 4], repos: 1800, si: S => (PAYS[S.boite.pays].cont === 'EU' && S.boite.pays !== 'IS') || ['US', 'CA'].includes(S.boite.pays),
+      titre: 'Des locataires sous le toit', txt: () => 'Un couple d\'hirondelles bâtit son nid juste au-dessus de ta porte. C\'est charmant. C\'est aussi très salissant pour les gens qui entrent.',
+      choix: () => [
+        { t: 'Poser une planchette sous le nid', e: { prix: -60, rep: 5 }, res: 'Une planche, quatre vis de Colette, et tout le monde est content. Tu as bien fait : les nids d\'hirondelles sont protégés, on n\'a pas le droit d\'y toucher.' },
+        { t: 'Installer une caméra et tout montrer en direct', e: { prix: -900, notM: 10 }, res: 'Deux cent mille personnes regardent le premier envol. Le troisième petit hésite beaucoup.' },
+        { t: 'Faire entrer tout le monde par derrière', e: { rep: 3, eff: [['ventes', .97, 2]] }, res: 'Une pancarte explique pourquoi. Des gens viennent exprès pour la lire.' }] },
+    { id: 'canicule', p: 24, img: 'canicule', mois: [6, 7], repos: 1300, si: S => CHAUD.includes(S.boite.pays),
+      titre: '39 degrés à l\'ombre', txt: () => 'Le thermomètre de l\'entrée a renoncé. L\'équipe travaille les pieds dans des bassines, et personne ne trouve ça bizarre.',
+      choix: () => [
+        { t: 'Ouvrir tôt le matin et tard le soir', e: { rep: 4, eff: [['ventes', .98, 1]] }, res: 'On commence avec les oiseaux. À midi, tout le monde fait la sieste, clients compris.' },
+        { t: 'Installer de l\'ombre, de l\'eau et des ventilateurs', e: { cash: -.04, rep: 3, eff: [['ventes', 1.06, 1]] }, res: 'Des gens entrent juste pour respirer, et repartent avec quelque chose. En France, protéger son équipe de la chaleur est d\'ailleurs une obligation, précisée par un décret de 2025.' },
+        { t: 'Attendre que ça passe', e: { nrj: -8, rep: -2, eff: [['ventes', .95, 1]] }, res: 'Ça passe, en effet. Au bout de trois semaines.' }] },
+    { id: 'naufrage', p: 4, img: 'canard', si: S => S.jour > 500 && !appli({ S }) && etrangers(S).length >= 2,
+      titre: 'Un conteneur à la mer', txt: X => `Une tempête a fait tomber un conteneur du bateau. Dedans : ${X.m.produit}. Depuis, aucune nouvelle.`,
+      choix: X => [
+        { t: 'Renvoyer la même commande par le bateau suivant', e: { prix: auPlus(X, .06, 6e5), rep: 1 }, res: 'Livrée avec deux semaines de retard, et un mot d\'excuse écrit à la main.' },
+        { t: 'Promettre un cadeau à qui en retrouvera', e: { prix: auPlus(X, .015, 1.2e5), notM: 8, rep: 3 }, res: 'On t\'écrit d\'Alaska ! En 1992, 28 800 jouets de bain étaient tombés dans le Pacifique. Ils ont aidé les scientifiques à suivre les courants.' },
+        { t: 'Payer un grand nettoyage des plages', e: { prix: auPlus(X, .045, 9e5), rep: 9 }, res: 'Deux cents bénévoles, douze tonnes de déchets, et une botte. Toujours une seule botte.' }] },
+    { id: 'moustache', p: 5, img: 'moustache', role: 'Un client très discret', repos: 2200, si: S => S.jour > 700 && S.rival.actif && !S.rival.rachete,
+      titre: 'Cette tête te dit quelque chose', txt: () => 'Un monsieur en imperméable note tous tes prix dans un petit carnet. Sa moustache est en train de se décoller.',
+      choix: () => [
+        { t: 'Lui servir un café. « Bonjour, Edgar. »', e: { rep: 3, xp: { vente: 18 } }, res: 'Il finit sa tasse, laisse un pourboire et oublie sa moustache sur le comptoir.' },
+        { t: 'Afficher de faux prix, juste pour lui', e: { hasard: { p: () => .6, oui: { eff: [['ventes', 1.06, 4]], res: 'Mastok s\'aligne au centime près. Sur les faux prix. Il va mettre quatre mois à comprendre.' }, non: { rep: -2, res: 'Une vraie cliente prend l\'affiche au sérieux. Tu lui dois des excuses, et une belle remise.' } } } },
+        { t: 'Demander une photo souvenir', e: { notM: 7 }, res: 'Il sourit sans le faire exprès. La photo est au mur, entre le diplôme et l\'extincteur.' }] },
+    { id: 'dictionnaire', p: 5, img: 'livre', une: true, si: S => S.jour > 1400 && S.boite.rep >= 58 && S.pays[S.boite.pays].notoriete > 52,
+      titre: 'Page 214', txt: X => { const o = OBJET[X.S.boite.metier]; return `Dans la rue, on ne dit plus « ${o} ». On dit « ${o.split(' ')[0]} ${X.S.boite.nom} ». Un dictionnaire veut ajouter le mot.`; },
+      choix: X => [
+        { t: 'Accepter, quelle fierté !', e: { notM: 12, rep: 3, eff: [['ventes', .98, 12]] }, res: 'Il y a même un petit dessin. Mais tout le monde peut maintenant se servir du mot : « bikini » aussi était une marque.' },
+        { t: 'Refuser, et défendre ta marque', e: { prix: auPlus(X, .02, 8e5), eff: [['ventes', 1.03, 12]] }, res: 'Ton nom reste à toi. Une marque qui devient un mot de tous les jours peut finir par perdre ses droits.' },
+        { t: 'Proposer ta propre définition', e: { hasard: { p: () => .5, oui: { rep: 7, res: '« Nom propre. Endroit où l\'on revient. » L\'équipe l\'a fait encadrer.' }, non: { nrj: 3, res: 'Le dictionnaire te remercie de ton enthousiasme et garde la sienne. Colette préfère la tienne.' } } } }] },
+    { id: 'espace', p: 5, img: 'orbite', une: true, si: S => S.boite.qualite >= 7 && PSM.valeur(S) > 2e7,
+      titre: 'Un colis pour la station spatiale', txt: X => `Une astronaute part six mois en orbite. Dans son petit colis personnel, elle veut ${COLIS[X.S.boite.metier]}.`,
+      choix: X => [
+        { t: 'Mettre au point une version spéciale', e: { prix: auPlus(X, .05, 1.5e6), notM: 11, eff: [['ventes', 1.05, 4]], xp: { creation: 25 } }, res: ['boulangerie', 'burger'].includes(X.S.boite.metier) ? 'Zéro miette, sinon elles flottent partout. C\'est pour ça que là-haut, on mange des tortillas plutôt que du pain.' : 'Sans pesanteur, tout est à réinventer. Elle t\'envoie une photo, avec la Terre derrière.' },
+        { t: 'Envoyer le modèle de tous les jours', e: { notM: 6, rep: 2 }, res: '« Ici, tout flotte, mais ça, c\'est comme à la maison. » Tu gardes le message pour les jours difficiles.' },
+        { t: 'Ajouter un mot écrit à la main', e: { rep: 4, nrj: 6 }, res: 'Elle le lit en direct, la tête en bas : « Bon courage pour lundi. »' }] },
+    { id: 'record', p: 5, img: 'podium', une: true, si: S => S.jour > 600,
+      titre: 'Le plus grand du monde', txt: X => RECORD[X.S.boite.metier],
+      choix: X => [
+        { t: 'On tente le coup !', e: { prix: auPlus(X, .03, 3e5), hasard: { p: S => .5 + .04 * n(S, 'equipe'), oui: { notM: 14, rep: 4, res: 'Record battu, diplôme encadré. L\'huissier a demandé une photo avec tout le monde.' }, non: { notM: 5, nrj: -4, res: 'Raté, à trois fois rien. Toute la ville a quand même applaudi.' } } } },
+        { t: 'Viser le plus petit, c\'est moins cher', e: { prix: -150, notM: 5, rep: 2 }, res: appli(X) ? 'Une personne se cache, une autre cherche. C\'est plié en onze secondes.' : 'Le résultat tient sur un ongle. Le jury l\'a perdu deux fois.' },
+        { t: 'Une autre année, peut-être', e: { nrj: 4 }, res: 'L\'équipe range ses plans dans un tiroir. Le tiroir ne ferme plus.' }] },
+    { id: 'musee', p: 4, img: 'musee', repos: 2600, si: S => S.jour > 900 && PSM.moyenne(S, 'net') > 25000,
+      titre: 'Un tableau en danger', txt: () => 'Le musée de la ville cherche de quoi restaurer son plus vieux tableau. On n\'y voit plus qu\'une oreille et un chien.',
+      choix: X => [
+        { t: 'Payer toute la restauration', e: { prix: auPlus(X, .06, 2.4e6), rep: 9 }, res: 'Sous la crasse, surprise : un deuxième chien. En France, 60 % d\'un don comme celui-là peut se déduire de l\'impôt, dans certaines limites.' },
+        { t: 'Lancer une collecte avec tes clients', e: { prix: auPlus(X, .012, 8e4), rep: 5, notM: 4, nrj: -4 }, res: 'Onze mille personnes donnent deux euros. Leurs noms sont écrits au dos du cadre, en tout petit.' },
+        { t: 'Demander à l\'accrocher dans ton hall', e: { hasard: { p: S => .35 + .04 * n(S, 'vente'), oui: { notM: 9, rep: 3, res: 'Le chien passe six mois à l\'accueil. Il fait très bien son travail.' }, non: { rep: -1, res: 'La conservatrice rit pendant une minute entière. Puis elle raccroche.' } } } }] },
+    { id: 'capsule', p: 7, img: 'colette', une: true, si: S => S.jour > 1500,
+      titre: 'Une boîte pour plus tard', txt: () => '« On la remplit, on l\'enterre devant ta porte, et on l\'ouvre dans cinq ans. » Colette a déjà la pelle à la main.',
+      choix: () => { const dedans = q => ({ puce: 'À ouvrir dans cinq ans', fn: S => { S.faits.capsule = { j: S.jour, q }; } }); return [
+        { t: 'Y mettre ta toute première facture', e: { xp: { gestion: 20 }, ...dedans(0) }, res: 'Le papier a une tache de café. C\'est parfait.' },
+        { t: 'Y mettre une lettre à toi-même', e: { nrj: 6, ...dedans(1) }, res: 'Tu écris longtemps. Colette fait semblant de regarder ailleurs.' },
+        { t: 'Y mettre une photo de toute l\'équipe', e: { xp: { equipe: 20 }, ...dedans(2) }, res: 'Quelqu\'un ferme les yeux, comme toujours. On garde celle-là.' }]; } },
+    { id: 'capsule2', p: 45, img: 'colette', une: true, si: S => !!S.faits.capsule && S.jour > S.faits.capsule.j + 1750,
+      titre: 'Toc, fait la pelle', txt: X => `Cinq ans ont passé, et la boîte est toujours là. ${['Ta première facture a jauni. Le total tient sur une ligne.', 'Ta lettre commence par : « J\'espère que tu dors un peu plus. »', 'Sur la photo, tout le monde a l\'air d\'avoir douze ans.'][(X.S.faits.capsule || { q: 0 }).q]}`,
+      choix: () => [
+        { t: 'L\'encadrer et l\'accrocher à l\'accueil', e: { notM: 6, rep: 5 }, res: 'Les nouvelles recrues s\'arrêtent devant. Les anciennes racontent.' },
+        { t: 'Remettre la boîte en terre, pour les suivants', e: { nrj: 20, rep: 2 }, res: 'Colette y ajoute une vis. Elle ne dit pas pourquoi.' }] },
+    { id: 'ile', p: 6, img: 'ile', une: true, si: S => S.groupe.ouvert && PSM.valeur(S) > 3e9 && S.tresorerie > 3e7,
+      titre: 'Une île à vendre', txt: () => 'Une agence t\'envoie sa brochure : un cocotier, une plage, un phare. « Vue sur mer de tous les côtés », précise la légende.',
+      choix: X => { const prix = ampleur(X.S, Math.min(PSM.valeur(X.S) * .0005, 9e7)); return [
+        { t: 'L\'acheter, et y emmener toute l\'équipe', e: { prix: -prix, nrj: 25, xp: { equipe: 45 } }, res: 'Le séminaire dure trois jours. Personne n\'a trouvé la salle de réunion. Il n\'y en a pas.' },
+        { t: 'L\'acheter, et la laisser aux tortues', e: { prix: -prix, rep: 11 }, res: 'La réserve naturelle porte ton nom. Les tortues n\'ont pas souhaité commenter.' },
+        { t: 'Garder seulement la brochure', e: { nrj: 5 }, res: 'Elle est punaisée au-dessus de la machine à café. Ça aide, le lundi.' }]; } },
+
+    /* ---- grands rendez-vous : appelés par le calendrier, jamais tirés au hasard ---- */
+    { id: 'jeux', p: 0, img: 'flamme', pays: S => PSM.ouverts(S),
+      titre: X => `Les Jeux ${hiver(X) ? 'd\'hiver' : 'd\'été'} arrivent ${X.d.en}`, txt: X => hiver(X) ? ['Dans deux mois, tout le monde parlera de neige, de médailles et de chocolat chaud. Ton équipe s\'entraîne déjà au curling, avec des balais.', 'Dans deux mois, la montagne sera pleine de skis, de drapeaux et de gens qui ont oublié leurs gants. Ton équipe veut en être.'][X.v % 2]
+        : ['Dans deux mois, la planète entière regardera. Sur place, ton équipe a déjà acheté des sifflets. Beaucoup de sifflets.', 'Dans deux mois, on parlera d\'escrime et de saut à la perche comme si on y connaissait quelque chose. Ton équipe s\'entraîne déjà à commenter.', 'Dans deux mois, les meilleurs athlètes du monde seront là. Toute la ville répète la cérémonie, et plus personne ne trouve où se garer.'][X.v % 3],
+      choix: X => [
+        { t: appli(X) ? 'Lancer une version spéciale Jeux' : 'Ouvrir un stand au pied des gradins', e: { cashP: -.3, eff: [['ventes', 1.35, 3, 'ici']] }, res: ['Du monde, du bruit, vingt langues à la fois. À la fin, il ne reste même plus un sifflet.', 'Une championne s\'arrête, sourit et lève le pouce. La file double en dix minutes.'][X.v % 2] },
+        { t: 'Équiper une toute petite délégation', e: { prix: auPlus(X, .015, 9e5), rep: 6, not: 10 }, res: ['Quatre athlètes, une avant-dernière place, et tout le public debout. Ton logo fait le tour du monde.', 'Pendant le défilé, on voit surtout ton logo et une paire de chaussettes dépareillées. Les deux font la une.'][X.v % 2] },
+        { t: 'Fermer le soir de la finale, pour regarder ensemble', e: { nrj: 9, xp: { equipe: 22 } }, res: ['Personne n\'a compris les règles. Tout le monde a crié quand même.', 'Quelqu\'un a pleuré pendant l\'hymne d\'un pays inconnu. Très belle soirée.'][X.v % 2] }] },
+    { id: 'mondial', p: 0, img: 'ballon', pays: S => PSM.ouverts(S),
+      titre: X => `La Coupe du monde se joue ${X.d.en}`, txt: X => `Un mois de football ${X.d.en}, et ça commence bientôt. ${['Il y a des drapeaux aux fenêtres, et ton équipe a affiché un tableau de pronostics.', 'Dans l\'équipe, deux personnes ne se parlent déjà plus à cause d\'un pronostic.', 'Les albums de vignettes sont de retour, et à la pause, les échanges deviennent féroces.'][X.v % 3]}`,
+      choix: X => [
+        { t: appli(X) ? 'Ajouter un jeu de pronostics' : 'Rester ouvert tard les soirs de match', e: { cashP: -.12, nrj: -5, eff: [['ventes', 1.22, 2, 'ici']] }, res: ['On chante, on pleure, on commande encore. Le lendemain, tout le monde parle tout bas.', 'Trois prolongations en une semaine. Ton équipe tient au café, et la caisse chante.'][X.v % 2] },
+        { t: 'Soutenir l\'équipe que personne n\'attend', e: { cashP: -.08, hasard: { p: () => .4, oui: { not: 16, rep: 4, res: 'Elle bat les favoris à la 94e minute. Ton nom est sur tous les maillots, et le pays entier est dans la rue.' }, non: { not: 4, res: 'Trois matchs, trois défaites, un but contre son camp. L\'ambiance était formidable.' } } } },
+        { t: 'Prêter ta plus grande salle au quartier', e: { prix: -400, rep: 6 }, res: ['Deux cents personnes devant un écran. Quelqu\'un a peint un drapeau sur ta vitrine. Il est très réussi.', 'La gardienne du square a expliqué le hors-jeu à toute la salle. Pour la première fois, tout le monde a compris.'][X.v % 2] }] },
+
     /* ---- secours, jamais tiré au hasard ---- */
     { id: 'secours', p: 0, img: 'banque', titre: 'La banque t\'appelle',
       txt: () => 'Ton découvert dépasse la limite. « On va trouver une solution, mais il faut décider maintenant. » Ça arrive aux meilleurs.',
@@ -2550,7 +2906,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     const doux = PSM.regle(S).choc;
     S.evt = { id, c: pays, nom: PSM.tire(S, PAYS[pays || S.boite.pays].noms), v: PSM.entier(S, 1, 1e9), b: Math.max(2500, PSM.moyenne(S, 'ca')), bp: Math.max(900, pays && S.pays[pays] ? S.pays[pays].dernier.ca : 0), doux, j: S.jour };
     S.vus[id] = S.jour; if (id === 'fete') S.vus['fete' + pays] = S.jour;
-    if (id !== 'secours') S.stats.evts++;
+    if (id !== 'secours' && id !== 'pari') S.stats.evts++;
     PSM.signal(S, { t: 'evenement', id });
   }
   function tirerEvenement(S) {
@@ -2577,6 +2933,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     const euro = x => (x > 0 ? '+' : '−') + PSM.euros(Math.abs(x));
     if (e.cash) l.push({ t: euro(X.k(e.cash * (e.cash < 0 ? doux : 1))), g: e.cash > 0 ? 'bon' : 'mauvais' });
     if (e.cashP) l.push({ t: euro(X.kp(e.cashP * (e.cashP < 0 ? doux : 1))), g: e.cashP > 0 ? 'bon' : 'mauvais' });
+    if (e.prix) l.push({ t: euro(e.prix), g: e.prix > 0 ? 'bon' : 'mauvais' });
     if (e.rep && !e.cachees) l.push({ t: `Réputation ${sg(e.rep)}`, g: e.rep > 0 ? 'bon' : 'mauvais' });
     if (e.nrj) l.push({ t: `Énergie ${sg(e.nrj)}`, g: e.nrj > 0 ? 'bon' : 'mauvais' });
     if (e.not || e.notM) l.push({ t: `Notoriété +${e.not || e.notM}`, g: 'bon' });
@@ -2584,7 +2941,6 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     if (e.parts) l.push({ t: `Tu cèdes ${-e.parts} % du capital`, g: 'mauvais' });
     if (e.tard) l.push({ t: `${euro(X.k(e.tard.cash))} dans ${e.tard.mois} mois`, g: 'bon' });
     if (e.xp) for (const k in e.xp) l.push({ t: `${PSM.COMP[k].nom} progresse`, g: 'bon' });
-    if (e.prix) l.push({ t: euro(e.prix), g: e.prix > 0 ? 'bon' : 'mauvais' });
     if (e.puce) l.push(typeof e.puce === 'string' ? { t: e.puce, g: 'neutre' } : e.puce);
     if (e.hasard) l.push({ t: `Pari : ${Math.round(Math.min(.95, e.hasard.p(S)) * 100)} % de chances`, g: 'neutre' });
     if (!l.length) l.push({ t: 'Sans effet', g: 'neutre' });
@@ -2624,7 +2980,17 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     return { res, suite };
   }
 
-  /* Encaissements promis plus tard */
+  /* Les grands rendez-vous : année, mois où l'on commence à en parler (0 = janvier), imprévu, pays d'accueil déjà choisis.
+     Plus tard, personne ne sait encore où ce sera : un de tes grands pays est tiré au sort. */
+  const RDV = [[2027, 4, 'mondial', ['BR']], [2028, 4, 'jeux', ['US']], [2029, 11, 'jeux', ['FR']], [2030, 3, 'mondial', ['ES', 'PT', 'MA']], [2032, 4, 'jeux', ['AU']], [2033, 11, 'jeux', ['US']]];
+  function rendezVous(S) {
+    const an = PSM.annee(S), m = PSM.moisAn(S), cle = an * 12 + m; if (S.faits.rdv === cle) return;
+    const r = RDV.find(x => x[0] === an && x[1] === m) || (an >= 2036 && an % 4 === 0 && m === 4 ? [an, m, 'jeux'] : an >= 2038 && an % 4 === 2 && m === 3 ? [an, m, 'mondial'] : null); if (!r) return;
+    const l = PSM.ouverts(S).filter(c => r[3] ? r[3].includes(c) : PAYS[c].pop >= 8); S.faits.rdv = cle; if (!l.length) return;
+    ouvrirEvenement(S, r[2], PSM.tire(S, l)); S.prochainEvt = Math.max(S.prochainEvt, S.jour + 45);
+  }
+
+  /* Encaissements promis plus tard, et calendrier */
   const jourAvant = PSM.jour;
   PSM.jour = S => {
     jourAvant(S);
@@ -2632,6 +2998,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
       for (const p of S.prevus.filter(p => p.j <= S.jour)) { S.tresorerie += p.x; PSM.dire(S, `${p.txt} +${PSM.euros(p.x)}.`, 'bon'); }
       S.prevus = S.prevus.filter(p => p.j > S.jour);
     }
+    if (!S.evt && !S.fini) rendezVous(S);
   };
   Object.assign(PSM, { EVTS: E, tirerEvenement, ouvrirEvenement, vueEvenement, choisirEvenement: choisir });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -2940,6 +3307,7 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     vendre: '<path d="M6 8h12l1.500 12.500h-15ZM9 10.500V7a3 3 0 0 1 6 0v3.500"/>',
     groupe: '<rect x="8.5" y="3" width="7" height="6" rx="1.2"/><rect x="2.5" y="15" width="7" height="6" rx="1.2"/><rect x="14.5" y="15" width="7" height="6" rx="1.2"/><path d="M12 9v3M6 15v-3h12v3"/>',
     chantier: '<path d="M5 21V4M10 21V4M5 9l5-5M5 14l5-5M5 19l5-5M3 4h18l-9-2M18 4v5M15.500 9h5v4h-5ZM3 21h18"/>',
+    timbre: '<path d="M5 3.5h14v17H5Z" stroke-dasharray="2.2 2"/><circle cx="12" cy="10.2" r="3"/><path d="M8.6 16.8h6.8"/>',
     des: '<rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M8.500 8.500v.1M15.500 8.500v.1M12 12v.1M8.500 15.500v.1M15.500 15.500v.1" stroke-width="2.800"/>'
   };
   PSM.ico = (n, cl = '') => `<svg viewBox="0 0 24 24" class="ico ${cl}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(I[n] || '').replace(/(\d?\.\d)00\b/g, '$1')}</svg>`;
@@ -3022,6 +3390,63 @@ claude-share:not(:defined):not([label]):not([action]){display:none}
     // Imprévus du groupe
     poterie: ['orange', plein('M42 40h36c-2 8 16 16 16 34 0 18-16 28-34 28S26 92 26 74c0-18 18-26 16-34Z', '#c1613a') + boite(38, 30, 44, 10, '#a94d2a', 3) + trait('M29 66q8-8 15 0t15 0 15 0 16 0', W, 4) + trait('M30 80h60', J, 4) + plein('M60 40l5 12-7 8 5 12-8-12 6-8Z', N)],
     film: ['nuit', boite(20, 50, 80, 50, W, 4) + boite(20, 50, 80, 14, N) + plein('M20 64l10-14h12L32 64ZM46 64l10-14h12L58 64ZM72 64l10-14h12L84 64Z', W) + `<g transform="rotate(-13 22 48)">${boite(20, 34, 80, 13, N) + plein('M26 47l8-13h12l-8 13ZM52 47l8-13h12l-8 13ZM78 47l8-13h12l-8 13Z', W)}</g>` + plein('M54 72l18 10-18 10Z', R)]
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* dessins/album.js */
+/* Timbres de l'album : animaux, monuments, trophées, et les images des imprévus arrivés avec lui. */
+(function (G) {
+  const PSM = G.PSM, N = '#14233b', R = '#e23b2e', J = '#ffcb2f', V = '#2e9e5b', B = '#1f57b5', C = '#bfe3ec', S = '#9fb0bd', W = '#fff', O = '#e8722a', M = '#8a5a34', G1 = '#98a6b3';
+  const trait = (d, c = N, w = 3, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+  const plein = (d, c, x = '') => `<path d="${d}" fill="${c}" ${x}/>`, rond = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`, boite = (x, y, w, h, c, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${r ? ` rx="${r}"` : ''}/>`;
+  const ovale = (x, y, a, b, c, tour = 0) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"${tour ? ` transform="rotate(${tour} ${x} ${y})"` : ''}/>`, anneau = (x, y, r, c, w) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  /* Dessine une moitié, puis son reflet : un visage de face est toujours d'aplomb. */
+  const double = s => s + `<g transform="translate(120 0) scale(-1 1)">${s}</g>`;
+  const etoile = (x, y, r, c) => plein(Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r * .42 : r; return (i ? 'L' : 'M') + (x + d * Math.cos(a)).toFixed(1) + ' ' + (y + d * Math.sin(a)).toFixed(1); }).join('') + 'Z', c);
+  const oeil = (x, y, r = 4) => rond(x, y, r, N) + rond(x + r * .32, y - r * .36, r * .34, W), vagues = (y, c = B) => plein(`M8 ${y}q8.700-7 17.400 0t17.400 0 17.400 0 17.400 0 17.400 0 17.400 0v40H8Z`, c);
+  const nuage = (x, y, k = 1) => ovale(x, y, 14 * k, 5 * k, W) + ovale(x - 5 * k, y - 4 * k, 6 * k, 5 * k, W) + ovale(x + 5 * k, y - 3 * k, 7 * k, 5 * k, W);
+  const feuille = (x, y, l, a, c = V) => plein(`M${x} ${y}q${l * .5} ${-l * .32} ${l} 0q${-l * .5} ${l * .32} ${-l} 0Z`, c, `transform="rotate(${a} ${x} ${y})"`);
+
+  PSM.ajouterTimbres({
+    // Les six continents
+    renard: ['vert', double(plein('M26 20L56 42 25 64Z', O) + plein('M31 31L46 43 31 53Z', N)) + plein('M23 58c0-16 18-22 37-22s37 6 37 22c0 21-20 41-37 50-17-9-37-29-37-50Z', O) + double(plein('M23 58c14 0 29 12 37 50-17-9-37-29-37-50Z', W)) + double(oeil(45, 63, 4.4)) + ovale(60, 101, 7, 5.2, N)],
+    lion: ['bleu', Array.from({ length: 14 }, (_, i) => rond((60 + 33 * Math.cos(i * Math.PI / 7)).toFixed(1), (65 + 33 * Math.sin(i * Math.PI / 7)).toFixed(1), 11.5, '#b5541c')).join('') + rond(60, 65, 34, '#b5541c') + double(rond(38, 41, 9, '#f0b94d') + rond(38, 41, 4.5, '#b5541c')) + ovale(60, 66, 26, 27, '#f0b94d') + double(ovale(52.5, 78, 9, 7.5, W)) + plein('M52 66h16c0 5-5 9-8 9s-8-4-8-9Z', N) + trait('M60 75v5M60 80c-3 4-8 4-10 1M60 80c3 4 8 4 10 1', N, 2.2) + double(oeil(48.5, 58, 3.8)) + double(trait('M47 77l-9-2M47 80l-9 1', '#b5541c', 1.4))],
+    panda: ['rose', trait('M96 112L104 44M97 98h7M99 80h7M101 62h7', V, 5) + feuille(104, 46, 20, -150) + feuille(103, 56, 18, -200) + double(rond(33, 39, 12, N)) + ovale(58, 67, 38, 35, W) + ovale(43, 65, 9, 12, N, 28) + ovale(73, 65, 9, 12, N, -28) + rond(44.5, 63, 3.4, W) + rond(71.5, 63, 3.4, W) + rond(44.9, 63.4, 1.9, N) + rond(71.1, 63.4, 1.9, N) + ovale(58, 80, 6.5, 4.6, N) + trait('M58 84v4M58 88c-3 4-8 3-9.500 0M58 88c3 4 8 3 9.500 0', N, 2.2)],
+    raton: ['jaune', double(plein('M25 26l27 12-23 22Z', G1) + plein('M31 33l12 6-10 10Z', W)) + plein('M21 62c0-18 17-27 39-27s39 9 39 27c0 22-21 40-39 45-18-5-39-23-39-45Z', G1) + double(plein('M23 58c8-9 24-10 33-1l-3 8c-9-5-22-4-30 3Z', W) + plein('M22 67c9-8 24-9 33-1 2 8-3 17-11 18-11 1-20-6-22-17Z', N)) + plein('M60 72c9 0 17 9 15 19-3 8-9 13-15 16-6-3-12-8-15-16-2-10 6-19 15-19Z', W) + double(rond(42, 72, 4.4, W) + rond(42.6, 72.4, 2.4, N)) + ovale(60, 86, 7, 5, N) + trait('M60 91v4M60 95c-3 3-6 3-8 1M60 95c3 3 6 3 8 1', N, 2)],
+    toucan: ['orange', plein('M8 104q30-6 52-4t52-6v24H8Z', '#2f7d4d') + feuille(12, 100, 26, -28) + feuille(98, 100, 22, -140) + plein('M18 60a27 27 0 0 1 54 0c0 16 6 34-2 50-8 10-38 10-46 0-9-14-6-34-6-50Z', N) + plein('M46 66c14-5 25 2 25 15 0 11-9 18-19 15-11-3-14-26-6-30Z', W) + plein('M50 70c10-3 18 2 18 11 0 8-7 13-14 10-8-3-10-19-4-21Z', J) + plein('M63 46c20-10 45-3 47 21 0 4-1 8-3 11-7-8-20-11-43-11-5-7-5-15-1-21Z', '#ff9a2e') + plein('M64 67c23 0 36 3 43 11-14 5-32 4-43-1-2-3-2-7 0-10Z', '#d9481c') + plein('M103 50c5 4 7 11 7 17 0 4-1 8-3 11-3-4-7-6-11-8 5-5 8-12 7-20Z', N) + rond(50, 53, 9.5, '#4ab0dc') + rond(50, 53, 5.2, N) + rond(51.8, 51.2, 1.8, W)],
+    koala: ['vert', double(rond(27, 48, 18, G1) + rond(28, 50, 11, '#f7dcd6')) + ovale(60, 68, 35, 34, G1) + ovale(60, 95, 15, 7, '#e3e9ee') + `<rect x="51.500" y="58" width="17" height="26" rx="8.500" fill="${N}"/>` + ovale(56.5, 64, 2, 4, '#4a5a72') + double(oeil(40, 64, 4.4) + ovale(37, 77, 5.5, 3.6, '#f4b9ac')) + trait('M53 91q7 4 14 0', N, 2.2)],
+
+    // Carnet de voyage
+    aurore: ['nuit', plein('M8 62C20 30 32 56 46 34s24 12 38-10 18 2 28-6v34c-10 8-16-2-28 15S62 62 48 80 22 72 8 90Z', '#37c98b', 'opacity=".8"') + plein('M8 46C22 22 34 44 48 24s22 8 36-8 18 4 28-2v14c-10 6-18-2-28 12S62 38 48 52 22 48 8 66Z', '#a4f0c4', 'opacity=".65"') + [[20, 18, 1.5], [66, 14, 1.3], [102, 74, 1.5], [36, 96, 1.2], [90, 88, 1.3], [16, 80, 1.3]].map(p => rond(p[0], p[1], p[2], W)).join('') + plein('M8 118V98l20-14 16 13 24-25 22 22 22-11v35Z', N) + plein('M68 72l11 11-6 1-5 6-4-6-6 2ZM28 84l8 6.500-5 1-4 4-3-4-5-1.500Z', W) + boite(20, 104, 13, 9, R) + plein('M18 104l8.500-7 8.500 7Z', W) + boite(24.5, 107, 4, 6, J)],
+    pyramide: ['jaune', rond(92, 32, 12, R) + plein('M70 100L92 66l22 34Z', '#d99a34') + plein('M92 66l22 34h-13Z', '#a86f1e') + plein('M10 100L54 30l44 70Z', '#e8b24c') + plein('M54 30l44 70H66Z', '#b97f2c') + trait('M46 48h9M39 60h18M31 73h29M22 87h41', '#c8902f', 2.2) + boite(8, 99, 104, 20, '#f7e2a4') + trait('M20 109h24M64 112h30', '#dcbd6e', 2.4) + trait('M80 110v-7M88 110v-7', M, 2.4) + plein('M76 104c0-5 3-4 5-8 2 3 3 3 5 0 2 4 5 4 6 8Z', M) + trait('M92 102l5-9 5-1', M, 3)],
+    fuji: ['rose', rond(60, 42, 23, R) + plein('M8 106L45 54q15-11 30 0l37 52Z', B) + plein('M35.500 67L45 54q15-11 30 0l9.500 13-8 7-7-7-9 10-9-10-8 7Z', W) + plein('M8 104h104v16H8Z', '#8fb1df') + trait('M18 111h18M50 113h22M84 110h18', W, 2.2) + trait('M112 18C100 18 94 26 80 24M96 22l-4 9', '#6b3c22', 3) + [[80, 24], [92, 32], [103, 19], [90, 19]].map(p => rond(p[0], p[1], 4.4, W) + rond(p[0], p[1], 1.7, '#e76a8f')).join('')],
+    liberte: ['bleu', (v => vagues(104, B) + plein('M34 118c0-28 6-42 26-42s27 14 27 42Z', v) + trait('M48 84L36 44', v, 10) + boite(29, 33, 13, 8, J, 2) + plein('M35.500 12c7 7 7 14 0 21-7-7-7-14 0-21Z', R) + plein('M35.500 21c3 4 3 8 0 12-3-4-3-8 0-12Z', J) + trait('M62 48V30M52 50l-7-15M72 50l7-15M46 57l-13-7M78 57l13-7', v, 4.4) + ovale(62, 63, 11, 14, v) + boite(49, 50, 26, 6.5, '#418a75', 3) + trait('M57.500 63h2M65 63h2', '#2c6656', 2.6) + trait('M59 70.500q3 1.500 6 0', '#2c6656', 1.8) + `<g transform="rotate(14 80 92)">${boite(72, 80, 15, 23, '#418a75', 2)}</g>` + trait('M50 92c4 8 4 16 2 26M62 88c3 10 3 20 2 30', '#418a75', 3))('#6cc0a6')],
+    machu: ['bleu', nuage(26, 32) + nuage(98, 26, .8) + plein('M40 104L66 24q5-7 10 0l34 80Z', '#2f7d4d') + plein('M71 21l5 3 34 80H86Z', '#22633b') + plein('M8 104V70l18-22 30 56Z', '#46966a') + nuage(88, 66, .8) + plein('M8 82h46l58 36H8Z', '#7cc07a') + trait('M8 91h58M8 100h73M8 109h88', '#d9caa5', 3.4) + boite(16, 68, 17, 14, '#d9caa5') + plein('M14 68l10.500-10L35 68Z', '#c1ab7a') + boite(22, 73, 5, 9, N) + boite(37, 72, 13, 10, '#d9caa5') + plein('M35 72l8.500-8 8.500 8Z', '#c1ab7a') + ovale(94, 99, 10, 6.4, W) + trait('M86.500 97L84 82', W, 5.4) + ovale(81.5, 80.5, 5.6, 3.6, W) + trait('M84.500 78l1.500-5M82 77.500l.5-4.500', W, 2.4) + trait('M88 103v9M92 104v8M97 104v8M101 103v9', W, 2.6) + rond(80, 80, 1.1, N)],
+    opera: ['bleu', rond(94, 28, 9, J) + boite(8, 94, 104, 26, B) + trait('M16 104h16M46 108h22M84 103h18M28 113h12M74 114h14', '#8fb1df', 2.4) + boite(14, 86, 92, 9, '#c98d5a', 2) + (v => v('M18 86c0-20 9-33 24-39 3 14 0 29-6 39Z') + v('M34 86c0-28 14-46 34-54 4 21-2 40-12 54Z') + v('M60 86c0-22 11-37 28-43 4 16 0 32-7 43Z') + v('M82 86c0-13 7-22 18-26 2 10 0 19-4 26Z'))(d => plein(d, W) + trait(d, '#aebccb', 1.8)) + trait('M28 84c0-13 4-22 10-28M46 84c1-19 7-31 16-40M70 84c1-15 6-25 13-32', '#cfd9e2', 1.8)],
+
+    // Le métier
+    medaille: ['bleu', plein('M36 12h18l14 36-15 7Z', B) + plein('M84 12H66L52 48l15 7Z', R) + rond(60, 79, 28, '#c98a00') + rond(60, 79, 23.5, J) + etoile(60, 80, 15, W) + trait('M42 72a19 19 0 0 1 8-10', '#fff0b8', 3)],
+    coeur: ['bleu', plein('M60 106C27 82 14 62 21 42c6-17 29-19 39-2 10-17 33-15 39 2 7 20-6 40-39 64Z', R) + trait('M31 50c1-7 7-11 14-9', W, 5.5) + double(oeil(48, 60, 4.2)) + trait('M52 71q8 8 16 0', N, 3) + double(ovale(40, 69, 5, 3.4, '#ff8d7f'))],
+
+    // La belle vie
+    valise: ['vert', trait('M46 42V28a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v14', N, 5) + boite(22, 42, 76, 58, R, 8) + boite(34, 42, 7, 58, '#a32213') + boite(79, 42, 7, 58, '#a32213') + rond(60, 60, 11, W) + trait('M49.500 60h21M60 49c-6 6-6 16 0 22M60 49c6 6 6 16 0 22', B, 1.8) + `<g transform="rotate(-9 58 85)">${boite(46, 79, 24, 12, J, 2) + trait('M51 85h14', N, 2.4)}</g>` + plein('M88 78l9-3v14l-9 3Z', V) + rond(35, 105, 5.5, N) + rond(35, 105, 2, S)],
+
+    // Les grandes heures
+    licorne: ['nuit', [[24, 26, 2.4], [100, 28, 2.6], [18, 62, 1.8], [104, 62, 1.7], [92, 14, 1.6]].map(p => etoile(p[0], p[1], p[2] * 2, W)).join('') + trait('M72 48c18 6 27 26 24 58', R, 9) + trait('M68 44c14 8 22 24 20 56', J, 8) + trait('M66 48c10 10 15 24 14 50', V, 8) + plein('M80 118c3-26-1-46-11-58-6-8-19-9-27-3-9 7-18 20-22 30-3 7 3 14 11 12 9-2 13-7 21-8 4 9 2 18-3 27Z', W) + plein('M62 52l1-17 12 15Z', W) + plein('M66 49l0-8 5 7Z', '#f4b9ac') + plein('M46 53L30 14l25 35Z', J) + trait('M37 26l5-1.500M40 34l7.500-2.500M43.500 42l9-3', '#c98a00', 2.2) + trait('M58 50c-6-1-10 3-10 8', R, 5) + oeil(46, 70, 3.6) + rond(27, 90, 1.7, '#c9a7a0')],
+    cravate: ['gris', plein('M22 12h76v16L74 46 60 24 46 46 22 28Z', W) + trait('M60 24L46 46 22 28M60 24l14 22 24-18', '#c5d0da', 2.4) + plein('M50 24h20l-5 15H55Z', '#a32213') + plein('M55 39h10l14 50-19 21-19-21Z', R) + trait('M51.500 56l16-7M47.500 70l25-11M43.500 84l33-14.500M49 97l26-11.500', J, 4.4) + ovale(53, 88, 4.6, 3.4, '#7a4a22') + rond(59, 94, 1.7, '#7a4a22')],
+    tablee: ['orange', trait('M10 22q25 15 50 6t50-6', N, 2) + plein('M20 27l10 2-6 9ZM42 31l10-1-4 10ZM66 27l10-3-2 10ZM88 23l10-1-3 10Z', B) + boite(18, 76, 5, 30, M) + boite(97, 76, 5, 30, M) + plein('M10 68h100v18q-6 7-12.500 0-6 7-12.500 0-6 7-12.500 0-6 7-12.500 0-6 7-12.500 0-6 7-12.500 0-6 7-12.500 0-6 7-12.500 0Z', W) + plein('M42 66a18 16 0 0 1 36 0Z', S) + rond(60, 48, 3.4, S) + trait('M49 60a11 11 0 0 1 6-7', W, 2.4) + plein('M22 50h12l-2 9h-8ZM86 50h12l-2 9h-8Z', R) + trait('M28 58v9M24 67h8M92 58v9M88 67h8', N, 2.4) + trait('M12 107h96', N, 3)],
+    ruban: ['bleu', boite(8, 58, 104, 13, R) + plein('M34 64c-14-18-26-8-22 2 2 8 14 6 22-2Z', '#ff6a5c') + plein('M34 64c4-22 22-20 20-7-1 8-12 10-20 7Z', '#ff6a5c') + plein('M34 65l-12 26 8-3 3 9 6-28ZM34 65l14 24-9-1-1 10-8-30Z', R) + rond(34, 65, 6, '#a32213') + trait('M66 48L98 84', '#e7edf2', 7) + trait('M66 82L98 46', '#c3cdd6', 7) + anneau(100, 94, 9.5, '#d9a100', 6) + anneau(100, 36, 9.5, '#d9a100', 6) + rond(82, 65, 3.4, N)],
+
+    // Imprévus arrivés avec l'album
+    hirondelle: ['bleu', boite(8, 8, 104, 16, '#c1613a') + trait('M8 24h104', '#8f4427', 3) + plein('M74 24h38v16c-4 12-32 12-37 0-2-6-2-12-1-16Z', M) + trait('M80 34h6M92 38h7M84 42h5M101 32h5', '#6b4224', 2.4) + [82, 93, 104].map((x, i) => rond(x, 28 - i % 2, 5, N) + plein(`M${x - 3} ${28 - i % 2}h6l-3 6Z`, J)).join('') + plein('M62 57C47 52 30 41 14 41c8 14 22 28 42 33Z', N) + plein('M62 70c12 5 28 13 40 31-18-1-38-10-48-24Z', N) + plein('M40 80C29 90 18 97 10 111c10-3 18-7 26-12-3 5-5 10-6 16 9-6 16-16 20-27Z', N) + plein('M78 50c-9-6-19-2-25 7-6 9-11 18-19 26l11 7c11-5 22-12 29-21 5-6 8-12 4-19Z', N) + plein('M71 65c-6 9-15 16-25 21 11 1 24-6 30-18Z', W) + rond(72, 54, 9.5, N) + plein('M79 48l10-3-6 9Z', '#4a5a72') + plein('M70 63c6 1 10-2 11-8-5 0-10 3-11 8Z', R) + rond(74, 51, 1.8, W)],
+    canicule: ['jaune', Array.from({ length: 12 }, (_, i) => trait('M76 22V12', O, 5, `transform="rotate(${i * 30} 76 52)"`)).join('') + rond(76, 52, 23, O) + rond(76, 52, 17, R) + boite(26, 20, 20, 76, W, 10) + rond(36, 96, 16, W) + boite(32, 32, 8, 60, R, 4) + rond(36, 96, 11, R) + trait('M46 34h6M46 46h6M46 58h6M46 70h6', N, 2.6) + trait('M60 104q6-6 12 0t12 0 12 0', O, 4)],
+    flamme: ['bleu', plein('M61 10c19 17 25 30 20 43-3 9-12 13-20 13s-18-4-20-14c-2-11 6-17 8-26 4 4 6 6 8 6 4-7 2-14 4-22Z', R) + plein('M61 34c10 9 12 16 9 23-2 5-6 7-10 7s-9-3-10-8c-1-6 3-9 5-14 2 2 3 3 4 3 2-4 1-7 2-11Z', J) + boite(42, 63, 37, 9, '#d9a100', 4) + plein('M47 72h27l-8 42H55Z', W) + plein('M61 72h13l-8 42h-5Z', '#d5dfe7') + trait('M51 84h19M53 94h15', R, 4)],
+    ballon: ['vert', trait('M8 104h104M60 104v14', W, 3) + ovale(60, 103, 26, 5, '#1c6e45') + rond(60, 62, 37, W) + `<clipPath id="bal"><circle cx="60" cy="62" r="37"/></clipPath><g clip-path="url(#bal)">` + [0, 72, 144, 216, 288].map(a => `<g transform="rotate(${a} 60 62)">${trait('M60 48V32', N, 3) + plein('M60 34l14-7-4-14H50l-4 14Z', N)}</g>`).join('') + plein('M60 47l14.300 10.400-5.500 16.700H51.200l-5.500-16.700Z', N) + `</g>` + anneau(60, 62, 37, N, 3)],
+    canard: ['bleu', `<g transform="rotate(-16 34 60)">${boite(12, 40, 46, 30, R, 2) + trait('M20 44v22M28 44v22M36 44v22M44 44v22M52 44v22', '#a32213', 2.6)}</g>` + vagues(74, B) + plein('M42 82c0-11 9-14 20-12 7 1 11-2 12-7l26-3c7 24-6 40-30 40-19 0-28-7-28-18Z', J) + rond(82, 48, 18.5, J) + plein('M97 46c6-2 11 0 13 4-3 5-9 8-15 6Z', O) + oeil(86, 43, 3.8) + plein('M58 82c6-4 16-4 20 2-3 8-14 9-20 5Z', '#e0a800') + plein('M8 100q8.700-7 17.400 0t17.400 0 17.400 0 17.400 0 17.400 0 17.400 0v20H8Z', '#2f6bc9')],
+    moustache: ['gris', double(anneau(38, 46, 17, N, 6) + `<circle cx="38" cy="46" r="14" fill="#fff" opacity=".55"/>` + `<g transform="rotate(-8 38 22)">${boite(22, 17, 30, 9, N, 4.5)}</g>` + trait('M21 44l-11-4', N, 5)) + trait('M55 44q5-4 10 0', N, 5) + plein('M60 44c-5 11-15 19-13 28 2 8 24 8 26 0 2-9-8-17-13-28Z', '#f0b08c') + plein('M51 71c2 3 5 3 6 1M69 71c-2 3-5 3-6 1', '#c97f5c') + plein('M60 79c-9-7-31-5-38 11 12 9 29 7 38-3 9 10 26 12 38 3-7-16-29-18-38-11Z', N)],
+    ile: ['bleu', rond(28, 30, 11, J) + nuage(88, 24, .9) + boite(8, 84, 104, 36, B) + trait('M14 104h14M82 106h20M44 112h22', '#8fb1df', 2.4) + ovale(60, 89, 42, 13, '#f7e2a4') + plein('M84 86l2.500-32h11L100 86Z', W) + plein('M85.300 70h13.400l.7 8H84.700ZM86.200 58h11.600l.3 4H85.900Z', R) + boite(86, 46, 12, 9, J, 1) + plein('M84 46l8-8 8 8Z', R) + trait('M50 88c-1-16 3-30 10-42', M, 6.5) + [[-172, 26], [-140, 27], [-88, 20], [-34, 27], [-2, 25], [28, 21], [150, 21]].map(a => feuille(60, 45, a[1], a[0])).join('') + rond(57, 49, 3.6, '#6b3c22') + rond(64, 50, 3.6, '#6b3c22')],
+    musee: ['rose', trait('M60 8v14M60 20L38 32M60 20l22 12', N, 2.4) + boite(18, 30, 84, 62, '#c98a00', 3) + boite(22, 34, 76, 54, J, 2) + boite(28, 40, 64, 42, '#5b4632') + plein('M36 82c-1-12 5-20 14-20 3-7 12-8 16-2l6 3c2 5-3 8-8 8l1 11Z', '#a9825a') + plein('M52 60c-4 0-6 6-5 13 4 0 7-6 5-13Z', '#7c5c3b') + rond(60, 63, 1.7, N) + plein('M76 48c7-3 12 3 9 9-2 4-3 7-7 7-3 0-3-4-2-7Z', '#d9ae86') + trait('M79 52c3-1 5 1 4 4', '#8f6a48', 1.8) + boite(36, 104, 48, 6, N, 2) + trait('M42 110v6M78 110v6', N, 4)],
+    panne: ['jaune', boite(14, 24, 92, 62, N, 6) + boite(20, 30, 80, 50, '#2b6cd4') + rond(36, 44, 3.6, W) + rond(36, 58, 3.6, W) + trait('M55 39c-8 7-8 17 0 24', W, 4.4) + trait('M66 44h24M66 52h18', '#a9c8f5', 3) + trait('M30 71h40', '#a9c8f5', 3) + plein('M50 86h20l3 14H47Z', S) + boite(36, 100, 48, 6, N, 3) + trait('M100 100c8-4 10-12 6-18', N, 2.6)]
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -3601,7 +4026,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   /* Avis brefs */
   E.avis = function (txt, g = 'info', o = {}) {
     const z = $('#avis'); while (z.childElementCount > 2) z.firstChild.remove();
-    const d = doc.createElement('div'); d.className = 'avis' + (g === 'info' ? '' : ' ' + g); d.innerHTML = `${o.c ? PSM.drapeau(o.c) : o.ico ? ico(o.ico) : ''}<span>${h(E.t(txt))}</span>${o.voir ? `<button type="button" data-a="pays:${o.voir}">Voir</button>` : ''}`;
+    const d = doc.createElement('div'); d.className = 'avis' + (g === 'info' ? '' : ' ' + g); d.innerHTML = `${o.c ? PSM.drapeau(o.c) : o.ico ? ico(o.ico) : ''}<span>${h(E.t(txt))}</span>${o.voir || o.a ? `<button type="button" data-a="${o.a || 'pays:' + o.voir}">Voir</button>` : ''}`;
     z.append(d); setTimeout(() => { d.classList.add('part'); setTimeout(() => d.remove(), 260); }, o.duree || 4200);
   };
 
@@ -3893,6 +4318,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
     if (P.burnout > 0) d += `<p class="diag mauvais">${t(`Épuisement : repos forcé encore ${E.jours(P.burnout)}. Personne ne tient la distance sans dormir.`)}</p>`;
     d += `<section data-k="act" data-cible="activite"><h3>Ce que tu fais de tes journées</h3><div class="modes col" role="radiogroup" aria-label="Activité">${Object.entries(PSM.ACTIVITES).map(([k, x]) => `<button type="button" role="radio" data-k="${k}" aria-checked="${P.activite === k}" data-a="activite:${k}" ${P.burnout > 0 ? 'aria-disabled="true"' : ''}><span class="ic">${ico({ vendre: 'vendre', creer: 'palette', gerer: 'comptes', animer: 'equipe', repos: 'zzz' }[k])}</span><span class="tx"><b>${x.nom}</b><small>${h(t(x.txt))}</small></span></button>`).join('')}</div></section>`;
     if (P.lieu !== S.boite.pays && !P.voyage) d += `<div class="actes">${voyage(S.boite.pays)}</div>`;
+    d += E.sectionAlbum() + E.sectionParis();
     d += `<section data-k="comp"><h3>Tes compétences</h3><ul class="comp">${Object.entries(PSM.COMP).map(([k, x]) => { const c = P.comp[k]; return `<li data-bulle="${h(x.txt)}"><span>${x.nom}<b>${c.n}</b></span>${E.jauge(c.n >= 10 ? 100 : c.xp / PSM.seuilXP(c.n) * 100, { cl: 'fine' })}</li>`; }).join('')}</ul></section>`;
     const ta = Object.entries(S.tampons).sort((a, b) => a[1].j - b[1].j), st = S.stats;
     d += `<section data-k="pass"><h3>Ton passeport</h3><p class="petit">${t(`${ta.length} tampon${ta.length > 1 ? 's' : ''} sur 62` + (st.questions ? `, ${st.bonnes} bonne${st.bonnes > 1 ? 's' : ''} réponse${st.bonnes > 1 ? 's' : ''} sur ${st.questions} aux questions de culture` : ''))}.</p><div class="passeport">${ta.map(([c, x]) => `<button type="button" data-k="s${c}" data-a="pays:${c}" aria-label="${h(PSM.PAYS[c].nom)}">${E.tampon(c, x.j)}</button>`).join('')}</div></section>`;
@@ -3948,6 +4374,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   }
   const direApport = (e, mode) => { const a = PSM.apport(E.S, e, mode); return a && direBonus(a.k, a.k === 'plateau' ? a.x : 1 + a.x); };
   const direListe = b => Object.keys(b).map(k => direBonus(k, b[k]));
+  E.direBonus = direListe;
   const gainAn = (p, o) => { const r = (p.revenu || 0) + (o && o.revenu || 0); return r ? { t: `Rapporte ${PSM.euros(p.cout * r)} par an`, g: 'bon' } : null; };
   const direRep = n => n ? { t: `Réputation ${n > 0 ? '+' : '−'}${Math.abs(n)}`, g: n > 0 ? 'bon' : 'mauvais' } : null;
 
@@ -4086,6 +4513,91 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   A.versGroupe = () => { E.fermer(); U.volet = 'rachats'; if (U.onglet !== 'groupe' || U.pays) A.onglet('groupe'); else E.rendre(); };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* ecran/album.js */
+/* L'album de timbres et les paris avec Edgar : leur place dans l'onglet Toi, et leurs fenêtres. */
+(function (G) {
+  const PSM = G.PSM, E = PSM.E, A = E.actions, U = E.U, h = E.h, t = E.t, ico = PSM.ico, { acte, eu } = E.outils, PAGES = PSM.ALBUM, T = PSM.TIMBRES_ALBUM;
+  const val = x => typeof x === 'function' ? x(E.S, PSM) : x, pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`, puces = l => `<span class="puces">${l.map(E.puce).join('')}</span>`;
+  const majuscule = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /* Le même timbre garde le même dessin d'un affichage à l'autre : la page ne se redessine pas pour rien. */
+  const dessins = {};
+  function timbre(id) {
+    const x = T[id], S = E.S, moi = x.img === 'moi', cle = moi ? id + S.boite.couleur + JSON.stringify(S.perso.visage) : id;
+    return dessins[cle] || (dessins[cle] = moi ? PSM.timbre(null, { fond: 'jaune', dedans: PSM.visage(S.perso.visage, { couleur: E.couleur().c, humeur: 'ravi' }) })
+      : x.img === 'colette' ? PSM.timbre(null, { fond: 'rose', dedans: PSM.colette({ humeur: 'content' }) })
+        : x.img === 'mastok' ? PSM.timbre(null, { fond: 'gris', dedans: PSM.mastok({ humeur: 'content' }) }) : PSM.timbre(x.img));
+  }
+
+  /* ---------- l'album dans l'onglet Toi ---------- */
+  E.sectionAlbum = function () {
+    const S = E.S, n = PSM.timbresColles(S), l = Object.keys(S.album.t).filter(id => T[id]), der = l.sort((a, b) => S.album.t[a] - S.album.t[b]).slice(-3), pr = PSM.pagesPretes(S);
+    return `<section data-k="alb" data-cible="album"><h3>Ton album de timbres</h3><button type="button" class="album-b" data-a="album">${der.length ? `<span class="eventail">${der.map(timbre).join('')}</span>` : `<span class="ic">${ico('timbre')}</span>`}<span class="tx"><b>${n} sur ${PSM.NB_TIMBRES}</b>${E.jauge(n / PSM.NB_TIMBRES * 100, { cl: 'fine plein', nom: 'Timbres réunis' })}<small>${h(t(der.length ? `Dernier : ${PSM.nomTimbre(S, der[der.length - 1])}` : 'Le premier arrive à la fin du mois'))}</small></span></button>${pr.map(p => `<div class="note" data-k="pr${p.id}"><p>${t(`La page <b>« ${p.nom} »</b> est complète.`)}</p><button type="button" class="bt sec" data-a="album:${p.id}">Ma récompense</button></div>`).join('')}</section>`;
+  };
+
+  /* ---------- l'album ouvert ---------- */
+  A.album = ouvrir => {
+    const S = E.S, x = typeof ouvrir === 'string' && T[ouvrir]; let sel = x ? ouvrir : null, i = PAGES.findIndex(p => p.id === (x ? x.page : ouvrir));
+    if (i < 0) { const pr = PSM.pagesPretes(S)[0]; i = pr ? PAGES.indexOf(pr) : Math.max(0, PAGES.findIndex(p => !PSM.pagePleine(S, p.id))); }
+    const legende = () => {
+      if (!sel) return `<p class="petit centre">${t('Touche un timbre pour savoir d\'où il vient, ou comment l\'avoir.')}</p>`;
+      const y = T[sel], j = S.album.t[sel], titre = `<h3>${h(t(PSM.nomTimbre(S, sel)))}</h3>`; if (j !== undefined) return `${titre}<p>${h(t(val(y.txt)))}</p><p class="petit">${h(t(`Collé en ${E.date(S, j)}.`))}</p>`;
+      const n = PSM.avanceTimbre(S, sel), c = y.cible || 1, f = v => y.euros ? PSM.euros(v) : PSM.nombre(v);
+      return `${titre}<p>${h(t(val(y.but)))}.</p>${c > 1 ? `<div class="ou-j-en-suis">${E.jauge(n / c * 100, { cl: 'plein' })}<small>${h(t(y.jours ? `encore ${E.jours(c - n)}` : `${f(n)} sur ${f(c)}`))}</small></div>` : ''}${y.c ? `<button type="button" class="lien" data-a="pays:${y.c}">Voir ce pays</button>` : ''}`;
+    };
+    E.ouvrir({
+      cl: 'large album', croix: true, nom: 'Ton album de timbres',
+      html: () => {
+        const p = PAGES[i], n = PSM.timbresColles(S, p.id), prise = S.album.p[p.id], pleine = PSM.pagePleine(S, p.id), bons = puces(E.direBonus(val(p.bon)));
+        return `<h2>Ton album de timbres</h2><div class="feuillet"><button type="button" class="rond avant" data-a="feuillet:-1" aria-label="Page précédente">${ico('droite')}</button><div aria-live="polite"><h3>${h(p.nom)}</h3><small>${t(`Page ${i + 1} sur ${PAGES.length}, ${pl(n, 'timbre')} sur ${p.t.length}`)}</small></div><button type="button" class="rond" data-a="feuillet:1" aria-label="Page suivante">${ico('droite')}</button></div>
+<div class="planche" data-k="pg${p.id}">${p.t.map(y => { const a = S.album.t[y.id] !== undefined, nom = h(t(PSM.nomTimbre(S, y.id))); return `<button type="button" data-k="${y.id}" data-a="voirTimbre:${y.id}" class="${a ? '' : 'manque'}" aria-pressed="${sel === y.id}" aria-label="${nom}${a ? '' : ', à gagner'}">${timbre(y.id)}<b>${nom}</b></button>`; }).join('')}</div>
+<div class="legende" role="status">${legende()}</div>
+<div class="recompense ${prise !== undefined ? 'prise' : pleine ? 'prete' : ''}"><div><small>${t(prise !== undefined ? `Récompense reçue en ${E.date(S, prise)}` : pleine ? 'Page complète, bravo !' : 'Récompense de la page complète')}</small>${bons}</div>${pleine && prise === undefined ? `<button type="button" class="bt" data-a="prendrePage:${p.id}">Récupérer</button>` : ''}</div>${PAGES.every(q => S.album.p[q.id] !== undefined) ? `<p class="petit centre espace">${t('Album complet : ventes +3 % partout.')}</p>` : ''}`;
+      }
+    });
+    A.feuillet = d => { i = (i + +d + PAGES.length) % PAGES.length; sel = null; PSM.son('clic'); E.repeindreFenetre(); };
+    A.voirTimbre = id => { sel = sel === id ? null : id; PSM.son('clic'); E.repeindreFenetre(); };
+    A.prendrePage = id => { const r = PSM.recupererPage(S, id); if (!r.ok) return E.suite(r); PSM.son('bravo'); E.repeindreFenetre(); E.avis(`${E.direBonus(val(PAGES.find(p => p.id === id).bon)).map(b => b.t).join(', ')}, pour toujours.`, 'bon', { ico: 'ok' }); E.traiter(); E.rendre(); };
+  };
+
+  /* ---------- les paris dans l'onglet Toi ---------- */
+  const edgar = (humeur, fond = 'gris') => PSM.timbre(null, { fond, dedans: PSM.mastok({ humeur }) });
+  let tete = null;
+  const score = S => S.paris.gagnes + S.paris.perdus ? `Toi ${S.paris.gagnes}, Edgar ${S.paris.perdus}` : '';
+  function ouJenSuis(S, q) {
+    const p = PSM.PARI[q.id], n = Math.max(0, PSM.avancePari(S, q)), d = q.depart || 0;
+    return { pc: (n - d) / (q.cible - d) * 100, txt: p.rate ? `${pl(n, 'jour')} sur ${q.cible}` : p.euros ? `Meilleur mois : ${PSM.euros(n)}` : `${PSM.nombre(n)} sur ${PSM.nombre(q.cible)}` };
+  }
+  E.sectionParis = function () {
+    const S = E.S, q = S.paris.cours; if (!PSM.edgarEstLa(S)) return '';
+    let d = '';
+    if (q) {
+      const x = ouJenSuis(S, q); tete = tete || edgar('neutre');
+      d = `<div class="grand-projet pari" data-k="enc">${tete}<div><h3>${h(t(majuscule(PSM.butPari(S, q))))}</h3>${E.jauge(x.pc, { cl: 'plein', nom: 'Avancement du pari' })}<p class="petit">${h(t(`${x.txt}, encore ${E.jours(q.fin - S.jour)}`))}</p><p class="petit">${h(t(`Mise : ${PSM.euros(q.mise)}`))}</p></div><button type="button" class="bt sec" data-a="versPari">J'y vais</button></div>`;
+    } else if (S.jour < S.paris.pause) d = `<p class="petit">${t(`Edgar cherche une nouvelle idée. Il revient dans ${E.jours(S.paris.pause - S.jour)}.`)}</p>`;
+    else d = `<div class="actes">${acte({ k: 'defi', ico: 'des', a: 'defier', titre: 'Défier Edgar', txt: 'Un but, un délai, une mise. Il ne dit jamais non.', off: S.tresorerie < PSM.CAISSE_PARI ? `Garde d'abord ${PSM.euros(PSM.CAISSE_PARI)} en caisse` : false })}</div>`;
+    return `<section data-k="paris" data-cible="pari"><h3>Tes paris avec Edgar${score(S) ? `<small class="score">${score(S)}</small>` : ''}</h3>${d}</section>`;
+  };
+  A.defier = () => {
+    const S = E.S; if (S.evt || !PSM.peutParier(S)) return;
+    if (!PSM.parisPossibles(S).length) return E.suite({ ok: false, msg: 'Edgar n\'a pas d\'idée pour le moment. Repasse le voir dans quelques mois.' });
+    PSM.ouvrirEvenement(S, 'pari'); E.traiter(); E.rendre();
+  };
+  A.versPari = () => { const q = E.S.paris.cours; if (!q) return; const v = PSM.PARI[q.id].vers; E.montrer(v.pays ? { ...v, pays: q.c } : v); };
+  E.finPari = function (s) {
+    const S = E.S, p = PSM.PARI[s.q.id]; PSM.son(s.ok ? 'bravo' : 'rate');
+    const img = edgar(s.ok ? 'triste' : 'ravi', s.ok ? 'jaune' : 'gris');
+    E.ouvrir({ cl: 'evt', nom: s.ok ? 'Pari gagné' : 'Pari perdu', html: () => `<div class="evt-haut">${img}<div><small class="role">Edgar Mastok</small><h2>${s.ok ? 'Pari gagné !' : 'Pari perdu'}</h2><p>${h(t(`« ${s.ok ? p.gagne : p.perdu} »`))}</p>${puces([{ t: PSM.signe(s.ok ? s.x : -s.x), g: s.ok ? 'bon' : 'mauvais' }, ...(s.ok ? [{ t: 'Réputation +2', g: 'bon' }] : [])])}</div></div><p class="petit espace">${h(t(`Il fallait ${PSM.butPari(S, s.q)}. ${score(S)}.`))}</p><button type="button" class="bt large" data-a="fermer" autofocus><span>Continuer</span></button>` });
+  };
+
+  /* ---------- Colette présente les nouveautés ---------- */
+  E.presenterAlbum = function () {
+    const S = E.S, n = PSM.timbresColles(S), img = PSM.timbre(null, { fond: 'rose', dedans: PSM.colette({ humeur: 'ravi' }) }); PSM.son('cloche');
+    E.ouvrir({ cl: 'evt', nom: 'L\'album de Colette', html: () => `<div class="evt-haut">${img}<div><small class="role">Colette, ta voisine</small><h2>J'ai retrouvé mon album !</h2><p>${t(n > 1 ? `Il restait plein de pages vides. J'y ai déjà collé ${n} timbres pour tout ce que tu as fait.` : 'Il restait plein de pages vides. On va les remplir ensemble.')}</p></div></div><ul class="regles"><li>${ico('timbre')}<span>${t(`<b>${PSM.NB_TIMBRES} timbres à gagner :</b> un voyage, un continent, une vraie sieste… Chaque page complète donne un coup de pouce.`)}</span></li><li>${ico('des')}<span>${t('<b>Les paris d\'Edgar :</b> le patron de Mastok te met au défi. Un but, un délai, une mise.')}</span></li><li>${ico('calendrier')}<span>${t('<b>De nouveaux imprévus :</b> la Coupe du monde, les Jeux d\'été, une île à vendre, un client à fausse moustache…')}</span></li></ul><p class="diag bon espace">${t('Ta partie est intacte. Une copie d\'avant la mise à jour est gardée dans « Mes sauvegardes ».')}</p><button type="button" class="bt large" data-a="versAlbum" autofocus><span>Ouvrir l'album</span></button>` });
+  };
+  A.versAlbum = () => { E.fermer(); if (U.onglet !== 'toi' || U.pays) A.onglet('toi'); A.album(); };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ecran/sauvegarde.js */
 /* Sauvegarde : dans le navigateur, et dans l'espace privé du joueur quand la page est ouverte sur claude.ai.
    Règle d'or : une partie enregistrée n'est jamais remplacée par une autre sans avoir été copiée avant. Les copies de secours :
@@ -4209,7 +4721,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
       const r = await Promise.race([d.doc(chemin).get(), new Promise((_, non) => setTimeout(() => non(new Error('trop long')), 10000))]);
       if (!r.exists && r.metadata && r.metadata.fromCache) return;
       const x = r.exists ? deballer(r.data()) : null;
-      if (x && x.S && x.de < PSM.CONTENU && !lire(COPIE + 'maj')) poser(COPIE + 'maj', JSON.stringify(r.data()));
+      if (x && x.S && x.de < PSM.CONTENU) { const c = lire(COPIE + 'maj'), a = c ? deballerTexte(c) : null; if (!a || !a.S || a.de < x.de) forcer(COPIE + 'maj', JSON.stringify(r.data())); } // la copie d'une mise à jour plus ancienne laisse sa place
       if (x && !x.S) return; // une partie que cette version ne sait pas ouvrir : on n'y touche surtout pas
       db = d; lu = true; B.etat = 'compte';
       if (x && (!B.partie || x.t > B.partie.t + 2000)) { if (E.S && E.S.id !== x.S.id) bloque = true; surTrouve(x); }
@@ -4288,14 +4800,14 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
   };
   A.sons = () => { PSM.sonMuet(!PSM.sonMuet()); try { G.localStorage.setItem('psm-muet', PSM.sonMuet() ? '1' : ''); } catch { /* tant pis */ } PSM.son('clic'); E.repeindreFenetre(); };
   const remplacer = E.remplacer = f => { E.fenetre = null; E.ouvrir({ ...f, remplace: true }); };
-  A.aide = () => remplacer({ cl: 'large', croix: true, nom: 'Comment jouer', html: () => `<h2>Comment jouer</h2><ul class="regles"><li>${ico('cible')}<span>${t('<b>Le but :</b> partir d\'une seule adresse et t\'installer partout dans le monde. Atteindre un milliard d\'euros de valeur, ou les 62 pays, ou les deux.')}</span></li><li>${ico('pub')}<span>${t('<b>Faire venir du monde :</b> la notoriété baisse si on l\'oublie. Une campagne de pub de temps en temps, une direction qui s\'en occupe, un bon produit.')}</span></li><li>${ico('agrandir')}<span>${t('<b>Grandir au bon moment :</b> ouvre de nouvelles adresses quand la fréquentation dépasse 85. Un « + » jaune sur la carte te prévient.')}</span></li><li>${ico('export')}<span>${t('<b>Entrer dans un pays :</b> vente à distance pour tâter le terrain, franchise pour aller vite, filiale pour gagner plus avec le temps.')}</span></li><li>${ico('adapter')}<span>${t('<b>S\'adapter :</b> ce qui marche chez toi ne marche pas partout. Visiter un pays rend son entrée et son adaptation moins chères.')}</span></li><li>${ico('eclair')}<span>${t('<b>Te ménager :</b> ton énergie baisse quand tu travailles et voyages. Souffle avant d\'arriver à zéro.')}</span></li><li>${ico('groupe')}<span>${t('<b>Après le milliard :</b> un onglet Groupe s\'ouvre. Tu y rachètes des entreprises et tu y lances de grands projets.')}</span></li></ul><p class="petit">Au clavier : espace pour la pause, 1, 2 et 3 pour la vitesse, Échap pour revenir en arrière.</p>` });
-  A.apropos = () => remplacer({ cl: 'large', croix: true, nom: 'À propos', html: () => `<h2>À propos</h2><p>${t('Pignon sur monde est un jeu. L\'entreprise, les personnages et la chaîne Mastok sont inventés ; toute ressemblance serait un hasard. Les pays, eux, sont réels.')}</p><h3>D'où viennent les chiffres</h3><ul class="sources"><li>${t('<b>Population :</b> ONU, 1er juillet 2023.')}</li><li>${t('<b>Richesse par habitant :</b> FMI, estimations pour 2026.')}</li><li>${t('<b>Impôt sur les sociétés :</b> relevé PwC de 2026. Pour la Suisse, l\'Allemagne, le Japon, le Canada, les États-Unis et la Corée du Sud, une moyenne des impôts locaux est ajoutée. Pour le Maroc, c\'est le taux des petites sociétés.')}</li><li>${t('<b>Droits de douane :</b> moyennes appliquées relevées par l\'OMC entre 2016 et 2024, corrigées des grands accords commerciaux. Le taux américain (10 %) est approché, car il change souvent.')}</li><li>${t('<b>Fond de carte :</b> Natural Earth, domaine public. Les frontières sont simplifiées et ne prennent pas position.')}</li><li>${t('<b>Grands projets :</b> service-public.gouv.fr (fondations), Ademe (train), ONU (câbles sous-marins), EDF (éoliennes de Saint-Nazaire), Eurostat (recherche), Ville de Noisiel, Agence internationale de l\'énergie, Legoland, History et la NASA.')}</li></ul><h3>Ce qui est simplifié</h3><p>${t('Salaires, loyers, ventes et prix des travaux sont des ordres de grandeur, réglés pour que la partie soit agréable. Ne t\'en sers pas pour un vrai projet : une chambre de commerce ou un expert-comptable fera bien mieux.')}</p><h3>Tes données</h3><p>${t('Ta partie reste dans ton navigateur quand il le permet.' + (G.claude ? ' Sur claude.ai, elle peut aussi être gardée dans un espace que toi seul·e peux lire.' : '') + ' Des copies de secours y sont gardées aussi : le menu « Mes sauvegardes » les montre. Aucun pistage, aucune publicité. Les polices viennent de Google Fonts.')}</p>` });
+  A.aide = () => remplacer({ cl: 'large', croix: true, nom: 'Comment jouer', html: () => `<h2>Comment jouer</h2><ul class="regles"><li>${ico('cible')}<span>${t('<b>Le but :</b> partir d\'une seule adresse et t\'installer partout dans le monde. Atteindre un milliard d\'euros de valeur, ou les 62 pays, ou les deux.')}</span></li><li>${ico('pub')}<span>${t('<b>Faire venir du monde :</b> la notoriété baisse si on l\'oublie. Une campagne de pub de temps en temps, une direction qui s\'en occupe, un bon produit.')}</span></li><li>${ico('agrandir')}<span>${t('<b>Grandir au bon moment :</b> ouvre de nouvelles adresses quand la fréquentation dépasse 85. Un « + » jaune sur la carte te prévient.')}</span></li><li>${ico('export')}<span>${t('<b>Entrer dans un pays :</b> vente à distance pour tâter le terrain, franchise pour aller vite, filiale pour gagner plus avec le temps.')}</span></li><li>${ico('adapter')}<span>${t('<b>S\'adapter :</b> ce qui marche chez toi ne marche pas partout. Visiter un pays rend son entrée et son adaptation moins chères.')}</span></li><li>${ico('eclair')}<span>${t('<b>Te ménager :</b> ton énergie baisse quand tu travailles et voyages. Souffle avant d\'arriver à zéro.')}</span></li><li>${ico('groupe')}<span>${t('<b>Après le milliard :</b> un onglet Groupe s\'ouvre. Tu y rachètes des entreprises et tu y lances de grands projets.')}</span></li><li>${ico('timbre')}<span>${t(`<b>L'album de timbres :</b> ${PSM.NB_TIMBRES} timbres à gagner en jouant, dans l'onglet Toi. Chaque page complète donne un coup de pouce, pour toujours.`)}</span></li><li>${ico('des')}<span>${t('<b>Les paris d\'Edgar :</b> un but, un délai, une mise. Tu peux aussi le défier toi-même, dans l\'onglet Toi.')}</span></li></ul><p class="petit">Au clavier : espace pour la pause, 1, 2 et 3 pour la vitesse, Échap pour revenir en arrière.</p>` });
+  A.apropos = () => remplacer({ cl: 'large', croix: true, nom: 'À propos', html: () => `<h2>À propos</h2><p>${t('Pignon sur monde est un jeu. L\'entreprise, les personnages et la chaîne Mastok sont inventés ; toute ressemblance serait un hasard. Les pays, eux, sont réels.')}</p><h3>D'où viennent les chiffres</h3><ul class="sources"><li>${t('<b>Population :</b> ONU, 1er juillet 2023.')}</li><li>${t('<b>Richesse par habitant :</b> FMI, estimations pour 2026.')}</li><li>${t('<b>Impôt sur les sociétés :</b> relevé PwC de 2026. Pour la Suisse, l\'Allemagne, le Japon, le Canada, les États-Unis et la Corée du Sud, une moyenne des impôts locaux est ajoutée. Pour le Maroc, c\'est le taux des petites sociétés.')}</li><li>${t('<b>Droits de douane :</b> moyennes appliquées relevées par l\'OMC entre 2016 et 2024, corrigées des grands accords commerciaux. Le taux américain (10 %) est approché, car il change souvent.')}</li><li>${t('<b>Fond de carte :</b> Natural Earth, domaine public. Les frontières sont simplifiées et ne prennent pas position.')}</li><li>${t('<b>Grands projets :</b> service-public.gouv.fr (fondations), Ademe (train), ONU (câbles sous-marins), EDF (éoliennes de Saint-Nazaire), Eurostat (recherche), Ville de Noisiel, Agence internationale de l\'énergie, Legoland, History et la NASA.')}</li><li>${t('<b>Album et imprévus :</b> Unesco (Machu Picchu), National Park Service (statue de la Liberté), Opéra de Sydney, Visit Iceland, Smithsonian (mont Fuji, lion), WWF (koala), National Geographic (toucan), Guinness World Records (baguette), FIFA et CIO (pays hôtes), Office français de la biodiversité (hirondelles), service-public.gouv.fr (chaleur au travail), economie.gouv.fr (mécénat), université Johns-Hopkins (jouets de bain), NPR (repas en orbite), TechCrunch (panne de 2024) et LSA (marques devenues des mots).')}</li></ul><h3>Ce qui est simplifié</h3><p>${t('Salaires, loyers, ventes et prix des travaux sont des ordres de grandeur, réglés pour que la partie soit agréable. Ne t\'en sers pas pour un vrai projet : une chambre de commerce ou un expert-comptable fera bien mieux.')}</p><h3>Tes données</h3><p>${t('Ta partie reste dans ton navigateur quand il le permet.' + (G.claude ? ' Sur claude.ai, elle peut aussi être gardée dans un espace que toi seul·e peux lire.' : '') + ' Des copies de secours y sont gardées aussi : le menu « Mes sauvegardes » les montre. Aucun pistage, aucune publicité. Les polices viennent de Google Fonts.')}</p>` });
   A.recommencer = () => { E.fenetre = null; E.confirmer('Commencer une nouvelle partie ?', 'Ta partie actuelle ira dans tes copies de secours. Tu pourras la reprendre quand tu veux, dans « Mes sauvegardes ».', 'Nouvelle partie', () => E.accueil(1), 'Continuer celle-ci'); };
 
   /* ---------- fin d'un chapitre : la une du magazine ---------- */
   E.une = function (genre) {
     const S = E.S, co = E.couleur(), n = PSM.ouverts(S).length, v = PSM.valeur(S), an = Math.max(1, Math.round(S.jour / PSM.AN)), comp = Object.entries(S.perso.comp).sort((a, b) => b[1].n - a[1].n)[0][0], st = S.stats, m = E.metier();
-    const gros = { milliard: 'Le milliard !', centmilliards: 'Cent milliards !', monde: 'Le tour du monde', orbite: 'Par la fenêtre', mille: 'Mille milliards !', vente: 'Rideau !' }[genre], sous = { milliard: `${S.perso.nom} a bâti un empire en partant d'une seule adresse à ${S.boite.ville}.`, monde: `${S.boite.nom} est présent dans les 62 pays. Personne ne l'avait jamais fait.`, centmilliards: `Tout a commencé dans une rue de ${S.boite.ville}. ${S.boite.nom} vaut aujourd'hui cent milliards d'euros.`, orbite: `${S.boite.nom} ouvre une adresse en orbite. On y voit toutes les autres par la fenêtre.`, mille: `${S.boite.nom} vaut mille milliards d'euros. Colette a dû racheter un carnet.`, vente: `${S.perso.nom} vend ${S.boite.nom} à Mastok et part avec le sourire.` }[genre];
+    const gros = { milliard: 'Le milliard !', centmilliards: 'Cent milliards !', monde: 'Le tour du monde', orbite: 'Par la fenêtre', mille: 'Mille milliards !', vente: 'Rideau !', album: 'Collection complète !' }[genre], sous = { album: `${S.perso.nom} a réuni les ${PSM.NB_TIMBRES} timbres de l'album. Colette jure qu'elle a une poussière dans l'œil.`, milliard: `${S.perso.nom} a bâti un empire en partant d'une seule adresse à ${S.boite.ville}.`, monde: `${S.boite.nom} est présent dans les 62 pays. Personne ne l'avait jamais fait.`, centmilliards: `Tout a commencé dans une rue de ${S.boite.ville}. ${S.boite.nom} vaut aujourd'hui cent milliards d'euros.`, orbite: `${S.boite.nom} ouvre une adresse en orbite. On y voit toutes les autres par la fenêtre.`, mille: `${S.boite.nom} vaut mille milliards d'euros. Colette a dû racheter un carnet.`, vente: `${S.perso.nom} vend ${S.boite.nom} à Mastok et part avec le sourire.` }[genre];
     PSM.son('bravo'); setTimeout(() => PSM.son('cloche'), 700);
     E.ouvrir({
       cl: 'une', nom: gros, croix: genre !== 'vente',
@@ -4353,8 +4865,10 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
 
   /* Première ouverture d'une partie après une mise à jour du jeu. */
   E.nouveautes = function () {
-    const S = E.S, nouveau = (S.faits.vu || 0) < PSM.CONTENU; S.faits.vu = PSM.CONTENU;
-    if (S.groupe.ouvert && !S.faits.groupe) E.presenterGroupe(nouveau); else if (nouveau) E.avis('Le jeu a été mis à jour. Ta partie est intacte.', 'bon', { ico: 'ok', duree: 6000 });
+    const S = E.S, vu = S.faits.vu || 0; S.faits.vu = PSM.CONTENU;
+    if (S.groupe.ouvert && !S.faits.groupe) E.presenterGroupe(vu < 1);
+    if (vu < 2) E.presenterAlbum(); // une fenêtre attend l'autre
+    else if (vu < PSM.CONTENU) E.avis('Le jeu a été mis à jour. Ta partie est intacte.', 'bon', { ico: 'ok', duree: 6000 });
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -4378,7 +4892,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
     if (k === 'equipe') return Object.keys(S.equipe).length < PSM.SIEGES[S.boite.siege].postes && net > PSM.salairePoste(S, 2) * 1.6;
     if (k === 'groupe') return U.onglet !== 'groupe' && E.groupeAttend(S);
     if (k === 'argent') return S.tresorerie < 0;
-    if (k === 'toi') return S.perso.energie < 22 && S.perso.activite !== 'repos';
+    if (k === 'toi') return (S.perso.energie < 22 && S.perso.activite !== 'repos') || (U.onglet !== 'toi' && PSM.pagesPretes(S).length > 0);
     return false;
   };
   function chercherAstuce() {
@@ -4388,7 +4902,9 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
     const g = S.groupe, seule = g.societes.find(e => !e.mode);
     if (seule) return { t: `${seule.nom} attend de savoir comment tu l'accueilles.`, vers: { onglet: 'groupe', volet: 'rachats' } };
     if (g.projet && E.groupeAttend(S, 'projets')) return { t: `${P.PROJET[g.projet.id].court(S)} attend ton feu vert.`, vers: { onglet: 'groupe', volet: 'projets', cible: 'projets' } };
+    const pari = S.paris.cours; if (pari && pari.fin - S.jour < 50) return { t: `Ton pari avec Edgar se termine dans ${E.jours(pari.fin - S.jour)}.`, vers: { onglet: 'toi', cible: 'pari' } };
     if (S.obj < 3) return null; // le carnet suffit au tout début
+    const page = P.pagesPretes(S)[0]; if (page) return { t: `Ta page « ${page.nom} » est complète. Une récompense t'attend dans l'album.`, vers: { onglet: 'toi', cible: 'album' } };
     const pertes = ou.filter(c => E.alerte(c) === 'perte'); if (pertes.length) return { t: `Tu perds de l'argent ${en(pertes[0])}. Va voir ce qui cloche.`, vers: { pays: pertes[0] } };
     const pleins = ou.filter(c => E.alerte(c) === 'plus').sort((a, b) => P.compte(S, b).net - P.compte(S, a).net); if (pleins.length) return { t: `C'est plein ${en(pleins[0])}. Ouvre plus grand !`, vers: { pays: pleins[0], cible: 'agrandir' } };
     if (!S.rd && S.boite.qualite < P.qmax(S) && P.coutProduit(S) < T * .4) return { t: 'Tu as de quoi améliorer ton produit.', vers: { onglet: 'produit', cible: 'ameliorer' } };
@@ -4421,6 +4937,7 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
     if (!cible) return;
     requestAnimationFrame(() => { const el = $(`#contenu [data-cible="${cible}"]`); if (!el) return; const z = $('#contenu').getBoundingClientRect(), r = el.getBoundingClientRect(); if (r.top < z.top + 6 || r.bottom > z.bottom - 6) el.scrollIntoView({ block: r.height > z.height * .8 ? 'start' : 'center', behavior: E.calme() ? 'auto' : 'smooth' }); doc.querySelectorAll('[data-montre]').forEach(x => x.removeAttribute('data-montre')); el.setAttribute('data-montre', ''); setTimeout(() => el.removeAttribute('data-montre'), 3200); });
   }
+  E.montrer = montrer;
   A.montrer = () => { const o = PSM.OBJECTIFS[E.S.obj]; if (o) montrer(o.vers); };
   A.astuce = () => { if (astuce) montrer(astuce.vers); };
 
@@ -4486,6 +5003,9 @@ document.querySelectorAll('[data-ico]').forEach(b => { b.innerHTML = PSM.ico(b.d
         case 'developpe': { const e = S.groupe.societes.find(x => x.id === s.id); if (e) { PSM.son('juste'); E.avis(`${e.nom} s'est agrandie : ses bénéfices montent.`, 'bon', { c: e.c }); } break; }
         case 'etape': PSM.son('toc'); setTimeout(() => A.suiteChantier(), 0); break;
         case 'oeuvre': PSM.son('bravo'); carte.majReperes(); setTimeout(() => { PSM.son('cloche'); A.oeuvre(s.id); }, E.calme() ? 0 : 700); break;
+        case 'timbre': { const pg = s.pages[0]; PSM.son('tampon'); E.avis(pg ? `Page complète dans ton album : ${PSM.ALBUM.find(p => p.id === pg).nom}.` : s.l.length > 1 ? `${s.l.length} nouveaux timbres dans ton album.` : `Nouveau timbre : ${PSM.nomTimbre(S, s.l[0])}.`, 'bon', { ico: 'timbre', a: 'album:' + (pg || s.l[0]), duree: 6500 }); break; }
+        case 'album': setTimeout(() => E.une('album'), 0); break;
+        case 'pari': setTimeout(() => E.finPari(s), 0); break;
         case 'bourse': PSM.son('cloche'); break;
         case 'mois': for (const c of PSM.ouverts(S)) { const n = S.pays[c].dernier.net; if (Math.abs(n) > 50) carte.flotter(c, PSM.signe(n), n >= 0 ? 'gain' : 'perte'); } if (PSM.mois(S) % 2 === 0) E.sauvegarde.ecrire(S); break;
       }
